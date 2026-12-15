@@ -158,8 +158,4 @@ document.getElementById("searchForm").addEventListener("submit",e=>{e.preventDef
 document.getElementById("searchInput").addEventListener("input",renderProducts);
 document.getElementById("year").textContent=new Date().getFullYear();
 document.querySelectorAll(".navinner a[data-cat]").forEach(link=>link.addEventListener("click",()=>filterCategory(link.dataset.cat)));
-document.querySelector('.navinner a[href="#home"]').addEventListener("click",()=>{activeCategory="All";renderCategories();renderProducts()});
-renderCategories();renderProducts();updateCart();
-</script>
-</body>
-</html>
+document.querySelector('.navinner a[href="#home"]').addEventListener("click",()=>{activeCategory=
