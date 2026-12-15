@@ -185,10 +185,10 @@ document.getElementById("checkoutForm").addEventListener("submit",e=>{
  const lines=cart.map(x=>`- ${x.name} (Qty: ${x.qty})`).join("\n");
  const msg=`New order for M.Onais Online Autos & Mega Mart\nName: ${name}\nPhone: ${phone}\nAddress: ${address}\nItems:\n${lines}\nPayment preference: Cash on Delivery (confirm with seller)\nPlease confirm availability and final prices.`;
  window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg),"_blank","noopener");
-});
+});html
 document.getElementById("searchForm").addEventListener("submit",e=>{e.preventDefault();activeCategory="All";renderCategories();renderProducts();document.getElementById("products").scrollIntoView({behavior:"smooth"});});
 document.getElementById("searchInput").addEventListener("input",renderProducts);
 document.getElementById("year").textContent=new Date().getFullYear();
 renderCategories();renderProducts();updateCart();
 </script>
-</body></html>
+</body></>
