@@ -1,0 +1,248 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M.Onais Admin Panel</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f4f9;font-family:Arial,sans-serif;color:#17243a}
+header{background:#071a35;color:white;padding:20px;text-align:center}
+header h2{margin:0;color:#f4bd28}
+.container{max-width:850px;margin:25px auto;padding:15px}
+.card{background:white;padding:20px;border-radius:14px;margin-bottom:18px;box-shadow:0 4px 15px #0001}
+input,select,textarea{width:100%;padding:12px;margin:8px 0 14px;border:1px solid #ddd;border-radius:8px}
+button{padding:12px 17px;border:0;border-radius:8px;background:#071a35;color:white;font-weight:bold;cursor:pointer}
+.gold{background:#f4bd28;color:#071a35}
+.danger{background:#b42318}
+.product{border-bottom:1px solid #ddd;padding:14px 0;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.product img{width:55px;height:55px;object-fit:cover;border-radius:8px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+
+<header>
+<h2>M.Onais Admin Panel</h2>
+<p>Online Autos & Mega Mart</p>
+</header>
+
+<div class="container">
+
+<div class="card" id="loginBox">
+<h3>Admin Login</h3>
+<input id="email" type="email" placeholder="Admin Email">
+<input id="password" type="password" placeholder="Password">
+<button onclick="login()">Login</button>
+<p id="loginMessage"></p>
+</div>
+
+<div id="dashboard" class="hidden">
+
+<div class="card">
+<h3>Product Management</h3>
+
+<form id="productForm">
+<input id="productName" placeholder="Product Name" required>
+
+<select id="category" required>
+<option value="">Select Category</option>
+<option>Motorcycle Spare Parts</option>
+<option>Bicycle Spare Parts</option>
+<option>Electrical Items</option>
+<option>Tools & Accessories</option>
+<option>Kitchen Products</option>
+<option>Home & Living</option>
+<option>General Products</option>
+<option>More Products</option>
+</select>
+
+<input id="price" type="number" min="0" placeholder="Price (Rs.)">
+
+<input id="icon" placeholder="Product Icon (e.g. 🔧)" value="📦">
+
+<input id="imageUrl" type="url" placeholder="Product Image URL (optional)">
+
+<textarea id="description" placeholder="Product Description"></textarea>
+
+<button class="gold" type="submit" id="saveButton">Add Product</button>
+<button type="button" onclick="resetForm()">Clear</button>
+</form>
+<p id="message"></p>
+</div>
+
+<div class="card">
+<h3>All Products</h3>
+<div id="productList">Loading...</div>
+</div>
+
+<button onclick="logout()" class="danger">Logout</button>
+</div>
+</div>
+
+<script type="module">
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+
+import {
+getAuth,onAuthStateChanged,
+signInWithEmailAndPassword,signOut
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+import {
+getFirestore,collection,addDoc,
+getDocs,updateDoc,deleteDoc,doc,
+serverTimestamp
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+const firebaseConfig = {
+apiKey: "AIzaSyBBKzsdOcR9PIod20CWfhoga1J7-26eCqo",
+authDomain: "m-onais-store.firebaseapp.com",
+projectId: "m-onais-store",
+storageBucket: "m-onais-store.firebasestorage.app",
+messagingSenderId: "836592239993",
+appId: "1:836592239993:web:eb760627bd319500d75ba8",
+measurementId: "G-4FG680H3YZ"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+let editingId = null;
+
+const $ = id => document.getElementById(id);
+
+function safe(value){
+return String(value ?? "").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",
+'"':"&quot;","'":"&#39;"
+})[c]);
+}
+
+window.login = async function(){
+try{
+$("loginMessage").textContent="Signing in...";
+await signInWithEmailAndPassword(
+auth,$("email").value.trim(),$("password").value
+);
+$("loginMessage").textContent="";
+}catch(e){
+$("loginMessage").textContent=e.message;
+}
+};
+
+window.logout = () => signOut(auth);
+
+onAuthStateChanged(auth,user=>{
+$("loginBox").classList.toggle("hidden",!!user);
+$("dashboard").classList.toggle("hidden",!user);
+if(user) loadProducts();
+});
+
+async function loadProducts(){
+try{
+const snapshot=await getDocs(collection(db,"products"));
+const list=$("productList");
+
+if(snapshot.empty){
+list.innerHTML="No products added yet.";
+return;
+}
+
+list.innerHTML="";
+
+snapshot.forEach(item=>{
+const p=item.data();
+const div=document.createElement("div");
+div.className="product";
+
+const img=p.imageUrl
+? `<img src="${safe(p.imageUrl)}" alt="">`
+: `<span style="font-size:30px">${safe(p.icon||"📦")}</span>`;
+
+div.innerHTML=`
+<div style="display:flex;align-items:center;gap:12px;min-width:0">
+${img}
+<div>
+<strong>${safe(p.name)}</strong><br>
+<small>${safe(p.category)} · Rs. ${safe(p.price??"On request")}</small>
+</div>
+</div>
+<div style="display:flex;gap:5px;flex-wrap:wrap">
+<button class="gold edit">Edit</button>
+<button class="danger delete">Delete</button>
+</div>`;
+
+div.querySelector(".edit").onclick=()=>editProduct(item.id,p);
+div.querySelector(".delete").onclick=()=>removeProduct(item.id);
+
+list.appendChild(div);
+});
+
+}catch(e){
+$("productList").textContent="Error: "+e.message;
+}
+}
+
+$("productForm").addEventListener("submit",async e=>{
+e.preventDefault();
+
+const data={
+name:$("productName").value.trim(),
+category:$("category").value,
+price:$("price").value===""?null:Number($("price").value),
+icon:$("icon").value.trim()||"📦",
+imageUrl:$("imageUrl").value.trim(),
+description:$("description").value.trim(),
+updatedAt:serverTimestamp()
+};
+
+try{
+if(editingId){
+await updateDoc(doc(db,"products",editingId),data);
+$("message").textContent="Product updated successfully!";
+}else{
+data.createdAt=serverTimestamp();
+await addDoc(collection(db,"products"),data);
+$("message").textContent="Product added successfully!";
+}
+resetForm();
+await loadProducts();
+}catch(e){
+$("message").textContent="Error: "+e.message;
+}
+});
+
+function editProduct(id,p){
+editingId=id;
+$("productName").value=p.name||"";
+$("category").value=p.category||"";
+$("price").value=p.price??"";
+$("icon").value=p.icon||"📦";
+$("imageUrl").value=p.imageUrl||"";
+$("description").value=p.description||"";
+$("saveButton").textContent="Update Product";
+window.scrollTo({top:0,behavior:"smooth"});
+}
+
+async function removeProduct(id){
+if(!confirm("Delete this product?"))return;
+try{
+await deleteDoc(doc(db,"products",id));
+await loadProducts();
+}catch(e){
+alert("Error: "+e.message);
+}
+}
+
+window.resetForm=function(){
+editingId=null;
+$("productForm").reset();
+$("icon").value="📦";
+$("saveButton").textContent="Add Product";
+};
+</script>
+</body>
+</html>
