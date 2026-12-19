@@ -246,3 +246,14 @@ $("saveButton").textContent="Add Product";
 </script>
 </body>
 </html>
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /products/{productId} {
+      allow read: if true;
+      allow write: if request.auth != null
+        && request.auth.token.email == "YOUR_ADMIN_EMAIL";
+    }
+  }
+}
