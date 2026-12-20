@@ -280,7 +280,7 @@ async function loadStoreProducts(){
  grid.innerHTML='<div class="empty">Loading products...</div>';
  try{
   const snapshot=await getDocs(collection(db,"products"));
-  products=snapshot.docs.map(d=>({id:d.id,...d.data()})).filter(p=>String(p.name||"").trim() && String(p.name||"").trim().toLowerCase()!=="sample product");
+  products=snapshot.docs.map(d=>({id:d.id,...d.data()}));
   renderCategories();
   renderProducts();
  }catch(error){
