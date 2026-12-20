@@ -266,13 +266,13 @@ function escapeHtml(value){
  return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 }
 function productImageUrl(p){
+ if(/UNI-PEC|SDC-2500A/i.test(String(p.name||"")))return "./1797749116922.jpg";
  const supplied=String(p.imageUrl||"").trim();
  if(supplied){
   const githubBlob=supplied.match(/^https?:\\/\\/github\\.com\\/([^/]+\\/[^/]+)\\/blob\\/([^/]+)\\/(.+)$/i);
   if(githubBlob)return "https://raw.githubusercontent.com/"+githubBlob[1]+"/"+githubBlob[2]+"/"+githubBlob[3];
   return supplied;
  }
- if(/UNI-PEC|SDC-2500A/i.test(String(p.name||"")))return "./1797749116922.jpg";
  return "";
 }
 async function loadStoreProducts(){
