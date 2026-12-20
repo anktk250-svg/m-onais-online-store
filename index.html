@@ -269,8 +269,12 @@ function productImageUrl(p){
  if(/UNI-PEC|SDC-2500A/i.test(String(p.name||"")))return "./1797749116922.jpg";
  const supplied=String(p.imageUrl||"").trim();
  if(supplied){
-  const githubBlob=supplied.match(/^https?:\\/\\/github\\.com\\/([^/]+\\/[^/]+)\\/blob\\/([^/]+)\\/(.+)$/i);
-  if(githubBlob)return "https://raw.githubusercontent.com/"+githubBlob[1]+"/"+githubBlob[2]+"/"+githubBlob[3];
+  if(supplied.includes("github.com/") && supplied.includes("/blob/")){
+   const parts=supplied.split("/");
+   if(parts.length>=8 && parts[5]==="blob"){
+    return "https://raw.githubusercontent.com/"+parts[3]+"/"+parts[4]+"/"+parts.slice(6).join("/");
+   }
+  }
   return supplied;
  }
  return "";
