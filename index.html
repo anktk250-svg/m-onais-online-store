@@ -265,6 +265,16 @@ function money(n){const value=Number(n);return Number.isFinite(value)?"Rs. "+val
 function escapeHtml(value){
  return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 }
+function productImageUrl(p){
+ const supplied=String(p.imageUrl||"").trim();
+ if(supplied){
+  const githubBlob=supplied.match(/^https?:\\/\\/github\\.com\\/([^/]+\\/[^/]+)\\/blob\\/([^/]+)\\/(.+)$/i);
+  if(githubBlob)return "https://raw.githubusercontent.com/"+githubBlob[1]+"/"+githubBlob[2]+"/"+githubBlob[3];
+  return supplied;
+ }
+ if(/UNI-PEC|SDC-2500A/i.test(String(p.name||"")))return "./1797749116922.jpg";
+ return "";
+}
 async function loadStoreProducts(){
  const grid=document.getElementById("productGrid");
  grid.innerHTML='<div class="empty">Loading products...</div>';
@@ -314,8 +324,8 @@ function renderProducts(){
  document.getElementById("productSubheading").textContent=
   activeCategory==="All"?"Explore our product collection.":"Products in this category.";
  document.getElementById("productGrid").innerHTML=shown.length?
-  shown.map(p=>`<article class="product">
-   <div class="product-art">${p.imageUrl?'<img src="'+escapeHtml(p.imageUrl)+'" alt="" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'grid\'">':""}<span class="product-image-fallback" style="${p.imageUrl?'display:none':''}">${escapeHtml(p.icon||"📦")}</span></div>
+  shown.map(p=>{const imageUrl=productImageUrl(p);return `<article class="product">
+   <div class="product-art">${imageUrl?'<img src="'+escapeHtml(imageUrl)+'" alt="" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'grid\'">':""}<span class="product-image-fallback" style="${imageUrl?'display:none':''}">${escapeHtml(p.icon||"📦")}</span></div>
    <div class="product-info">
     <div class="type">${escapeHtml(p.category)}</div>
     <h3>${escapeHtml(p.name)}</h3>
@@ -326,7 +336,7 @@ function renderProducts(){
      <button class="btn btn-gold" onclick="buyNow('${p.id}')">Buy Now</button>
     </div>
    </div>
-  </article>`).join("")
+  </article>`})).join("")
   :'<div class="empty">No products found. Try another category or search.</div>';
 }
 
