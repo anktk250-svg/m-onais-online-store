@@ -261,7 +261,7 @@ let products = [];
 let activeCategory="All";
 let cart=[];
 
-function money(n){return "Rs. "+Number(n).toLocaleString("en-PK");}
+function money(n){const value=Number(n);return Number.isFinite(value)?"Rs. "+value.toLocaleString("en-PK"):"Price on request";}
 function escapeHtml(value){
  return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 }
@@ -270,7 +270,7 @@ async function loadStoreProducts(){
  grid.innerHTML='<div class="empty">Loading products...</div>';
  try{
   const snapshot=await getDocs(collection(db,"products"));
-  products=snapshot.docs.map(d=>({id:d.id,...d.data()}));
+  products=snapshot.docs.map(d=>({id:d.id,...d.data()})).filter(p=>String(p.name||"").trim() && String(p.name||"").trim().toLowerCase()!=="sample product");
   renderCategories();
   renderProducts();
  }catch(error){
@@ -320,7 +320,7 @@ function renderProducts(){
     <div class="type">${escapeHtml(p.category)}</div>
     <h3>${escapeHtml(p.name)}</h3>
     ${p.description?'<p class="product-description">'+escapeHtml(p.description)+'</p>':''}
-    <div class="price">${p.price===null?"Price on request":money(p.price)}</div>
+    <div class="price">${p.price===null||p.price===undefined||p.price===""?"Price on request":money(p.price)}</div>
     <div class="product-actions">
      <button class="btn btn-dark" onclick="addToCart('${p.id}')">Add to Cart</button>
      <button class="btn btn-gold" onclick="buyNow('${p.id}')">Buy Now</button>
