@@ -219,7 +219,22 @@ footer a{display:block;margin:5px 0}
   <p class="note">Final prices and availability will be confirmed by the seller. WhatsApp ordering becomes active after the store owner adds the business number. Never enter bank-card PINs or passwords on this demo store.</p>
  </div>
 </div>
-<script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBBKzsdOcR9PIod20CWfhoga1J7-26eCqo",
+  authDomain: "m-onais-store.firebaseapp.com",
+  projectId: "m-onais-store",
+  storageBucket: "m-onais-store.firebasestorage.app",
+  messagingSenderId: "836592239993",
+  appId: "1:836592239993:web:eb760627bd319500d75ba8",
+  measurementId: "G-4FG680H3YZ"
+};
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
 /* Add your real business WhatsApp number before accepting orders. */
 const WHATSAPP_NUMBER = "923000000000";
 
@@ -238,22 +253,27 @@ const categories = [
 
 /* Replace sample product names/icons with your real products.
    Set price to a number only when the actual selling price is known. */
-const products = [
- {id:1,name:"Motorcycle Spare Part",category:"Motorcycle Spare Parts",icon:"🏍️",price:null},
- {id:2,name:"Bicycle Accessory",category:"Bicycle Spare Parts",icon:"🚲",price:null},
- {id:3,name:"LED Bulb / Electrical Item",category:"Electrical Items",icon:"💡",price:null},
- {id:4,name:"Hand Tool Set",category:"Tools & Accessories",icon:"🔧",price:null},
- {id:5,name:"Kitchen Essential",category:"Kitchen Products",icon:"🍳",price:null},
- {id:6,name:"Home & Living Essential",category:"Home & Living",icon:"🏡",price:null},
- {id:7,name:"Everyday Multi-purpose Item",category:"General Products",icon:"🛍️",price:null},
- {id:8,name:"More Useful Products",category:"More Products",icon:"📦",price:null},
- {id:9,name:"Motorcycle Accessory",category:"Motorcycle Spare Parts",icon:"🛞",price:null},
- {id:10,name:"Electrical Accessories",category:"Electrical Items",icon:"🔌",price:null}
-];
+let products = [];
 let activeCategory="All";
 let cart=[];
 
 function money(n){return "Rs. "+Number(n).toLocaleString("en-PK");}
+function escapeHtml(value){
+ return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+}
+async function loadStoreProducts(){
+ const grid=document.getElementById("productGrid");
+ grid.innerHTML='<div class="empty">Loading products...</div>';
+ try{
+  const snapshot=await getDocs(collection(db,"products"));
+  products=snapshot.docs.map(d=>({id:d.id,...d.data()}));
+  renderCategories();
+  renderProducts();
+ }catch(error){
+  grid.innerHTML='<div class="empty">Products could not be loaded. Please try again later.</div>';
+  console.error("Product loading error:",error);
+ }
+}
 
 function renderCategories(){
  const grid=document.getElementById("categoryGrid");
@@ -291,14 +311,14 @@ function renderProducts(){
   activeCategory==="All"?"Explore our product collection.":"Products in this category.";
  document.getElementById("productGrid").innerHTML=shown.length?
   shown.map(p=>`<article class="product">
-   <div class="product-art"><small>Sample listing</small>${p.icon}</div>
+   <div class="product-art">${p.imageUrl?'<img src="'+escapeHtml(p.imageUrl)+'" alt="'+escapeHtml(p.name)+'" style="width:100%;height:100%;object-fit:contain">':p.icon}</div>
    <div class="product-info">
-    <div class="type">${p.category}</div>
-    <h3>${p.name}</h3>
+    <div class="type">${escapeHtml(p.category)}</div>
+    <h3>${escapeHtml(p.name)}</h3>
     <div class="price">${p.price===null?"Price on request":money(p.price)}</div>
     <div class="product-actions">
-     <button class="btn btn-dark" onclick="addToCart(${p.id})">Add to Cart</button>
-     <button class="btn btn-gold" onclick="buyNow(${p.id})">Buy Now</button>
+     <button class="btn btn-dark" onclick="addToCart('${p.id}')">Add to Cart</button>
+     <button class="btn btn-gold" onclick="buyNow('${p.id}')">Buy Now</button>
     </div>
    </div>
   </article>`).join("")
@@ -312,7 +332,7 @@ function filterCategory(name){
  document.getElementById("products").scrollIntoView({behavior:"smooth"});
 }
 function addToCart(id){
- const p=products.find(x=>x.id===id);
+ const p=products.find(x=>String(x.id)===String(id));
  const existing=cart.find(x=>x.id===id);
  if(existing)existing.qty++;
  else cart.push({...p,qty:1});
@@ -376,7 +396,7 @@ document.getElementById("cartOverlay").addEventListener("click",e=>{
  if(e.target.id==="cartOverlay")closeCart();
 });
 renderCategories();
-renderProducts();
+loadStoreProducts();
 updateCart();
 </script>
 </body>
