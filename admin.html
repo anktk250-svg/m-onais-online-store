@@ -63,9 +63,7 @@ button{padding:12px 17px;border:0;border-radius:8px;background:#071a35;color:whi
 <input id="icon" placeholder="Product Icon (e.g. 🔧)" value="📦">
 
 <input id="imageUrl" type="url" placeholder="Product Image URL (optional)">
-<label for="productImage">Or choose product photo from your mobile</label>
-<input id="productImage" type="file" accept="image/*">
-<small>Image files only, maximum 5 MB.</small>
+<small>Upload the photo to your GitHub repository first, then paste its image link here.</small>
 
 <textarea id="description" placeholder="Product Description"></textarea>
 
@@ -99,9 +97,6 @@ getDocs,updateDoc,deleteDoc,doc,
 serverTimestamp
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
-import {
-getStorage,ref as storageRef,uploadBytes,getDownloadURL
-} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-storage.js";
 
 const firebaseConfig = {
 apiKey: "AIzaSyBBKzsdOcR9PIod20CWfhoga1J7-26eCqo",
@@ -116,7 +111,6 @@ measurementId: "G-4FG680H3YZ"
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
-const storage = getStorage(app);
 
 let editingId = null;
 
@@ -213,19 +207,6 @@ $("productList").textContent="Error: "+e.message;
 $("productForm").addEventListener("submit",async e=>{
 e.preventDefault();
 
-const selectedImage = $("productImage").files[0];
-
-if (selectedImage) {
-  if (!selectedImage.type.startsWith("image/")) {
-    $("message").textContent = "Please choose an image file.";
-    return;
-  }
-  if (selectedImage.size > 5 * 1024 * 1024) {
-    $("message").textContent = "Image must be 5 MB or smaller.";
-    return;
-  }
-}
-
 const data={
 name:$("productName").value.trim(),
 category:$("category").value,
@@ -237,13 +218,6 @@ updatedAt:serverTimestamp()
 };
 
 try{
-if (selectedImage) {
-  $("message").textContent = "Uploading product photo...";
-  const safeName = selectedImage.name.replace(/[^a-zA-Z0-9._-]/g, "_");
-  const photoRef = storageRef(storage, "products/" + Date.now() + "_" + safeName);
-  const uploaded = await uploadBytes(photoRef, selectedImage);
-  data.imageUrl = await getDownloadURL(uploaded.ref);
-}
 if(editingId){
 await updateDoc(doc(db,"products",editingId),data);
 $("message").textContent="Product updated successfully!";
@@ -284,7 +258,6 @@ alert("Error: "+e.message);
 window.resetForm=function(){
 editingId=null;
 $("productForm").reset();
-$("productImage").value="";
 $("icon").value="📦";
 $("saveButton").textContent="Add Product";
 };
