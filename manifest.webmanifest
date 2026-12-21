@@ -11,9 +11,9 @@
   "theme_color": "#071a35",
   "icons": [
     {
-      "src": "/m-onais-online-store/icons/icon.svg",
+      "src": "/m-onais-online-store/icons/icon-192.png",
       "sizes": "192x192",
-      "type": "image/svg+xml",
+      "type": "image/png",
       "purpose": "any"
     },
     {
