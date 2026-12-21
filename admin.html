@@ -15,16 +15,17 @@
 <label>کیٹیگری</label><select id="category" required><option value="">Select Category</option><option>Motorcycle Spare Parts</option><option>Bicycle Spare Parts</option><option>Electrical Items</option><option>Tools & Accessories</option><option>Kitchen Products</option><option>Home & Living</option><option>General Products</option><option>More Products</option></select>
 <div class="grid"><div><label>خریداری قیمت فی عدد (نجی)</label><input id="purchasePrice" type="number" min="0" step="0.01" required></div><div><label>فروخت کی قیمت فی عدد (عوامی)</label><input id="price" type="number" min="0" step="0.01" required></div></div>
 <label id="quantityLabel">ابتدائی مقدار</label><input id="quantity" type="number" min="0" step="1" required>
-<label>پروڈکٹ آئیکن</label><input id="icon" value="📦" placeholder="مثلاً 🔧"><label>تصویر کا لنک (اختیاری)</label><input id="imageUrl" type="url" placeholder="Product Image URL (optional)"><label>تفصیل</label><textarea id="description" placeholder="Product Description"></textarea>
+<label>پروڈکٹ آئیکن</label><input id="icon" value="📦" placeholder="مثلاً 🔧"><label>سامان کی تصویر موبائل سے اپلوڈ کریں</label><input id="imageFile" type="file" accept="image/*"><small>تصویر منتخب کریں؛ اپلوڈ ہو کر خود محفوظ ہو جائے گی۔</small><label>تصویر کا لنک (اختیاری متبادل)</label><input id="imageUrl" type="url" placeholder="اگر تصویر اپلوڈ نہ کریں تو لنک درج کریں"><label>تفصیل</label><textarea id="description" placeholder="Product Description"></textarea>
 <button class="gold" type="submit" id="saveButton">سامان محفوظ کریں</button> <button type="button" onclick="resetForm()">صاف کریں</button></form><p id="message" role="status"></p></div>
 <div class="card"><h3>تمام سامان اور نجی اسٹاک</h3><div id="productList">Loading...</div></div>
 <div class="card"><h3>حالیہ فروخت کا نجی ریکارڈ</h3><div id="salesList">Loading...</div></div><button onclick="logout()" class="danger">Logout</button></div></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
-import {getFirestore,collection,addDoc,getDocs,updateDoc,deleteDoc,doc,serverTimestamp,runTransaction,query,orderBy,limit,setDoc,deleteField} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+import {getFirestore,collection,getDocs,updateDoc,deleteDoc,doc,serverTimestamp,runTransaction,query,orderBy,limit,deleteField} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+import {getStorage,ref as storageRef,uploadBytes,getDownloadURL} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-storage.js";
 const firebaseConfig={apiKey:"AIzaSyBBKzsdOcR9PIod20CWfhoga1J7-26eCqo",authDomain:"m-onais-store.firebaseapp.com",projectId:"m-onais-store",storageBucket:"m-onais-store.firebasestorage.app",messagingSenderId:"836592239993",appId:"1:836592239993:web:eb760627bd319500d75ba8",measurementId:"G-4FG680H3YZ"};
-const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),ADMIN_EMAIL="anktk250@gmail.com";
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),storage=getStorage(app),ADMIN_EMAIL="anktk250@gmail.com";
 let editingId=null,productsCache=[],inventoryMap={};const $=id=>document.getElementById(id);
 const money=n=>"Rs. "+Number(n||0).toLocaleString("en-PK",{maximumFractionDigits:2});
 function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
@@ -37,10 +38,41 @@ function inv(p){return inventoryMap[p.id]||{purchasePrice:0,quantity:0,soldQuant
 function renderProducts(){const list=$("productList");if(!productsCache.length){list.textContent="ابھی کوئی سامان شامل نہیں کیا گیا۔";return;}list.innerHTML="";productsCache.forEach(p=>{const v=inv(p),rem=Number(v.remainingQuantity||0),div=document.createElement("div");div.className="product";const image=p.imageUrl?'<img src="'+safe(p.imageUrl)+'" alt="">':'<span style="font-size:30px">'+safe(p.icon||"📦")+'</span>';div.innerHTML='<div class="product-info">'+image+'<div><strong>'+safe(p.name)+'</strong><br><small>'+safe(p.category)+'</small><br><small>فروخت قیمت: '+money(p.price)+'</small><br><small>باقی: '+rem+' · فروخت شدہ: '+Number(v.soldQuantity||0)+'</small><br><small>خریداری قیمت (نجی): '+money(v.purchasePrice)+'</small></div></div><div class="actions"><button class="gold edit">Edit</button><button class="danger delete">Delete</button></div><div class="sale-row"><input class="saleQty" type="number" min="1" step="1" max="'+rem+'" placeholder="تعداد" '+(rem<1?'disabled':'')+'><button class="recordSale" '+(rem<1?'disabled':'')+'>فروخت درج کریں</button></div>';div.querySelector(".edit").onclick=()=>editProduct(p);div.querySelector(".delete").onclick=()=>removeProduct(p.id);div.querySelector(".recordSale").onclick=()=>recordSale(p.id,div.querySelector(".saleQty").value);list.appendChild(div);});}
 function renderSummary(){let cost=0,value=0,units=0;productsCache.forEach(p=>{const v=inv(p),r=Number(v.remainingQuantity||0);cost+=r*Number(v.purchasePrice||0);value+=r*Number(p.price||0);units+=r;});$("stockCost").textContent=money(cost);$("stockSaleValue").textContent=money(value);$("stockUnits").textContent=units;}
 async function loadSales(){try{const s=await getDocs(query(collection(db,"sales"),orderBy("createdAt","desc"),limit(20)));const rows=s.docs.map(d=>d.data());$("salesTotal").textContent=money(rows.reduce((n,x)=>n+Number(x.total||0),0));$("salesList").innerHTML=rows.length?rows.map(x=>'<div class="product"><div><strong>'+safe(x.productName)+'</strong><br><small>تعداد: '+Number(x.quantity||0)+' · '+money(x.total)+'</small></div><small>'+(x.createdAt?.toDate?x.createdAt.toDate().toLocaleString("ur-PK"):"")+'</small></div>').join(""):"ابھی کوئی فروخت درج نہیں ہوئی۔";}catch(e){$("salesList").textContent="فروخت کا ریکارڈ لوڈ نہیں ہوا: "+e.message;}}
-$("productForm").addEventListener("submit",async e=>{e.preventDefault();const qty=Number($("quantity").value),purchase=Number($("purchasePrice").value),sell=Number($("price").value);if(!Number.isInteger(qty)||qty<0||purchase<0||sell<0){$("message").textContent="درست قیمت اور مکمل عددی مقدار درج کریں۔";return;}const publicData={name:$("productName").value.trim(),category:$("category").value,price:sell,icon:$("icon").value.trim()||"📦",imageUrl:$("imageUrl").value.trim(),description:$("description").value.trim(),updatedAt:serverTimestamp()};const oldInv=editingId?inv(productsCache.find(p=>p.id===editingId)):null;const sold=oldInv?Number(oldInv.soldQuantity||0):0;const privateData={purchasePrice:purchase,quantity:qty+sold,soldQuantity:sold,remainingQuantity:qty,updatedAt:serverTimestamp()};try{if(editingId){const pid=editingId;await runTransaction(db,async tx=>{tx.update(doc(db,"products",pid),publicData);tx.set(doc(db,"inventory",pid),privateData,{merge:true});});$("message").textContent="پروڈکٹ اور نجی اسٹاک اپ ڈیٹ ہوگئے۔";}else{const productRef=doc(collection(db,"products"));await runTransaction(db,async tx=>{tx.set(productRef,{...publicData,createdAt:serverTimestamp()});tx.set(doc(db,"inventory",productRef.id),{...privateData,createdAt:serverTimestamp()});});$("message").textContent="پروڈکٹ اور نجی اسٹاک محفوظ ہوگئے۔";}resetForm();await refreshAll();}catch(err){$("message").textContent="محفوظ نہیں ہو سکا: "+err.message;}});
-function editProduct(p){const v=inv(p);editingId=p.id;$("productName").value=p.name||"";$("category").value=p.category||"";$("purchasePrice").value=v.purchasePrice??"";$("price").value=p.price??"";$("quantity").value=Number(v.remainingQuantity||0);$("quantityLabel").textContent="باقی موجود مقدار";$("icon").value=p.icon||"📦";$("imageUrl").value=p.imageUrl||"";$("description").value=p.description||"";$("formTitle").textContent="سامان میں ترمیم";$("saveButton").textContent="تبدیلی محفوظ کریں";window.scrollTo({top:0,behavior:"smooth"});}
+$("productForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const qty=Number($("quantity").value),purchase=Number($("purchasePrice").value),sell=Number($("price").value),file=$("imageFile").files[0];
+ if(!Number.isInteger(qty)||qty<0||purchase<0||sell<0){$("message").textContent="درست قیمت اور مکمل عددی مقدار درج کریں۔";return;}
+ if(file&&!file.type.startsWith("image/")){$("message").textContent="براہِ کرم تصویر والی فائل منتخب کریں۔";return;}
+ $("saveButton").disabled=true;$("message").textContent="سامان محفوظ ہو رہا ہے...";
+ try{
+  let pid=editingId;
+  if(!pid)pid=doc(collection(db,"products")).id;
+  let imageUrl=$("imageUrl").value.trim();
+  if(file){
+   const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+   const imageRef=storageRef(storage,"product-images/"+pid+"/"+Date.now()+"-"+safeName);
+   await uploadBytes(imageRef,file,{contentType:file.type});
+   imageUrl=await getDownloadURL(imageRef);
+  }
+  const publicData={name:$("productName").value.trim(),category:$("category").value,price:sell,icon:$("icon").value.trim()||"📦",imageUrl,description:$("description").value.trim(),updatedAt:serverTimestamp()};
+  const oldInv=editingId?inv(productsCache.find(p=>p.id===editingId)):null;
+  const sold=oldInv?Number(oldInv.soldQuantity||0):0;
+  const privateData={purchasePrice:purchase,quantity:qty+sold,soldQuantity:sold,remainingQuantity:qty,updatedAt:serverTimestamp()};
+  if(editingId){
+   await runTransaction(db,async tx=>{tx.update(doc(db,"products",pid),publicData);tx.set(doc(db,"inventory",pid),privateData,{merge:true});});
+   $("message").textContent="پروڈکٹ، تصویر اور نجی اسٹاک اپ ڈیٹ ہوگئے۔";
+  }else{
+   const productRef=doc(db,"products",pid);
+   await runTransaction(db,async tx=>{tx.set(productRef,{...publicData,createdAt:serverTimestamp()});tx.set(doc(db,"inventory",pid),{...privateData,createdAt:serverTimestamp()});});
+   $("message").textContent="پروڈکٹ، تصویر اور نجی اسٹاک محفوظ ہوگئے۔";
+  }
+  resetForm();await refreshAll();
+ }catch(err){$("message").textContent="محفوظ نہیں ہو سکا: "+err.message;}
+ finally{$("saveButton").disabled=false;}
+});
+function editProduct(p){const v=inv(p);editingId=p.id;$("imageFile").value="";$("productName").value=p.name||"";$("category").value=p.category||"";$("purchasePrice").value=v.purchasePrice??"";$("price").value=p.price??"";$("quantity").value=Number(v.remainingQuantity||0);$("quantityLabel").textContent="باقی موجود مقدار";$("icon").value=p.icon||"📦";$("imageUrl").value=p.imageUrl||"";$("description").value=p.description||"";$("formTitle").textContent="سامان میں ترمیم";$("saveButton").textContent="تبدیلی محفوظ کریں";window.scrollTo({top:0,behavior:"smooth"});}
 async function recordSale(id,raw){const qty=Number(raw);if(!Number.isInteger(qty)||qty<1){alert("فروخت کی درست مقدار درج کریں۔");return;}try{await runTransaction(db,async tx=>{const pr=doc(db,"products",id),ir=doc(db,"inventory",id),ps=await tx.get(pr),is=await tx.get(ir);if(!ps.exists()||!is.exists())throw new Error("اس پروڈکٹ کا نجی اسٹاک پہلے درج کریں۔");const p=ps.data(),v=is.data(),rem=Number(v.remainingQuantity||0);if(qty>rem)throw new Error("اتنا اسٹاک موجود نہیں۔ باقی مقدار: "+rem);const price=Number(p.price||0),saleRef=doc(collection(db,"sales"));tx.update(ir,{soldQuantity:Number(v.soldQuantity||0)+qty,remainingQuantity:rem-qty,updatedAt:serverTimestamp()});tx.set(saleRef,{productId:id,productName:p.name||"",quantity:qty,unitPrice:price,total:qty*price,createdAt:serverTimestamp()});});await refreshAll();}catch(e){alert("فروخت درج نہیں ہوئی: "+e.message);}}
 async function removeProduct(id){if(!confirm("پروڈکٹ اور اس کا نجی اسٹاک حذف کریں؟ فروخت کا پرانا ریکارڈ برقرار رہے گا۔"))return;try{await deleteDoc(doc(db,"products",id));await deleteDoc(doc(db,"inventory",id));await refreshAll();}catch(e){alert("حذف نہیں ہوا: "+e.message);}}
-window.resetForm=()=>{editingId=null;$("productForm").reset();$("icon").value="📦";$("formTitle").textContent="نیا سامان شامل کریں";$("quantityLabel").textContent="ابتدائی مقدار";$("saveButton").textContent="سامان محفوظ کریں";};
+window.resetForm=()=>{editingId=null;$("productForm").reset();$("imageFile").value="";$("icon").value="📦";$("formTitle").textContent="نیا سامان شامل کریں";$("quantityLabel").textContent="ابتدائی مقدار";$("saveButton").textContent="سامان محفوظ کریں";};
 </script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(err=>console.error("PWA setup:",err)));}</script>
 </body></html>
