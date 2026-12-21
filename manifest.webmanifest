@@ -1,5 +1,5 @@
 {
-  "id": "/m-onais-online-store/",
+  "id": "/m-onais-online-store/app.html",
   "name": "M.Onais Online Autos & Mega Mart",
   "short_name": "M.Onais",
   "description": "M.Onais online store and private shop management",
@@ -17,10 +17,10 @@
       "purpose": "any"
     },
     {
-      "src": "/m-onais-online-store/icons/icon.svg",
+      "src": "/m-onais-online-store/icons/icon-512.png",
       "sizes": "512x512",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }
