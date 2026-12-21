@@ -5,6 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071a35">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <title>M.Onais App</title>
 <style>
 *{box-sizing:border-box}
@@ -85,5 +87,8 @@ footer{text-align:center;padding:20px;color:#667085}
 <footer>
 © 2026 M.Onais — All Rights Reserved
 </footer>
+<script>
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(err=>console.error("PWA setup:",err)));}
+</script>
 </body>
 </html>
