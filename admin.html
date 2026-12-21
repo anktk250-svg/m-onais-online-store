@@ -15,7 +15,7 @@
 <label>کیٹیگری</label><select id="category" required><option value="">Select Category</option><option>Motorcycle Spare Parts</option><option>Bicycle Spare Parts</option><option>Electrical Items</option><option>Tools & Accessories</option><option>Kitchen Products</option><option>Home & Living</option><option>General Products</option><option>More Products</option></select>
 <div class="grid"><div><label>خریداری قیمت فی عدد (نجی)</label><input id="purchasePrice" type="number" min="0" step="0.01" required></div><div><label>فروخت کی قیمت فی عدد (عوامی)</label><input id="price" type="number" min="0" step="0.01" required></div></div>
 <label id="quantityLabel">ابتدائی مقدار</label><input id="quantity" type="number" min="0" step="1" required>
-<label>پروڈکٹ آئیکن</label><input id="icon" value="📦" placeholder="مثلاً 🔧"><label>سامان کی تصویر موبائل سے اپلوڈ کریں</label><input id="imageFile" type="file" accept="image/*"><small>تصویر منتخب کریں؛ اپلوڈ ہو کر خود محفوظ ہو جائے گی۔</small><label>تصویر کا لنک (اختیاری متبادل)</label><input id="imageUrl" type="url" placeholder="اگر تصویر اپلوڈ نہ کریں تو لنک درج کریں"><label>تفصیل</label><textarea id="description" placeholder="Product Description"></textarea>
+<label>پروڈکٹ آئیکن</label><input id="icon" value="📦" placeholder="مثلاً 🔧"><label>سامان کی تصویر موبائل سے اپلوڈ کریں</label><input id="imageFile" type="file" accept="image/*"><small>تصویر منتخب کریں؛ یہ خودکار طور پر چھوٹی ہو کر محفوظ ہوگی۔</small><label>تصویر کا لنک (اختیاری متبادل)</label><input id="imageUrl" type="url" placeholder="اگر تصویر اپلوڈ نہ کریں تو لنک درج کریں"><label>تفصیل</label><textarea id="description" placeholder="Product Description"></textarea>
 <button class="gold" type="submit" id="saveButton">سامان محفوظ کریں</button> <button type="button" onclick="resetForm()">صاف کریں</button></form><p id="message" role="status"></p></div>
 <div class="card"><h3>تمام سامان اور نجی اسٹاک</h3><div id="productList">Loading...</div></div>
 <div class="card"><h3>حالیہ فروخت کا نجی ریکارڈ</h3><div id="salesList">Loading...</div></div><button onclick="logout()" class="danger">Logout</button></div></div>
@@ -23,12 +23,36 @@
 import {initializeApp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 import {getFirestore,collection,getDocs,updateDoc,deleteDoc,doc,serverTimestamp,runTransaction,query,orderBy,limit,deleteField} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
-import {getStorage,ref as storageRef,uploadBytes,getDownloadURL} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-storage.js";
 const firebaseConfig={apiKey:"AIzaSyBBKzsdOcR9PIod20CWfhoga1J7-26eCqo",authDomain:"m-onais-store.firebaseapp.com",projectId:"m-onais-store",storageBucket:"m-onais-store.firebasestorage.app",messagingSenderId:"836592239993",appId:"1:836592239993:web:eb760627bd319500d75ba8",measurementId:"G-4FG680H3YZ"};
-const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),storage=getStorage(app),ADMIN_EMAIL="anktk250@gmail.com";
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),ADMIN_EMAIL="anktk250@gmail.com";
 let editingId=null,productsCache=[],inventoryMap={};const $=id=>document.getElementById(id);
 const money=n=>"Rs. "+Number(n||0).toLocaleString("en-PK",{maximumFractionDigits:2});
 function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+async function compressImage(file){
+ return new Promise((resolve,reject)=>{
+  const reader=new FileReader();
+  reader.onerror=()=>reject(new Error("تصویر نہیں پڑھی جا سکی۔"));
+  reader.onload=()=>{
+   const img=new Image();
+   img.onerror=()=>reject(new Error("یہ تصویر کھولی نہیں جا سکی۔"));
+   img.onload=()=>{
+    const maxSide=1200,scale=Math.min(1,maxSide/Math.max(img.width,img.height));
+    const canvas=document.createElement("canvas");
+    canvas.width=Math.max(1,Math.round(img.width*scale));
+    canvas.height=Math.max(1,Math.round(img.height*scale));
+    const ctx=canvas.getContext("2d");
+    ctx.fillStyle="#ffffff";ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.drawImage(img,0,0,canvas.width,canvas.height);
+    let quality=.78,data=canvas.toDataURL("image/jpeg",quality);
+    while(data.length>650000&&quality>.42){quality-=.07;data=canvas.toDataURL("image/jpeg",quality);}
+    if(data.length>700000){reject(new Error("تصویر ابھی بھی بڑی ہے؛ براہِ کرم چھوٹی تصویر منتخب کریں۔"));return;}
+    resolve(data);
+   };
+   img.src=reader.result;
+  };
+  reader.readAsDataURL(file);
+ });
+}
 window.login=async()=>{try{$("loginMessage").textContent="Signing in...";await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);$("loginMessage").textContent="";}catch(e){$("loginMessage").textContent=e.message;}};
 window.logout=()=>signOut(auth);
 onAuthStateChanged(auth,async user=>{const ok=!!user&&(user.email||"").toLowerCase()===ADMIN_EMAIL.toLowerCase();if(ok){$("loginBox").classList.add("hidden");$("dashboard").classList.remove("hidden");await refreshAll();}else{$("dashboard").classList.add("hidden");$("loginBox").classList.remove("hidden");if(user){$("loginMessage").textContent="Access denied. Admin account only.";await signOut(auth);}}});
@@ -48,12 +72,7 @@ $("productForm").addEventListener("submit",async e=>{
   let pid=editingId;
   if(!pid)pid=doc(collection(db,"products")).id;
   let imageUrl=$("imageUrl").value.trim();
-  if(file){
-   const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-   const imageRef=storageRef(storage,"product-images/"+pid+"/"+Date.now()+"-"+safeName);
-   await uploadBytes(imageRef,file,{contentType:file.type});
-   imageUrl=await getDownloadURL(imageRef);
-  }
+  if(file){imageUrl=await compressImage(file);}
   const publicData={name:$("productName").value.trim(),category:$("category").value,price:sell,icon:$("icon").value.trim()||"📦",imageUrl,description:$("description").value.trim(),updatedAt:serverTimestamp()};
   const oldInv=editingId?inv(productsCache.find(p=>p.id===editingId)):null;
   const sold=oldInv?Number(oldInv.soldQuantity||0):0;
