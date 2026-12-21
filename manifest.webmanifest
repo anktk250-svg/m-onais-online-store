@@ -4,7 +4,7 @@
   "short_name": "M.Onais",
   "description": "M.Onais online store and private shop management",
   "lang": "ur",
-  "start_url": "/m-onais-online-store/index.html",
+  "start_url": "/m-onais-online-store/app.html",
   "scope": "/m-onais-online-store/",
   "display": "standalone",
   "background_color": "#f4f6fa",
