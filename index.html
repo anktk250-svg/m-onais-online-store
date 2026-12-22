@@ -636,6 +636,38 @@ footer a{display:block;margin:5px 0}
  .ad-slide-kicker{font-size:7px!important;padding:4px 7px!important}
 }
 
+
+/* Full promotional product ads: image, copy, price and background transition together */
+.ad-carousel{isolation:isolate;background:linear-gradient(125deg,#071a35,#173e6b 55%,#b77712)!important}
+.ad-carousel-track{position:relative;min-height:280px!important}
+.ad-slide{
+ position:absolute!important;inset:0;width:100%;box-sizing:border-box;
+ display:grid!important;grid-template-columns:1fr 1fr!important;align-items:center;
+ opacity:0;visibility:hidden;pointer-events:none;transform:translateX(24px) scale(.985);
+ transition:opacity .65s ease,transform .65s ease,visibility .65s;
+ background:linear-gradient(115deg,#071a35 0%,#173e6b 60%,#9b6500 100%);
+}
+.ad-slide:nth-child(2){background:linear-gradient(115deg,#4b1530,#b72d52 58%,#f08a32)}
+.ad-slide:nth-child(3){background:linear-gradient(115deg,#073b36,#087e78 58%,#d2a52d)}
+.ad-slide:nth-child(4){background:linear-gradient(115deg,#25245a,#5946a5 58%,#c45b8c)}
+.ad-slide:nth-child(5){background:linear-gradient(115deg,#57300b,#b66a16 58%,#e3b936)}
+.ad-slide:nth-child(6){background:linear-gradient(115deg,#172d45,#28628b 58%,#55a6a0)}
+.ad-slide.is-active{opacity:1;visibility:visible;pointer-events:auto;transform:translateX(0) scale(1);z-index:1}
+.ad-slide-copy h2{font-size:clamp(22px,4vw,36px)!important;font-weight:900!important;letter-spacing:-.5px;text-shadow:0 3px 12px #0005}
+.ad-slide-price{display:inline-block;padding:7px 13px;background:#fff;color:#d92d55;border-radius:9px;font-size:22px!important;box-shadow:0 4px 12px #0003}
+.ad-slide-cta{display:inline-flex;align-items:center;gap:10px;margin-top:12px;padding:8px 14px;border-radius:30px;background:#fff;color:#102b50;font-size:11px;font-weight:900;letter-spacing:.6px}
+.ad-slide-image{width:min(100%,280px)!important;height:220px!important;justify-self:center!important;background:#fff!important;border:4px solid #fff!important;border-radius:18px!important;box-shadow:0 12px 28px #0005!important}
+.ad-slide-image img{width:100%!important;height:100%!important;object-fit:contain!important;padding:8px!important;box-sizing:border-box}
+@media(max-width:620px){
+ .ad-carousel-track{min-height:190px!important}
+ .ad-slide{grid-template-columns:.95fr 1.05fr!important;gap:7px!important;padding:10px 30px 26px!important;min-height:190px!important}
+ .ad-slide-image{width:100%!important;max-width:150px!important;height:142px!important;border-width:3px!important}
+ .ad-slide-copy h2{font-size:15px!important;line-height:1.18!important}
+ .ad-slide-copy p{font-size:10px!important;line-height:1.3!important}
+ .ad-slide-price{font-size:15px!important;padding:5px 8px!important}
+ .ad-slide-cta{font-size:8px!important;padding:6px 9px!important;margin-top:7px}
+}
+
 </style>
 </head>
 <body>
@@ -845,11 +877,13 @@ function renderAdSlider(){
   const image=imageUrl
    ? '<img src="'+escapeHtml(imageUrl)+'" alt="'+escapeHtml(p.name)+'" onerror="this.style.display=&quot;none&quot;;this.nextElementSibling.style.display=&quot;grid&quot;">'
    : '';
-  return '<article class="ad-slide" data-ad-product-id="'+escapeHtml(p.id)+'" style="'+(index===adSlideIndex?'':'display:none')+'">'+
-   '<div class="ad-slide-copy"><span class="ad-slide-kicker">FEATURED AT M.ONAIS</span>'+
+  const promoLines=["M.ONAIS SPECIAL PICK","QUALITY PRODUCTS • GREAT VALUE","DISCOVER YOUR NEXT FAVOURITE","SHOP SMART WITH M.ONAIS","FEATURED PRODUCT"];
+  return '<article class="ad-slide '+(index===adSlideIndex?'is-active':'')+'" data-ad-product-id="'+escapeHtml(p.id)+'" data-slide="'+index+'">'+
+   '<div class="ad-slide-copy"><span class="ad-slide-kicker">'+promoLines[index%promoLines.length]+'</span>'+
    '<h2>'+escapeHtml(p.name||'Featured Product')+'</h2>'+
    '<p>'+escapeHtml(p.description||p.category||'Explore this product at M.Onais Online Autos & Mega Mart.')+'</p>'+
-   '<div class="ad-slide-price">'+(p.price===null||p.price===undefined||p.price===''?'Price on request':money(p.price))+'</div></div>'+
+   '<div class="ad-slide-price">'+(p.price===null||p.price===undefined||p.price===''?'Price on request':money(p.price))+'</div>'+
+   '<span class="ad-slide-cta">VIEW PRODUCT <b>➜</b></span></div>'+
    '<div class="ad-slide-image">'+image+'<span class="ad-slide-fallback" style="'+(imageUrl?'display:none':'')+'">'+escapeHtml(p.icon||'📦')+'</span></div></article>';
  }).join('');
  dots.innerHTML=featured.map((p,index)=>'<button type="button" class="ad-dot '+(index===adSlideIndex?'active':'')+'" data-ad-dot="'+index+'" aria-label="Show advertisement '+(index+1)+'"></button>').join('');
@@ -865,7 +899,7 @@ function showAdSlide(index){
  const featured=products.slice(0,6);
  if(!featured.length)return;
  adSlideIndex=(index+featured.length)%featured.length;
- document.querySelectorAll('#adCarouselTrack .ad-slide[data-ad-product-id]').forEach((slide,i)=>slide.style.display=i===adSlideIndex?'':'none');
+ document.querySelectorAll('#adCarouselTrack .ad-slide[data-ad-product-id]').forEach((slide,i)=>slide.classList.toggle('is-active',i===adSlideIndex));
  document.querySelectorAll('#adDots .ad-dot').forEach((dot,i)=>dot.classList.toggle('active',i===adSlideIndex));
 }
 
