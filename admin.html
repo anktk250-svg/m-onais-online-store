@@ -15,7 +15,7 @@
 <label>کیٹیگری</label><select id="category" required><option value="">Select Category</option><option>Motorcycle Spare Parts</option><option>Bicycle Spare Parts</option><option>Electrical Items</option><option>Tools & Accessories</option><option>Kitchen Products</option><option>Home & Living</option><option>General Products</option><option>More Products</option></select>
 <div class="grid"><div><label>خریداری قیمت فی عدد (نجی)</label><input id="purchasePrice" type="number" min="0" step="0.01" required></div><div><label>فروخت کی قیمت فی عدد (عوامی)</label><input id="price" type="number" min="0" step="0.01" required></div></div>
 <label id="quantityLabel">ابتدائی مقدار</label><input id="quantity" type="number" min="0" step="1" required>
-<label>پروڈکٹ آئیکن</label><input id="icon" value="📦" placeholder="مثلاً 🔧"><label>سامان کی تصویر موبائل سے اپلوڈ کریں</label><input id="imageFile" type="file" accept="image/*"><small>تصویر منتخب کریں؛ یہ خودکار طور پر چھوٹی ہو کر محفوظ ہوگی۔</small><label>تصویر کا لنک (اختیاری متبادل)</label><input id="imageUrl" type="url" placeholder="اگر تصویر اپلوڈ نہ کریں تو لنک درج کریں"><label>تفصیل</label><textarea id="description" placeholder="Product Description"></textarea>
+<label>پروڈکٹ آئیکن</label><input id="icon" value="📦" placeholder="مثلاً 🔧"><label>سامان کی تصویر موبائل سے اپلوڈ کریں</label><input id="imageFile" type="file" accept="image/*"><label class="auto-bg-option"><input id="removeBg" type="checkbox" checked style="width:auto;margin:0 7px 0 0"> تصویر کا بیک گراؤنڈ خودکار طور پر ختم کریں (AI)</label><small>پہلی بار AI ماڈل تقریباً 30MB ڈاؤن لوڈ ہوگا؛ تصویر آپ کے موبائل پر ہی پروسیس ہوگی۔</small><div id="imagePreview" style="display:none;margin:10px 0;padding:12px;border:1px dashed #cbd5e1;border-radius:12px;background:repeating-conic-gradient(#f1f5f9 0% 25%,#fff 0% 50%) 50%/18px 18px;text-align:center"><img id="imagePreviewImg" alt="Image preview" style="max-width:180px;max-height:180px;object-fit:contain"></div><label>تصویر کا لنک (اختیاری متبادل)</label><input id="imageUrl" type="url" placeholder="اگر تصویر اپلوڈ نہ کریں تو لنک درج کریں"><label>تفصیل</label><textarea id="description" placeholder="Product Description"></textarea>
 <button class="gold" type="submit" id="saveButton">سامان محفوظ کریں</button> <button type="button" onclick="resetForm()">صاف کریں</button></form><p id="message" role="status"></p></div>
 <div class="card"><h3>تمام سامان اور نجی اسٹاک</h3><div id="productList">Loading...</div></div>
 <div class="card"><h3>حالیہ فروخت کا نجی ریکارڈ</h3><div id="salesList">Loading...</div></div><button onclick="logout()" class="danger">Logout</button></div></div>
@@ -28,6 +28,39 @@ const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),A
 let editingId=null,productsCache=[],inventoryMap={};const $=id=>document.getElementById(id);
 const money=n=>"Rs. "+Number(n||0).toLocaleString("en-PK",{maximumFractionDigits:2});
 function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+let bgRemovalPromise=null;
+async function getBackgroundRemover(){
+ if(!bgRemovalPromise)bgRemovalPromise=import("https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.7.0/+esm").then(m=>m.default||m.removeBackground);
+ const fn=await bgRemovalPromise;
+ if(typeof fn!=="function")throw new Error("AI تصویر ایڈیٹر لوڈ نہیں ہو سکا۔");
+ return fn;
+}
+async function makeTransparentImageData(blob){
+ return new Promise((resolve,reject)=>{
+  const url=URL.createObjectURL(blob),img=new Image();
+  img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error("تیار شدہ تصویر نہیں کھل سکی۔"));};
+  img.onload=()=>{
+   const scale=Math.min(1,1100/Math.max(img.width,img.height));
+   const canvas=document.createElement("canvas");
+   canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));
+   const ctx=canvas.getContext("2d");ctx.clearRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);
+   URL.revokeObjectURL(url);
+   let quality=.82,data=canvas.toDataURL("image/webp",quality);
+   if(!data.startsWith("data:image/webp"))data=canvas.toDataURL("image/png");
+   while(data.length>680000&&quality>.42&&data.startsWith("data:image/webp")){quality-=.08;data=canvas.toDataURL("image/webp",quality);}
+   if(data.length>700000){reject(new Error("شفاف تصویر کا سائز زیادہ ہے؛ چھوٹی یا کم ریزولوشن تصویر آزمائیں۔"));return;}
+   resolve(data);
+  };
+  img.src=url;
+ });
+}
+async function removeProductImageBackground(file){
+ $("message").textContent="AI ایڈیٹر لوڈ ہو رہا ہے؛ پہلی بار تقریباً 30MB ڈاؤن لوڈ ہو سکتا ہے...";
+ const removeBackground=await getBackgroundRemover();
+ $("message").textContent="تصویر کا بیک گراؤنڈ ختم کیا جا رہا ہے؛ براہِ کرم انتظار کریں...";
+ const transparentBlob=await removeBackground(file,{model:"isnet_quint8",output:{format:"image/png"}});
+ return await makeTransparentImageData(transparentBlob);
+}
 async function compressImage(file){
  return new Promise((resolve,reject)=>{
   const reader=new FileReader();
@@ -59,7 +92,7 @@ onAuthStateChanged(auth,async user=>{const ok=!!user&&(user.email||"").toLowerCa
 async function refreshAll(){await loadProducts();await loadSales();}
 async function loadProducts(){try{const [ps,ins]=await Promise.all([getDocs(collection(db,"products")),getDocs(collection(db,"inventory"))]);const legacy=["purchasePrice","quantity","soldQuantity","remainingQuantity"];for(const d of ps.docs){const data=d.data(),clean={};let needsClean=false;for(const k of legacy){if(Object.prototype.hasOwnProperty.call(data,k)){clean[k]=deleteField();needsClean=true;}}if(needsClean)await updateDoc(doc(db,"products",d.id),clean);}productsCache=ps.docs.map(d=>({id:d.id,...d.data()}));inventoryMap={};ins.docs.forEach(d=>inventoryMap[d.id]=d.data());renderProducts();renderSummary();}catch(e){$("productList").textContent="ڈیٹا لوڈ نہیں ہوا: "+e.message;}}
 function inv(p){return inventoryMap[p.id]||{purchasePrice:0,quantity:0,soldQuantity:0,remainingQuantity:0};}
-function renderProducts(){const list=$("productList");if(!productsCache.length){list.textContent="ابھی کوئی سامان شامل نہیں کیا گیا۔";return;}list.innerHTML="";productsCache.forEach(p=>{const v=inv(p),rem=Number(v.remainingQuantity||0),div=document.createElement("div");div.className="product";const image=p.imageUrl?'<img src="'+safe(p.imageUrl)+'" alt="">':'<span style="font-size:30px">'+safe(p.icon||"📦")+'</span>';div.innerHTML='<div class="product-info">'+image+'<div><strong>'+safe(p.name)+'</strong><br><small>'+safe(p.category)+'</small><br><small>فروخت قیمت: '+money(p.price)+'</small><br><small>باقی: '+rem+' · فروخت شدہ: '+Number(v.soldQuantity||0)+'</small><br><small>خریداری قیمت (نجی): '+money(v.purchasePrice)+'</small></div></div><div class="actions"><button class="gold edit">Edit</button><button class="danger delete">Delete</button></div><div class="sale-row"><input class="saleQty" type="number" min="1" step="1" max="'+rem+'" placeholder="تعداد" '+(rem<1?'disabled':'')+'><button class="recordSale" '+(rem<1?'disabled':'')+'>فروخت درج کریں</button></div>';div.querySelector(".edit").onclick=()=>editProduct(p);div.querySelector(".delete").onclick=()=>removeProduct(p.id);div.querySelector(".recordSale").onclick=()=>recordSale(p.id,div.querySelector(".saleQty").value);list.appendChild(div);});}
+function renderProducts(){const list=$("productList");if(!productsCache.length){list.textContent="ابھی کوئی سامان شامل نہیں کیا گیا۔";return;}list.innerHTML="";productsCache.forEach(p=>{const v=inv(p),rem=Number(v.remainingQuantity||0),div=document.createElement("div");div.className="product";const image=p.imageUrl?'<img src="'+safe(p.imageUrl)+'" alt="">':'<span style="font-size:30px">'+safe(p.icon||"📦")+'</span>';div.innerHTML='<div class="product-info">'+image+'<div><strong>'+safe(p.name)+'</strong><br><small>'+safe(p.category)+'</small><br><small>فروخت قیمت: '+money(p.price)+'</small><br><small>باقی: '+rem+' · فروخت شدہ: '+Number(v.soldQuantity||0)+'</small><br><small>خریداری قیمت (نجی): '+money(v.purchasePrice)+'</small></div></div><div class="actions"><button class="gold edit">Edit</button><button class="danger delete">Delete</button></div><div class="sale-row"><input class="saleQty" type="number" min="1" step="1" max="'+rem+'" placeholder="تعداد" '+(rem<1?'disabled':'')+'><button class="recordSale" '+(rem<1?'disabled':'')+'>فروخت درج کریں</button></div>';div.querySelector(".edit").onclick=()=>editProduct(p);div.querySelector(".delete").onclick=()=>removeProduct(p.id);const bgButton=document.createElement("button");bgButton.type="button";bgButton.className="gold bg-remove";bgButton.textContent="پس منظر ختم کریں";bgButton.style.marginTop="6px";bgButton.onclick=()=>removeExistingProductBackground(p.id,bgButton);div.querySelector(".actions").appendChild(bgButton);if(!p.imageUrl)bgButton.disabled=true;div.querySelector(".recordSale").onclick=()=>recordSale(p.id,div.querySelector(".saleQty").value);list.appendChild(div);});}
 function renderSummary(){let cost=0,value=0,units=0;productsCache.forEach(p=>{const v=inv(p),r=Number(v.remainingQuantity||0);cost+=r*Number(v.purchasePrice||0);value+=r*Number(p.price||0);units+=r;});$("stockCost").textContent=money(cost);$("stockSaleValue").textContent=money(value);$("stockUnits").textContent=units;}
 async function loadSales(){try{const s=await getDocs(query(collection(db,"sales"),orderBy("createdAt","desc"),limit(20)));const rows=s.docs.map(d=>d.data());$("salesTotal").textContent=money(rows.reduce((n,x)=>n+Number(x.total||0),0));$("salesList").innerHTML=rows.length?rows.map(x=>'<div class="product"><div><strong>'+safe(x.productName)+'</strong><br><small>تعداد: '+Number(x.quantity||0)+' · '+money(x.total)+'</small></div><small>'+(x.createdAt?.toDate?x.createdAt.toDate().toLocaleString("ur-PK"):"")+'</small></div>').join(""):"ابھی کوئی فروخت درج نہیں ہوئی۔";}catch(e){$("salesList").textContent="فروخت کا ریکارڈ لوڈ نہیں ہوا: "+e.message;}}
 $("productForm").addEventListener("submit",async e=>{
@@ -72,7 +105,7 @@ $("productForm").addEventListener("submit",async e=>{
   let pid=editingId;
   if(!pid)pid=doc(collection(db,"products")).id;
   let imageUrl=$("imageUrl").value.trim();
-  if(file){imageUrl=await compressImage(file);}
+  if(file){imageUrl=$("removeBg")?.checked?await removeProductImageBackground(file):await compressImage(file);}
   const publicData={name:$("productName").value.trim(),category:$("category").value,price:sell,icon:$("icon").value.trim()||"📦",imageUrl,description:$("description").value.trim(),updatedAt:serverTimestamp()};
   const oldInv=editingId?inv(productsCache.find(p=>p.id===editingId)):null;
   const sold=oldInv?Number(oldInv.soldQuantity||0):0;
@@ -88,6 +121,23 @@ $("productForm").addEventListener("submit",async e=>{
   resetForm();await refreshAll();
  }catch(err){$("message").textContent="محفوظ نہیں ہو سکا: "+err.message;}
  finally{$("saveButton").disabled=false;}
+});
+async function removeExistingProductBackground(id,button){
+ const p=productsCache.find(x=>x.id===id);if(!p||!p.imageUrl)return;
+ if(!confirm("کیا اس پروڈکٹ کی موجودہ تصویر کا بیک گراؤنڈ ختم کرکے محفوظ کرنا ہے؟"))return;
+ button.disabled=true;const old=button.textContent;button.textContent="کام جاری ہے...";
+ try{
+  const response=await fetch(p.imageUrl);if(!response.ok)throw new Error("تصویر حاصل نہیں ہو سکی۔");
+  const sourceBlob=await response.blob();const result=await removeProductImageBackground(sourceBlob);
+  await updateDoc(doc(db,"products",id),{imageUrl:result,updatedAt:serverTimestamp()});
+  $("message").textContent="تصویر کا بیک گراؤنڈ ختم کرکے محفوظ کر دیا گیا۔";await refreshAll();
+ }catch(err){$("message").textContent="تصویر تبدیل نہیں ہو سکی: "+err.message;}
+ finally{button.disabled=false;button.textContent=old;}
+}
+$("imageFile").addEventListener("change",()=>{
+ const file=$("imageFile").files[0],wrap=$("imagePreview"),img=$("imagePreviewImg");
+ if(!file){wrap.style.display="none";return;}
+ const url=URL.createObjectURL(file);img.onload=()=>URL.revokeObjectURL(url);img.src=url;wrap.style.display="block";
 });
 function editProduct(p){const v=inv(p);editingId=p.id;$("imageFile").value="";$("productName").value=p.name||"";$("category").value=p.category||"";$("purchasePrice").value=v.purchasePrice??"";$("price").value=p.price??"";$("quantity").value=Number(v.remainingQuantity||0);$("quantityLabel").textContent="باقی موجود مقدار";$("icon").value=p.icon||"📦";$("imageUrl").value=p.imageUrl||"";$("description").value=p.description||"";$("formTitle").textContent="سامان میں ترمیم";$("saveButton").textContent="تبدیلی محفوظ کریں";window.scrollTo({top:0,behavior:"smooth"});}
 async function recordSale(id,raw){const qty=Number(raw);if(!Number.isInteger(qty)||qty<1){alert("فروخت کی درست مقدار درج کریں۔");return;}try{await runTransaction(db,async tx=>{const pr=doc(db,"products",id),ir=doc(db,"inventory",id),ps=await tx.get(pr),is=await tx.get(ir);if(!ps.exists()||!is.exists())throw new Error("اس پروڈکٹ کا نجی اسٹاک پہلے درج کریں۔");const p=ps.data(),v=is.data(),rem=Number(v.remainingQuantity||0);if(qty>rem)throw new Error("اتنا اسٹاک موجود نہیں۔ باقی مقدار: "+rem);const price=Number(p.price||0),saleRef=doc(collection(db,"sales"));tx.update(ir,{soldQuantity:Number(v.soldQuantity||0)+qty,remainingQuantity:rem-qty,updatedAt:serverTimestamp()});tx.set(saleRef,{productId:id,productName:p.name||"",quantity:qty,unitPrice:price,total:qty*price,createdAt:serverTimestamp()});});await refreshAll();}catch(e){alert("فروخت درج نہیں ہوئی: "+e.message);}}
