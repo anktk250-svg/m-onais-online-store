@@ -418,7 +418,12 @@ function addToCart(id){
  else cart.push({...p,qty:1});
  updateCart();
 }
-function buyNow(id){addToCart(id);openCart();}
+function buyNow(id){
+ const p=products.find(x=>String(x.id)===String(id));
+ if(!p)return;
+ cart=[{...p,qty:1}];
+ openCart();
+}
 function updateCart(){
  document.getElementById("cartCount").textContent=cart.reduce((s,x)=>s+x.qty,0);
  document.getElementById("cartContents").innerHTML=cart.length?
