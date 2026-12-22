@@ -776,6 +776,33 @@ footer a{display:block;margin:5px 0}
  .shop-categories .category-photo img{animation:none}
 }
 
+
+/* FINAL MOBILE CATEGORY PHOTO OVERRIDE: enlarge the product inside each tile */
+@media(max-width:850px){
+ #categories .categories{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+}
+#categories .category-photo{height:150px!important;width:100%!important;overflow:hidden!important;background:#fff!important}
+#categories .category-photo img{
+ display:block!important;width:100%!important;height:100%!important;
+ max-width:none!important;max-height:none!important;
+ object-fit:cover!important;object-position:center!important;
+ padding:0!important;border-radius:10px!important;
+ animation:categoryStrongZoom 2.8s ease-in-out infinite!important;
+}
+@keyframes categoryStrongZoom{
+ 0%,100%{transform:scale(1.55)}
+ 50%{transform:scale(1.82)}
+}
+#categories .category-fallback{font-size:70px!important}
+#categories .category{min-height:205px!important}
+@media(max-width:480px){
+ #categories .category-photo{height:142px!important}
+ #categories .category{min-height:190px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #categories .category-photo img{animation:none!important;transform:scale(1.65)!important}
+}
+
 </style>
 </head>
 <body>
