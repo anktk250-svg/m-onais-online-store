@@ -1087,6 +1087,23 @@ footer p,footer a{font-size:13px!important}
  #products.shop-products .product-actions button{font-size:11px!important;min-height:43px!important;padding:10px 5px!important}
 }
 
+
+/* View All: show every category's product in the same large two-column catalogue */
+#products.shop-products{width:100%!important;max-width:100%!important;box-sizing:border-box!important}
+#products.shop-products .products{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:18px!important;width:100%!important}
+#products.shop-products .product{width:100%!important;min-width:0!important}
+#products.shop-products .product-art{height:250px!important}
+#products.shop-products .product-info{padding:15px!important}
+#products.shop-products .product-info h3{font-size:16px!important;line-height:1.45!important;min-height:44px!important}
+#products.shop-products .price{font-size:20px!important}
+@media(max-width:760px){
+ #products.shop-products .products{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+ #products.shop-products .product-art{height:clamp(170px,38vw,230px)!important}
+ #products.shop-products .product-info{padding:11px!important}
+ #products.shop-products .product-info h3{font-size:14px!important;min-height:40px!important}
+ #products.shop-products .price{font-size:17px!important}
+}
+
 </style>
 </head>
 <body>
@@ -1128,7 +1145,7 @@ footer p,footer a{font-size:13px!important}
 <section class="shop-categories" id="categories" aria-label="Featured product advertisements">
   <div class="shop-section-title">
    <div><span class="eyebrow">DISCOVER M.ONAIS</span><h2>Shop by Category</h2><p>Find what you need from our eight departments.</p></div>
-   <button class="btn btn-dark" onclick="filterCategory('All')">View All</button>
+   <button class="btn btn-dark" onclick="viewAllProducts()">View All</button>
   </div>
   <div class="categories" id="categoryGrid"></div>
  </section>
@@ -1353,9 +1370,9 @@ function renderProducts(){
   (!q||(p.name+" "+p.category).toLowerCase().includes(q))
  );
  document.getElementById("productHeading").textContent=
-  activeCategory==="All"?"Featured Products":activeCategory;
+  activeCategory==="All"?"All Products":activeCategory;
  document.getElementById("productSubheading").textContent=
-  activeCategory==="All"?"Explore our product collection.":"Products in this category.";
+  activeCategory==="All"?"All products from every shop category.":"Products in this category.";
  document.getElementById("productGrid").innerHTML=shown.length?
   shown.map(p=>{const imageUrl=productImageUrl(p);return `<article class="product" data-product-id="${escapeHtml(p.id)}" tabindex="0" role="button" aria-label="View details for ${escapeHtml(p.name)}">
    <div class="product-art">${imageUrl?'<img src="'+escapeHtml(imageUrl)+'" alt="" onerror="this.style.display=&quot;none&quot;;this.nextElementSibling.style.display=&quot;grid&quot;">':""}<span class="product-image-fallback" style="${imageUrl?'display:none':''}">${escapeHtml(p.icon||"📦")}</span></div>
@@ -1406,6 +1423,15 @@ function openProductDetail(id){
 function closeProductDetail(){document.getElementById("productDetailOverlay").classList.remove("show");}
 function openImageViewer(src){document.getElementById("imageViewerPhoto").src=src;document.getElementById("imageViewer").classList.add("show");}
 function closeImageViewer(){document.getElementById("imageViewer").classList.remove("show");}
+function viewAllProducts(){
+ const search=document.getElementById("searchInput");
+ if(search)search.value="";
+ activeCategory="All";
+ document.getElementById("products").hidden=false;
+ renderCategories();
+ renderProducts();
+ document.getElementById("products").scrollIntoView({behavior:"smooth"});
+}
 function filterCategory(name){
  document.getElementById("products").hidden=false;
  activeCategory=name;
