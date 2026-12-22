@@ -423,6 +423,44 @@ footer a{display:block;margin:5px 0}
  .shop-categories .category-photo,.shop-categories .category-fallback{animation:none!important}
 }
 
+
+/* Make category pictures genuinely large and keep them gently moving */
+.shop-categories .category-photo{
+ width:100%!important;height:205px!important;min-height:205px!important;
+ margin:0!important;overflow:hidden!important;border-radius:14px 14px 0 0!important;
+}
+.shop-categories .category-photo img{
+ width:100%!important;height:100%!important;object-fit:cover!important;
+ animation:categoryImageZoom 3.2s ease-in-out infinite!important;
+}
+.shop-categories .category-fallback{
+ font-size:76px!important;animation:categoryFallbackPulse 2.8s ease-in-out infinite!important;
+}
+@keyframes categoryImageZoom{
+ 0%,100%{transform:scale(1)}
+ 50%{transform:scale(1.14)}
+}
+@keyframes categoryFallbackPulse{
+ 0%,100%{transform:scale(.92)}
+ 50%{transform:scale(1.2)}
+}
+.shop-categories .category:nth-child(2n) .category-photo img,
+.shop-categories .category:nth-child(2n) .category-fallback{animation-delay:.45s!important}
+.shop-categories .category:nth-child(3n) .category-photo img,
+.shop-categories .category:nth-child(3n) .category-fallback{animation-delay:.9s!important}
+.shop-categories .category:nth-child(4n) .category-photo img,
+.shop-categories .category:nth-child(4n) .category-fallback{animation-delay:1.35s!important}
+@media(max-width:620px){
+ .shop-categories .categories{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
+ .shop-categories .category-photo{height:170px!important;min-height:170px!important}
+ .shop-categories .category-fallback{font-size:66px!important}
+ .shop-categories .category-body{padding:12px 10px 13px!important}
+ .shop-categories .category strong{font-size:13px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .shop-categories .category-photo img,.shop-categories .category-fallback{animation:none!important}
+}
+
 </style>
 </head>
 <body>
