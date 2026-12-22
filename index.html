@@ -1215,6 +1215,55 @@ footer p,footer a{font-size:13px!important}
  .shop-categories .eyebrow,.shop-categories .shop-section-title h2{animation:none!important}
 }
 
+/* M.Onais ad image: show the product directly, without the white display card */
+.ad-slide-image{
+  width:min(100%,300px)!important;
+  height:250px!important;
+  min-height:0!important;
+  padding:0!important;
+  margin:0!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  outline:0!important;
+  overflow:visible!important;
+}
+.ad-slide-image img{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  padding:0!important;
+  margin:0!important;
+  box-sizing:border-box!important;
+  object-fit:contain!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+@media(max-width:620px){
+  .ad-slide-image{
+    width:100%!important;
+    max-width:160px!important;
+    height:142px!important;
+    min-height:0!important;
+    padding:0!important;
+    background:transparent!important;
+    border:0!important;
+    border-radius:0!important;
+    box-shadow:none!important;
+  }
+  .ad-slide-image img{
+    padding:0!important;
+    background:transparent!important;
+    border:0!important;
+    border-radius:0!important;
+    box-shadow:none!important;
+  }
+}
 </style>
 </head>
 <body>
@@ -1688,53 +1737,3 @@ updateCart();
 <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(err=>console.error("PWA setup:",err)));}</script>
 </body>
 </html>
- 
-/* M.Onais ad image: show the product directly, without the white display card */
-.ad-slide-image{
-  width:min(100%,300px)!important;
-  height:250px!important;
-  min-height:0!important;
-  padding:0!important;
-  margin:0!important;
-  background:transparent!important;
-  border:0!important;
-  border-radius:0!important;
-  box-shadow:none!important;
-  outline:0!important;
-  overflow:visible!important;
-}
-.ad-slide-image img{
-  display:block!important;
-  width:100%!important;
-  height:100%!important;
-  max-width:100%!important;
-  max-height:100%!important;
-  padding:0!important;
-  margin:0!important;
-  box-sizing:border-box!important;
-  object-fit:contain!important;
-  background:transparent!important;
-  border:0!important;
-  border-radius:0!important;
-  box-shadow:none!important;
-}
-@media(max-width:620px){
-  .ad-slide-image{
-    width:100%!important;
-    max-width:160px!important;
-    height:142px!important;
-    min-height:0!important;
-    padding:0!important;
-    background:transparent!important;
-    border:0!important;
-    border-radius:0!important;
-    box-shadow:none!important;
-  }
-  .ad-slide-image img{
-    padding:0!important;
-    background:transparent!important;
-    border:0!important;
-    border-radius:0!important;
-    box-shadow:none!important;
-  }
-}
