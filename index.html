@@ -461,6 +461,30 @@ footer a{display:block;margin:5px 0}
  .shop-categories .category-photo img,.shop-categories .category-fallback{animation:none!important}
 }
 
+
+/* Category icons: large, upright, softly rounded, without cropping */
+.shop-categories .category-photo{
+ height:170px!important;min-height:170px!important;
+ display:grid!important;place-items:center!important;
+ padding:10px!important;box-sizing:border-box!important;
+ border-radius:14px 14px 0 0!important;
+}
+.shop-categories .category-photo img{
+ width:150px!important;height:150px!important;
+ max-width:100%!important;max-height:100%!important;
+ object-fit:contain!important;object-position:center!important;
+ border-radius:12px!important;
+ animation:categoryImageZoom 3.2s ease-in-out infinite!important;
+}
+.shop-categories .category-fallback{
+ font-size:78px!important;
+}
+@media(max-width:620px){
+ .shop-categories .category-photo{height:150px!important;min-height:150px!important;padding:8px!important}
+ .shop-categories .category-photo img{width:132px!important;height:132px!important;border-radius:11px!important}
+ .shop-categories .category-fallback{font-size:68px!important}
+}
+
 </style>
 </head>
 <body>
