@@ -823,6 +823,35 @@ footer a{display:block;margin:5px 0}
 @media(max-width:480px){#categories .category-photo{height:132px!important;padding:5px!important}}
 @media(prefers-reduced-motion:reduce){#categories .category-photo img{animation:none!important;transform:none!important}}
 
+
+/* Daraz-style cart: clear product thumbnails and quantity controls */
+#cartOverlay .modal{width:min(720px,100%);max-height:94vh}
+#cartContents{display:flex;flex-direction:column;gap:12px}
+#cartContents .cart-row{
+ display:grid;grid-template-columns:104px minmax(0,1fr) auto;align-items:center;
+ gap:13px;padding:12px;border:1px solid #e6ebf2;border-radius:13px;
+ background:#fff;font-size:13px;
+}
+#cartContents .cart-thumb{
+ width:104px;height:104px;object-fit:contain;background:#f7f9fc;
+ border:1px solid #edf0f5;border-radius:10px;padding:4px;
+}
+#cartContents .cart-item-info{min-width:0;display:flex;flex-direction:column;gap:7px}
+#cartContents .cart-item-name{font-size:14px;font-weight:800;color:var(--navy);line-height:1.4}
+#cartContents .cart-item-price{font-size:14px;font-weight:900;color:#9a7100}
+#cartContents .cart-qty{display:flex;align-items:center;gap:10px}
+#cartContents .cart-qty button{width:30px;height:30px;border:1px solid #dce3ed;border-radius:8px;background:#f5f7fa;font-weight:900;font-size:17px}
+#cartContents .cart-remove{padding:7px 10px;background:#eef1f6;white-space:nowrap}
+@media(max-width:520px){
+ #cartOverlay{padding:8px}
+ #cartOverlay .modal{padding:14px;width:100%;max-height:94dvh;border-radius:16px}
+ #cartContents .cart-row{grid-template-columns:86px minmax(0,1fr);gap:10px;padding:9px}
+ #cartContents .cart-thumb{width:86px;height:94px}
+ #cartContents .cart-item-name{font-size:12px}
+ #cartContents .cart-item-price{font-size:13px}
+ #cartContents .cart-remove{grid-column:2;justify-self:start}
+}
+
 </style>
 </head>
 <body>
@@ -1159,20 +1188,41 @@ function addToCart(id){
 function buyNow(id){
  const p=products.find(x=>String(x.id)===String(id));
  if(!p)return;
- cart=[{...p,qty:1}];
+ const existing=cart.find(x=>String(x.id)===String(id));
+ if(existing)existing.qty++;
+ else cart.push({...p,qty:1});
  openCart();
 }
 function updateCart(){
- document.getElementById("cartCount").textContent=cart.reduce((s,x)=>s+x.qty,0);
+ document.getElementById("cartCount").textContent=cart.reduce((sum,item)=>sum+item.qty,0);
  document.getElementById("cartContents").innerHTML=cart.length?
-  cart.map(x=>`<div class="cart-row">
-   <span>${escapeHtml(x.icon||"📦")} ${escapeHtml(x.name)} × ${x.qty}<br>${x.price===null?"Price to be confirmed":money(x.price*x.qty)}</span>
-   <button type="button" class="btn" data-remove-id="${escapeHtml(x.id)}" style="padding:6px 9px;background:#eef1f6">Remove</button>
-  </div>`).join("")
+  cart.map(item=>{
+   const imageUrl=productImageUrl(item);
+   return `<div class="cart-row">
+    ${imageUrl?'<img class="cart-thumb" src="'+escapeHtml(imageUrl)+'" alt="'+escapeHtml(item.name)+'">':'<div class="cart-thumb" style="display:grid;place-items:center;font-size:38px">'+escapeHtml(item.icon||"📦")+'</div>'}
+    <div class="cart-item-info">
+     <span class="cart-item-name">${escapeHtml(item.name)}</span>
+     <span class="cart-item-price">${item.price===null||item.price===undefined||item.price===""?"Price to be confirmed":money(item.price*item.qty)}</span>
+     <div class="cart-qty">
+      <button type="button" data-qty-id="${escapeHtml(item.id)}" data-qty-change="-1" aria-label="Decrease quantity">−</button>
+      <strong>${item.qty}</strong>
+      <button type="button" data-qty-id="${escapeHtml(item.id)}" data-qty-change="1" aria-label="Increase quantity">+</button>
+     </div>
+    </div>
+    <button type="button" class="btn cart-remove" data-remove-id="${escapeHtml(item.id)}">Remove</button>
+   </div>`;
+  }).join("")
   :'<p class="note">Your cart is empty. Add a product to get started.</p>';
  document.querySelectorAll("#cartContents [data-remove-id]").forEach(button=>button.addEventListener("click",()=>removeItem(button.dataset.removeId)));
- const hasUnknownPrice=cart.some(x=>x.price===null);
- const total=cart.reduce((sum,x)=>sum+(x.price||0)*x.qty,0);
+ document.querySelectorAll("#cartContents [data-qty-id]").forEach(button=>button.addEventListener("click",()=>{
+  const item=cart.find(entry=>String(entry.id)===String(button.dataset.qtyId));
+  if(!item)return;
+  item.qty+=Number(button.dataset.qtyChange);
+  if(item.qty<=0)cart=cart.filter(entry=>String(entry.id)!==String(button.dataset.qtyId));
+  updateCart();
+ }));
+ const hasUnknownPrice=cart.some(item=>item.price===null||item.price===undefined||item.price==="");
+ const total=cart.reduce((sum,item)=>sum+(Number(item.price)||0)*item.qty,0);
  document.getElementById("cartTotal").textContent=hasUnknownPrice?"Price to be confirmed":money(total);
 }
 function removeItem(id){cart=cart.filter(x=>x.id!==id);updateCart();}
