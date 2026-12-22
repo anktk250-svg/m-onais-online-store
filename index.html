@@ -580,6 +580,29 @@ footer a{display:block;margin:5px 0}
 .banner img{width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important}
 @media(max-width:620px){.banner{height:240px!important;max-height:240px!important}.banner img{object-fit:contain!important;object-position:center!important}}
 
+
+/* M.Onais marketplace-style motion: rotating welcome text and featured products */
+@keyframes moNaisBlink {
+  0%,100% { opacity:1; text-shadow:0 0 0 transparent; }
+  50% { opacity:.58; text-shadow:0 0 10px #f4bd2870; }
+}
+.topbar #topbarMessage {
+  display:inline-block;
+  animation:moNaisBlink 1.6s ease-in-out infinite;
+}
+.ad-carousel {
+  border:2px solid #f4bd28!important;
+  background:linear-gradient(115deg,#071a35 0%,#173e6b 58%,#9a6b00 100%)!important;
+}
+.ad-slide-image {
+  border:2px solid #f4bd28!important;
+  box-shadow:0 8px 24px #0005,0 0 0 4px #ffffff18!important;
+}
+.ad-dots .ad-dot.active { box-shadow:0 0 0 3px #f4bd2840; }
+@media(prefers-reduced-motion:reduce) {
+  .topbar #topbarMessage { animation:none; }
+}
+
 </style>
 </head>
 <body>
