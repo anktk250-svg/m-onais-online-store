@@ -740,6 +740,42 @@ footer a{display:block;margin:5px 0}
  .shop-categories .category-photo img,.shop-categories .category-fallback{animation:none}
 }
 
+
+/* Category product photos: give the actual items more of the card */
+.shop-categories .categories{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.shop-categories .category{min-height:205px;padding:10px;border-radius:15px}
+.shop-categories .category-photo{
+ width:100%;height:145px;aspect-ratio:auto;margin:0 auto 9px;
+ border-radius:11px;background:#fff;border:1px solid #e4e9f0;overflow:hidden;
+}
+.shop-categories .category-photo img{
+ width:100%;height:100%;object-fit:cover;object-position:center;
+ padding:0;border-radius:10px;transform:scale(1.08);
+}
+.shop-categories .category-photo img{animation:categoryPhotoZoom 3s ease-in-out infinite}
+@keyframes categoryPhotoZoom{
+ 0%,100%{transform:scale(1.08)}
+ 50%{transform:scale(1.18)}
+}
+.shop-categories .category-fallback{font-size:66px}
+.shop-categories .category-body{display:flex;align-items:center;justify-content:center;gap:6px}
+.shop-categories .category strong{font-size:12px;min-height:0}
+.shop-categories .category .small-count{font-size:9px}
+@media(min-width:851px){
+ .shop-categories .categories{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .shop-categories .category-photo{height:150px}
+}
+@media(max-width:480px){
+ .shop-categories .categories{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .shop-categories .category{min-height:190px;padding:8px}
+ .shop-categories .category-photo{height:135px;margin-bottom:8px}
+ .shop-categories .category-fallback{font-size:60px}
+ .shop-categories .category strong{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){
+ .shop-categories .category-photo img{animation:none}
+}
+
 </style>
 </head>
 <body>
