@@ -179,37 +179,67 @@ async function createProductAd(){
  if(!p){$("adStatus").textContent="پہلے پروڈکٹ منتخب کریں۔";return;}
  const canvas=$("adCanvas"),ctx=canvas.getContext("2d"),wide=$("adFormat").value==="wide";
  canvas.width=wide?1600:1080;canvas.height=wide?900:1080;
- const themes={navy:["#06172f","#174477","#f4bd28"],red:["#711426","#d83a20","#ffd35a"],green:["#063e34","#087b63","#e5c85a"],black:["#101820","#46515d","#e5e7eb"],light:["#f5f8fc","#dce7f3","#102b50"]};
+ const themes={
+  navy:{a:"#06172f",b:"#173f70",accent:"#f4bd28",ink:"#ffffff",muted:"#e7eef8",panel:"#ffffff"},
+  red:{a:"#671426",b:"#c93427",accent:"#ffd35a",ink:"#ffffff",muted:"#fff0e8",panel:"#ffffff"},
+  green:{a:"#063c32",b:"#087b63",accent:"#e5c85a",ink:"#ffffff",muted:"#e6fff6",panel:"#ffffff"},
+  black:{a:"#101820",b:"#394653",accent:"#e5e7eb",ink:"#ffffff",muted:"#e8edf2",panel:"#ffffff"},
+  light:{a:"#f5f8fc",b:"#dce7f3",accent:"#b78112",ink:"#102b50",muted:"#344b67",panel:"#ffffff"}
+ };
  const t=themes[$("adTheme").value]||themes.navy,w=canvas.width,h=canvas.height;
- const bg=ctx.createLinearGradient(0,0,w,h);bg.addColorStop(0,t[0]);bg.addColorStop(.62,t[1]);bg.addColorStop(1,t[0]);ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
- ctx.fillStyle=t[2];ctx.globalAlpha=.16;ctx.beginPath();ctx.arc(w*.88,h*.18,h*.24,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;
- const pad=wide?88:70,copyW=wide?w*.47:w*.52;
- drawAdText(ctx,"M.ONAIS  |  ONLINE AUTOS & MEGA MART",pad,wide?90:85,w-pad*2,wide?"bold 28px Arial":"bold 24px Arial",t[2]);
- ctx.fillStyle=t[2];ctx.fillRect(pad,wide?120:115,wide?340:300,6);
- drawAdText(ctx,$("adHeadline").value||p.name,pad,wide?230:230,copyW,wide?"900 58px Arial":"900 58px Arial","#ffffff");
- const sub=$("adSubline").value||p.description||p.category||"Quality products from M.Onais";
- ctx.font=wide?"30px Arial":"28px Arial";ctx.fillStyle="#eaf0f8";ctx.textAlign="left";ctx.direction="ltr";
- const words=String(sub).split(/\s+/);let line="",yy=wide?300:315;
- for(const word of words){const test=line?line+" "+word:word;if(ctx.measureText(test).width>copyW&&line){ctx.fillText(line,pad,yy);yy+=42;line=word;}else line=test;}
- if(line)ctx.fillText(line,pad,yy);
+ const bg=ctx.createLinearGradient(0,0,w,h);bg.addColorStop(0,t.a);bg.addColorStop(.68,t.b);bg.addColorStop(1,t.a);
+ ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
+ ctx.save();ctx.globalAlpha=.12;ctx.strokeStyle=t.accent;ctx.lineWidth=5;
+ for(let i=0;i<5;i++){ctx.beginPath();ctx.arc(w*.92,h*.08,100+i*55,0,Math.PI*2);ctx.stroke();}
+ ctx.restore();
+ const pad=wide?86:68,copyW=wide?w*.43:w*.48;
+ ctx.fillStyle=t.accent;ctx.font=wide?"bold 29px Arial":"bold 24px Arial";ctx.textAlign="left";ctx.direction="ltr";
+ ctx.fillText("M.ONAIS  |  ONLINE AUTOS & MEGA MART",pad,wide?82:78);
+ ctx.fillRect(pad,wide?108:102,wide?330:285,6);
+ const headline=$("adHeadline").value.trim()||p.name||"SPECIAL OFFER";
+ const sub=$("adSubline").value.trim()||p.description||p.category||"Quality products from M.Onais";
+ const titleColor=t.ink;
+ function wrapText(text,x,y,maxWidth,lineHeight,font,color,maxLines){
+  ctx.font=font;ctx.fillStyle=color;ctx.textAlign="left";ctx.direction="ltr";
+  const words=String(text||"").split(/\s+/);let line="",lines=[];
+  for(const word of words){const test=line?line+" "+word:word;if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=word;}else line=test;}
+  if(line)lines.push(line);
+  if(lines.length>maxLines){lines=lines.slice(0,maxLines);let last=lines[maxLines-1];while(last.length>3&&ctx.measureText(last+"…").width>maxWidth)last=last.slice(0,-1);lines[maxLines-1]=last+"…";}
+  lines.forEach((v,i)=>ctx.fillText(v,x,y+i*lineHeight,maxWidth));
+  return y+lines.length*lineHeight;
+ }
+ const textX=pad,textY=wide?245:218;
+ let nextY=wrapText(headline,textX,textY,copyW,"0"=== "1"?1:(wide?66:66),wide?"900 58px Arial":"900 58px Arial",titleColor,2);
+ nextY=wrapText(sub,textX,nextY+(wide?24:28),copyW,wide?42:40,wide?"27px Arial":"26px Arial",t.muted,3);
  const price=$("adPrice").value.trim()||((p.price!==undefined&&p.price!==null&&p.price!=="")?"Rs. "+Number(p.price).toLocaleString("en-PK"):"Price on request");
- ctx.fillStyle=t[2];ctx.beginPath();ctx.roundRect(pad,wide?yy+48:yy+65,wide?copyW*.92:copyW*.9,wide?100:112,18);ctx.fill();
- ctx.font=wide?"900 48px Arial":"900 46px Arial";ctx.fillStyle=$("adTheme").value==="light"?"#ffffff":"#071a35";ctx.textAlign="left";ctx.fillText(price,pad+24,(wide?yy+112:yy+137));
- ctx.font="bold 27px Arial";ctx.fillStyle="#ffffff";ctx.fillText("SHOP NOW  →",pad,wide?790: h-90);
+ const priceY=Math.min(nextY+(wide?30:36),wide?620:690),priceW=wide?copyW*.92:copyW*.94;
+ ctx.fillStyle=t.accent;ctx.beginPath();ctx.roundRect(pad,priceY,priceW,wide?104:112,20);ctx.fill();
+ ctx.fillStyle=$("adTheme").value==="light"?"#102b50":"#071a35";ctx.font=wide?"900 46px Arial":"900 43px Arial";ctx.textAlign="left";
+ let priceText=price;while(priceText.length>4&&ctx.measureText(priceText).width>priceW-42)priceText=priceText.slice(0,-2)+"…";
+ ctx.fillText(priceText,pad+22,priceY+(wide?67:72),priceW-44);
+ ctx.fillStyle=t.ink;ctx.font="bold 27px Arial";ctx.fillText("SHOP NOW  →",pad,wide?790: h-82);
+ ctx.fillStyle=t.accent;ctx.globalAlpha=.9;ctx.fillRect(pad,wide?815:h-58,wide?210:190,4);ctx.globalAlpha=1;
  const imageUrl=String(p.imageUrl||"").trim();
+ const box=wide?{x:w*.55,y:145,w:w*.39,h:610}:{x:w*.53,y:270,w:w*.42,h:650};
+ ctx.save();ctx.shadowColor="rgba(0,0,0,.28)";ctx.shadowBlur=34;ctx.shadowOffsetY=14;
+ ctx.fillStyle="#ffffff";ctx.beginPath();ctx.roundRect(box.x,box.y,box.w,box.h,30);ctx.fill();ctx.restore();
  if(imageUrl){
   try{
    const img=new Image();if(!imageUrl.startsWith("data:"))img.crossOrigin="anonymous";
    await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(new Error("تصویر لوڈ نہیں ہوئی۔"));img.src=imageUrl;});
-   const box={x:wide?w*.56:w*.55,y:wide?150:310,w:wide?w*.38:w*.4,h:wide?610:660};
-   const scale=Math.min(box.w/img.width,box.h/img.height),iw=img.width*scale,ih=img.height*scale;
-   ctx.drawImage(img,box.x+(box.w-iw)/2,box.y+(box.h-ih)/2,iw,ih);
+   const inset=wide?34:38,fit={x:box.x+inset,y:box.y+inset,w:box.w-inset*2,h:box.h-inset*2};
+   const scale=Math.min(fit.w/img.width,fit.h/img.height),iw=img.width*scale,ih=img.height*scale;
+   ctx.save();ctx.beginPath();ctx.roundRect(box.x+8,box.y+8,box.w-16,box.h-16,24);ctx.clip();
+   ctx.drawImage(img,fit.x+(fit.w-iw)/2,fit.y+(fit.h-ih)/2,iw,ih);ctx.restore();
   }catch(e){$("adStatus").textContent="تصویر نہیں لگ سکی: "+e.message;return;}
  }else{
-  ctx.fillStyle="#ffffff";ctx.globalAlpha=.15;ctx.beginPath();ctx.roundRect(w*.59,h*.28,w*.32,h*.42,28);ctx.fill();ctx.globalAlpha=1;
-  drawAdText(ctx,p.icon||"PRODUCT",w*.75,h*.52,w*.28,"900 64px Arial","#ffffff","center");
+  ctx.fillStyle="#eef2f7";ctx.beginPath();ctx.roundRect(box.x+24,box.y+24,box.w-48,box.h-48,24);ctx.fill();
+  drawAdText(ctx,p.icon||"PRODUCT",box.x+box.w/2,box.y+box.h/2,box.w-80,"900 64px Arial","#173f70","center");
  }
- $("downloadAdButton").disabled=false;$("adStatus").textContent="اشتہار تیار ہے۔ پروڈکٹ کی اصل تصویر جوں کی توں استعمال کی گئی ہے۔";
+ ctx.fillStyle=t.accent;ctx.font="bold 20px Arial";ctx.textAlign="right";
+ ctx.fillText("QUALITY • VALUE • TRUST",w-pad,h-34);
+ $("downloadAdButton").disabled=false;
+ $("adStatus").textContent="پروفیشنل اشتہار تیار ہے۔ پروڈکٹ کی اصل تصویر بغیر تبدیل کیے استعمال ہوئی ہے۔";
 }
 $("makeAdButton").addEventListener("click",createProductAd);
 $("downloadAdButton").addEventListener("click",()=>{const a=document.createElement("a");a.download="M-Onais-Product-Ad.png";a.href=$("adCanvas").toDataURL("image/png");a.click();});
