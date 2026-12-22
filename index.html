@@ -221,6 +221,24 @@ footer a{display:block;margin:5px 0}
 .shop-categories .category-photo{width:94px}
 .shop-categories .category strong{font-size:11px}
 .shop-categories .category .small-count{font-size:9px}
+/* Search is placed over the large rotating advertisement; remove duplicate brand mark from header */
+.head{justify-content:flex-end;min-height:62px}
+.head>.btn{margin-left:auto}
+.ad-carousel{padding-top:64px}
+.ad-carousel .search{position:absolute;z-index:5;top:13px;left:8%;width:84%;height:43px;max-width:760px;margin:auto;background:#fff;border:2px solid #f4bd28;border-radius:12px;box-shadow:0 5px 18px #0003}
+.ad-carousel .search input{padding:9px 14px;font-size:14px}
+.ad-carousel .search button{min-width:52px}
+.ad-carousel-track,.ad-slide{min-height:245px}
+.ad-slide{padding-top:20px}
+@media(max-width:620px){
+ .head{min-height:52px;padding:8px 11px;justify-content:flex-end}
+ .head>.btn{margin-left:auto}
+ .ad-carousel{padding-top:56px}
+ .ad-carousel .search{top:9px;left:5%;width:90%;height:39px}
+ .ad-carousel .search input{font-size:12px;padding:7px 10px}
+ .ad-carousel .search button{min-width:42px;padding:0 12px}
+ .ad-carousel-track,.ad-slide{min-height:176px}
+}
 .ad-carousel{position:relative;min-height:245px;margin:0 0 22px;border-radius:19px;overflow:hidden;background:linear-gradient(110deg,#071a35,#173e6b 58%,#b07b12);box-shadow:0 12px 30px #071a3520;color:#fff}
 .ad-carousel-track{min-height:245px}
 .ad-slide{min-height:245px;display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:18px;padding:20px 62px 30px;cursor:pointer}
@@ -278,14 +296,6 @@ footer a{display:block;margin:5px 0}
 <div class="topbar" aria-live="polite"><span id="topbarMessage">WELCOME TO M.ONAIS • QUALITY PRODUCTS • TRUSTED SERVICE</span></div>
 <header>
  <div class="head">
-  <a class="brand" href="#home">
-   <div class="logo logo-motion" aria-label="M.Onais animated logo"><span class="logo-letter">M</span><span class="orbit orbit-one">🏍️</span><span class="orbit orbit-two">🛍️</span><span class="orbit orbit-three">⚡</span></div>
-   <div><strong>M.Onais</strong><small>ONLINE AUTOS &amp; MEGA MART</small></div>
-  </a>
-  <form class="search" id="searchForm">
-   <input id="searchInput" type="search" placeholder="Search products..." aria-label="Search products">
-   <button type="submit" aria-label="Search">⌕</button>
-  </form>
   <button class="btn btn-dark" onclick="openCart()">🛒 Cart <span class="count" id="cartCount">0</span></button>
  </div>
  <nav><div class="navinner">
@@ -301,7 +311,7 @@ footer a{display:block;margin:5px 0}
  </div></nav>
 </header>
 <main id="home">
- <section class="shop-categories" id="categories">
+ <section class="ad-carousel" id="adCarousel" aria-label="Featured product advertisements">
   <div class="shop-section-title">
    <div><span class="eyebrow">DISCOVER M.ONAIS</span><h2>Shop by Category</h2><p>Find what you need from our eight departments.</p></div>
    <button class="btn btn-dark" onclick="filterCategory('All')">View All</button>
@@ -312,6 +322,10 @@ footer a{display:block;margin:5px 0}
   <img src="mo-nais-banner.png" alt="M.Onais Online Autos and Mega Mart">
  </section>
  <section class="ad-carousel" id="adCarousel" aria-label="Featured product advertisements">
+  <form class="search" id="searchForm">
+   <input id="searchInput" type="search" placeholder="Search products..." aria-label="Search products">
+   <button type="submit" aria-label="Search">⌕</button>
+  </form>
   <div class="ad-carousel-track" id="adCarouselTrack"><div class="ad-slide ad-empty">Discover products from M.Onais</div></div>
   <button class="ad-arrow ad-prev" type="button" aria-label="Previous product" id="adPrev">‹</button>
   <button class="ad-arrow ad-next" type="button" aria-label="Next product" id="adNext">›</button>
