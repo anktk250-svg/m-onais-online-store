@@ -979,6 +979,69 @@ footer p,footer a{font-size:13px!important}
  .benefit{padding:10px!important}
 }
 
+
+/* Product details popup sized to the user's marked red area */
+#productDetailOverlay{
+ padding:12px!important;
+ align-items:center!important;
+ justify-content:center!important;
+}
+#productDetailOverlay .detail-modal{
+ width:min(940px,calc(100vw - 28px))!important;
+ max-width:940px!important;
+ min-height:min(78dvh,760px)!important;
+ max-height:92dvh!important;
+ padding:24px!important;
+ border-radius:22px!important;
+ overflow-y:auto!important;
+}
+#productDetailOverlay .modal-head h2{font-size:23px!important;font-weight:900!important}
+#productDetailOverlay .modal-head .close{width:42px!important;height:42px!important;font-size:25px!important}
+#productDetailOverlay .detail-layout{
+ grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)!important;
+ gap:22px!important;
+ margin-top:18px!important;
+ align-items:center!important;
+}
+#productDetailOverlay .detail-photo,
+#productDetailOverlay .detail-photo-fallback{
+ width:100%!important;
+ height:min(58vh,520px)!important;
+ min-height:320px!important;
+ object-fit:contain!important;
+ border-radius:14px!important;
+}
+#productDetailOverlay .detail-copy h3{font-size:clamp(23px,3vw,32px)!important;line-height:1.35!important}
+#productDetailOverlay .detail-copy .detail-description{font-size:16px!important;line-height:1.9!important}
+#productDetailOverlay .detail-copy .detail-price{font-size:30px!important;margin:20px 0!important}
+#productDetailOverlay .detail-actions .btn{font-size:15px!important;min-height:52px!important;padding:14px 18px!important}
+@media(max-width:760px){
+ #productDetailOverlay{padding:10px!important}
+ #productDetailOverlay .detail-modal{
+  width:calc(100vw - 20px)!important;
+  min-height:86dvh!important;
+  max-height:94dvh!important;
+  padding:17px!important;
+  border-radius:19px!important;
+ }
+ #productDetailOverlay .detail-layout{
+  grid-template-columns:1fr!important;
+  gap:14px!important;
+  margin-top:14px!important;
+  align-items:stretch!important;
+ }
+ #productDetailOverlay .detail-photo,
+ #productDetailOverlay .detail-photo-fallback{
+  height:46dvh!important;
+  min-height:270px!important;
+  max-height:430px!important;
+ }
+ #productDetailOverlay .detail-copy h3{font-size:24px!important}
+ #productDetailOverlay .detail-copy .detail-description{font-size:15px!important;line-height:1.8!important}
+ #productDetailOverlay .detail-copy .detail-price{font-size:28px!important;margin:14px 0!important}
+ #productDetailOverlay .detail-actions .btn{flex:1;font-size:14px!important;min-height:50px!important}
+}
+
 </style>
 </head>
 <body>
