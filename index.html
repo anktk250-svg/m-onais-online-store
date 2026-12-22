@@ -524,6 +524,29 @@ footer a{display:block;margin:5px 0}
  .shop-categories .category-photo img,.shop-categories .category-fallback{animation:none!important}
 }
 
+
+/* M.Onais category layout: four cards per row, banner above, products immediately after */
+.banner{height:150px!important;max-height:150px!important;margin:0 0 16px!important;overflow:hidden!important;border-radius:14px!important}
+.banner img{width:100%!important;height:100%!important;object-fit:cover!important;object-position:center 42%!important}
+.shop-categories{margin-top:0!important}
+.shop-categories .categories{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:14px!important}
+.shop-categories .category{min-width:0!important;border-radius:13px!important;padding:12px 8px!important;overflow:hidden!important}
+.shop-categories .category-photo{width:min(100%,108px)!important;height:auto!important;aspect-ratio:1/1!important;margin:0 auto 9px!important;border-radius:12px!important;overflow:hidden!important}
+.shop-categories .category-photo img{width:100%!important;height:100%!important;object-fit:contain!important;border-radius:10px!important}
+.shop-categories .category strong{font-size:12px!important;line-height:1.3!important;min-height:30px!important}
+.shop-categories .category .small-count{font-size:9px!important}
+.shop-products{margin-top:16px!important}
+@media(max-width:620px){
+ .banner{height:105px!important;max-height:105px!important;margin-bottom:12px!important}
+ .shop-categories{padding:12px 8px!important}
+ .shop-categories .categories{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px 5px!important}
+ .shop-categories .category{padding:8px 3px!important;border-radius:10px!important}
+ .shop-categories .category-photo{width:100%!important;max-width:70px!important;margin-bottom:6px!important;border-radius:10px!important}
+ .shop-categories .category-photo img{object-fit:contain!important}
+ .shop-categories .category strong{font-size:9px!important;line-height:1.2!important;min-height:25px!important}
+ .shop-categories .category .small-count{font-size:7px!important}
+}
+
 </style>
 </head>
 <body>
@@ -556,22 +579,17 @@ footer a{display:block;margin:5px 0}
   <button class="ad-arrow ad-next" type="button" aria-label="Next product" id="adNext">›</button>
   <div class="ad-dots" id="adDots"></div>
  </section>
+<section class="banner">
+  <img src="mo-nais-banner.png" alt="M.Onais Online Autos and Mega Mart">
+
+  
+ </section>
 <section class="shop-categories" id="categories" aria-label="Featured product advertisements">
   <div class="shop-section-title">
    <div><span class="eyebrow">DISCOVER M.ONAIS</span><h2>Shop by Category</h2><p>Find what you need from our eight departments.</p></div>
    <button class="btn btn-dark" onclick="filterCategory('All')">View All</button>
   </div>
   <div class="categories" id="categoryGrid"></div>
- </section>
-<section class="banner">
-  <img src="mo-nais-banner.png" alt="M.Onais Online Autos and Mega Mart">
-
-  
- </section><section class="benefits">
-  <div class="benefit"><span class="ico">✓</span><div><b>Quality Focus</b><small>Clear product details</small></div></div>
-  <div class="benefit"><span class="ico">🚚</span><div><b>Delivery Options</b><small>Confirm when ordering</small></div></div>
-  <div class="benefit"><span class="ico">💬</span><div><b>WhatsApp Orders</b><small>Direct contact</small></div></div>
-  <div class="benefit"><span class="ico">🔒</span><div><b>Safer Shopping</b><small>Careful order handling</small></div></div>
  </section>
 
 
@@ -583,6 +601,13 @@ footer a{display:block;margin:5px 0}
   </div>
   <div class="products" id="productGrid"></div>
  </section>
+<section class="benefits">
+  <div class="benefit"><span class="ico">✓</span><div><b>Quality Focus</b><small>Clear product details</small></div></div>
+  <div class="benefit"><span class="ico">🚚</span><div><b>Delivery Options</b><small>Confirm when ordering</small></div></div>
+  <div class="benefit"><span class="ico">💬</span><div><b>WhatsApp Orders</b><small>Direct contact</small></div></div>
+  <div class="benefit"><span class="ico">🔒</span><div><b>Safer Shopping</b><small>Careful order handling</small></div></div>
+ </section>
+
  <section class="callout">
   <div><h2>Need help choosing a product?</h2><p>Contact M.Onais to confirm availability, price and delivery.</p></div>
   <button class="btn btn-gold" onclick="contactWhatsApp()">Chat on WhatsApp</button>
