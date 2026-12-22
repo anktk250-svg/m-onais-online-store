@@ -1136,6 +1136,43 @@ footer p,footer a{font-size:13px!important}
  #viewAllButton{animation:none!important}
 }
 
+
+/* Animated colorful Discover / Shop by Category heading */
+.shop-categories .section-head .eyebrow{
+ display:inline-block!important;font-size:15px!important;font-weight:950!important;
+ letter-spacing:2px!important;padding:7px 13px!important;border-radius:9px!important;
+ color:#fff!important;background:linear-gradient(100deg,#e52d58,#f29b18,#087f65,#0874c9,#8b45bd,#e52d58)!important;
+ background-size:300% 300%!important;
+ animation:discoverColorSweep 5s ease-in-out infinite!important;
+ box-shadow:0 4px 13px #071a3520!important;
+}
+.shop-categories .section-head h2{
+ display:inline-block!important;font-size:clamp(27px,4.5vw,36px)!important;
+ font-weight:950!important;line-height:1.2!important;
+ background:linear-gradient(90deg,#e52d58,#f29b18,#087f65,#0874c9,#8b45bd,#e52d58)!important;
+ background-size:300% 100%!important;
+ -webkit-background-clip:text!important;background-clip:text!important;
+ color:transparent!important;
+ animation:discoverColorSweep 6s linear infinite!important;
+}
+.shop-categories .section-head p{
+ font-size:15px!important;font-weight:600!important;line-height:1.65!important;
+ color:#334155!important;
+}
+@keyframes discoverColorSweep{
+ 0%{background-position:0% 50%}
+ 50%{background-position:100% 50%}
+ 100%{background-position:0% 50%}
+}
+@media(max-width:760px){
+ .shop-categories .section-head .eyebrow{font-size:13px!important;letter-spacing:1.5px!important}
+ .shop-categories .section-head h2{font-size:27px!important}
+ .shop-categories .section-head p{font-size:13px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .shop-categories .section-head .eyebrow,.shop-categories .section-head h2{animation:none!important}
+}
+
 </style>
 </head>
 <body>
