@@ -852,6 +852,21 @@ footer a{display:block;margin:5px 0}
  #cartContents .cart-remove{grid-column:2;justify-self:start}
 }
 
+
+/* Make shopping cart heading and controls easy to read */
+#cartOverlay .modal-head{min-height:54px;margin-bottom:12px;gap:14px}
+#cartOverlay .modal-head h2{font-size:25px!important;font-weight:900!important;line-height:1.25!important}
+#cartOverlay .modal-head .close{width:44px!important;height:44px!important;flex:0 0 44px;font-size:27px!important}
+#cartOverlay .total{font-size:20px!important;margin:18px 0!important}
+#cartOverlay .field label{font-size:14px!important}
+#cartOverlay .field input,#cartOverlay .field textarea{font-size:16px!important;min-height:48px}
+@media(max-width:520px){
+ #cartOverlay .modal-head{min-height:58px;margin-bottom:14px}
+ #cartOverlay .modal-head h2{font-size:23px!important}
+ #cartOverlay .modal-head .close{width:42px!important;height:42px!important;flex-basis:42px}
+ #cartOverlay .total{font-size:19px!important}
+}
+
 </style>
 </head>
 <body>
