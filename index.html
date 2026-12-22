@@ -603,6 +603,39 @@ footer a{display:block;margin:5px 0}
   .topbar #topbarMessage { animation:none; }
 }
 
+
+/* Daraz-inspired search and featured rotating product tile */
+.ad-carousel .search{
+ height:58px!important;border:3px solid #e82d55!important;border-radius:17px!important;
+ background:#fff!important;box-shadow:0 5px 18px #0003!important;
+}
+.ad-carousel .search input{font-size:16px!important;font-weight:600!important;color:#303846!important}
+.ad-carousel .search input::placeholder{color:#656b76!important;opacity:1}
+.ad-carousel .search .camera-search-icon{background:#fff!important;color:#555d68!important;border-left:1px solid #e7e7e7!important}
+.ad-carousel .search .search-submit{background:#e82d55!important;color:#fff!important;border-radius:12px!important;margin:3px!important}
+.ad-slide-image{
+ width:min(100%,245px)!important;height:210px!important;justify-self:center!important;
+ background:#080808!important;border:3px solid #080808!important;border-radius:17px!important;
+ box-shadow:0 8px 22px #0005!important;padding:7px!important;
+}
+.ad-slide-image img{border-radius:10px!important;background:#fff!important}
+.ad-slide-image .ad-slide-fallback{color:#fff!important}
+.ad-slide-copy h2{font-size:clamp(19px,3vw,29px)!important}
+@media(max-width:620px){
+ .ad-carousel{min-height:230px!important}
+ .ad-carousel .search{height:48px!important;top:8px!important;left:3%!important;width:94%!important}
+ .ad-carousel .search input{font-size:13px!important}
+ .ad-carousel .search .camera-search-icon{min-width:42px!important}
+ .ad-carousel .search .search-submit{min-width:72px!important;font-size:13px!important}
+ .ad-carousel-track,.ad-slide{min-height:176px!important}
+ .ad-slide{grid-template-columns:1fr .9fr!important;gap:6px!important;padding:12px 29px 28px!important}
+ .ad-slide-image{width:100%!important;max-width:150px!important;height:135px!important;padding:5px!important}
+ .ad-slide-copy h2{font-size:15px!important;margin:7px 0 4px!important}
+ .ad-slide-copy p{font-size:10px!important}
+ .ad-slide-price{font-size:16px!important;margin-top:6px!important}
+ .ad-slide-kicker{font-size:7px!important;padding:4px 7px!important}
+}
+
 </style>
 </head>
 <body>
@@ -989,6 +1022,20 @@ document.getElementById("searchForm").addEventListener("submit",e=>{
  document.getElementById("products").scrollIntoView({behavior:"smooth"});
 });
 document.getElementById("searchInput").addEventListener("input",renderProducts);
+
+/* Search hint rotates through real product names, like a marketplace search bar. */
+const searchHints=["Search products...","Try: motorcycle spare parts","Try: kitchen products","Try: electrical items"];
+let searchHintIndex=0;
+const searchBox=document.getElementById("searchInput");
+function rotateSearchHint(){
+ if(!searchBox || document.activeElement===searchBox || searchBox.value.trim())return;
+ const available=products.map(p=>p.name).filter(Boolean);
+ const hints=available.length?available.slice(0,8).map(name=>"Search "+name):searchHints;
+ searchHintIndex=(searchHintIndex+1)%hints.length;
+ searchBox.placeholder=hints[searchHintIndex];
+}
+setInterval(rotateSearchHint,2200);
+
 document.getElementById("year").textContent=new Date().getFullYear();
 document.querySelectorAll(".navinner a[data-cat]").forEach(link=>{
  link.addEventListener("click",()=>filterCategory(link.dataset.cat));
