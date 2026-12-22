@@ -1264,6 +1264,17 @@ footer p,footer a{font-size:13px!important}
     box-shadow:none!important;
   }
 }
+
+/* M.Onais visual and loading fixes */
+#categoryGrid .category-photo{background:linear-gradient(135deg,#eaf0f8,#cbd8e9)!important;}
+#categoryGrid .category-photo img{object-fit:contain!important;background:transparent!important;padding:5px;box-sizing:border-box;}
+#categoryGrid .category-photo:after{background:linear-gradient(transparent,#071a3520)!important;}
+.ad-carousel .ad-slide-image{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important;}
+.ad-carousel .ad-slide-image img{object-fit:contain!important;padding:0!important;filter:drop-shadow(0 8px 10px #0005)!important;}
+.ad-carousel .ad-empty{display:flex!important;align-items:center;justify-content:center;text-align:center;padding:24px;color:#fff;}
+.ad-carousel .ad-empty strong{font-size:clamp(17px,3vw,25px);}
+.ad-carousel .ad-empty p{font-size:12px;color:#e4ebf5;margin-top:8px;}
+
 </style>
 </head>
 <body>
@@ -1449,7 +1460,7 @@ async function loadStoreProducts(){
   const cached=localStorage.getItem(cacheKey);
   if(cached){
    const cachedProducts=JSON.parse(cached);
-   if(Array.isArray(cachedProducts)){
+   if(Array.isArray(cachedProducts) && cachedProducts.length>0){
     products=cachedProducts;
     renderCategories();
     renderProducts();
@@ -1481,7 +1492,7 @@ function renderAdSlider(){
  if(!track||!dots)return;
  const featured=products.slice(0,6);
  if(!featured.length){
-  track.innerHTML='<div class="ad-slide ad-empty">New products will appear here</div>';
+  track.innerHTML='<div class="ad-slide ad-empty is-active"><div><strong>Featured products will appear here</strong><p>Add products with photos in the Admin Panel to show them in this advertisement.</p></div></div>';
   dots.innerHTML="";
   return;
  }
@@ -1522,7 +1533,7 @@ function renderCategories(){
  grid.innerHTML=categories.map(c=>{
   const count=products.filter(p=>p.category===c.name).length;
   const imageMarkup=c.image
-   ? `<img src="${c.image}" alt="${c.name}" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">`
+   ? `<img src="${c.image}" alt="${c.name}" loading="eager" fetchpriority="high" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">`
    : "";
   return `<button class="category ${activeCategory===c.name?'selected':''}" data-category="${c.name}" aria-label="Open ${c.name}">
    <div class="category-photo">
