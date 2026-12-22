@@ -1298,7 +1298,7 @@ footer p,footer a{font-size:13px!important}
   <div class="ad-dots" id="adDots"></div>
  </section>
 <section class="banner">
-  <img src="1797919590092.jpg" alt="M.Onais Online Autos and Mega Mart">
+  <img src="1797919590092.jpg" alt="M.Onais Online Autos and Mega Mart" fetchpriority="high" decoding="async">
 
   
  </section>
@@ -1471,7 +1471,7 @@ function renderAdSlider(){
  track.innerHTML=featured.map((p,index)=>{
   const imageUrl=productImageUrl(p);
   const image=imageUrl
-   ? '<img src="'+escapeHtml(imageUrl)+'" alt="'+escapeHtml(p.name)+'" onerror="this.style.display=&quot;none&quot;;this.nextElementSibling.style.display=&quot;grid&quot;">'
+   ? '<img src="'+escapeHtml(imageUrl)+'" alt="'+escapeHtml(p.name)+'" loading="'+(index===0?'eager':'lazy')+'" fetchpriority="'+(index===0?'high':'low')+'" decoding="async" onerror="this.style.display=&quot;none&quot;;this.nextElementSibling.style.display=&quot;grid&quot;">'
    : '';
   const promoLines=["M.ONAIS SPECIAL PICK","QUALITY PRODUCTS • GREAT VALUE","DISCOVER YOUR NEXT FAVOURITE","SHOP SMART WITH M.ONAIS","FEATURED PRODUCT"];
   const adColors={navy:"linear-gradient(115deg,#071a35,#173e6b 58%,#b07b12)",red:"linear-gradient(115deg,#9d1026,#e94318 58%,#ff9b22)",gold:"linear-gradient(115deg,#69430b,#c58b12 58%,#ffe08a)",green:"linear-gradient(115deg,#064e3b,#087f65 58%,#9abf35)",purple:"linear-gradient(115deg,#24104f,#563a9b 58%,#9c69d6)",teal:"linear-gradient(115deg,#064b55,#078b91 58%,#7bd4c8)",black:"linear-gradient(115deg,#101820,#39434d 58%,#9ba4ad)",white:"linear-gradient(115deg,#ffffff,#e9eef5 58%,#d4dce8)"};const adColor=adColors[p.adColor]||adColors.navy;
@@ -1505,7 +1505,7 @@ function renderCategories(){
  grid.innerHTML=categories.map(c=>{
   const count=products.filter(p=>p.category===c.name).length;
   const imageMarkup=c.image
-   ? `<img src="${c.image}" alt="${c.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">`
+   ? `<img src="${c.image}" alt="${c.name}" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">`
    : "";
   return `<button class="category ${activeCategory===c.name?'selected':''}" data-category="${c.name}" aria-label="Open ${c.name}">
    <div class="category-photo">
@@ -1536,7 +1536,7 @@ function renderProducts(){
   activeCategory==="All"?"All products from every shop category.":"Products in this category.";
  document.getElementById("productGrid").innerHTML=shown.length?
   shown.map(p=>{const imageUrl=productImageUrl(p);return `<article class="product" data-product-id="${escapeHtml(p.id)}" tabindex="0" role="button" aria-label="View details for ${escapeHtml(p.name)}">
-   <div class="product-art">${imageUrl?'<img src="'+escapeHtml(imageUrl)+'" alt="" onerror="this.style.display=&quot;none&quot;;this.nextElementSibling.style.display=&quot;grid&quot;">':""}<span class="product-image-fallback" style="${imageUrl?'display:none':''}">${escapeHtml(p.icon||"📦")}</span></div>
+   <div class="product-art">${imageUrl?'<img src="'+escapeHtml(imageUrl)+'" alt="" loading="lazy" decoding="async" onerror="this.style.display=&quot;none&quot;;this.nextElementSibling.style.display=&quot;grid&quot;">':""}<span class="product-image-fallback" style="${imageUrl?'display:none':''}">${escapeHtml(p.icon||"📦")}</span></div>
    <div class="product-info">
     <div class="type">${escapeHtml(p.category)}</div>
     <h3>${escapeHtml(p.name)}</h3>
