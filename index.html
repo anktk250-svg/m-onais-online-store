@@ -485,6 +485,45 @@ footer a{display:block;margin:5px 0}
  .shop-categories .category-fallback{font-size:68px!important}
 }
 
+
+/* Uniform category cards with complete, clearly visible product artwork */
+.shop-categories .category{
+ display:flex!important;flex-direction:column!important;height:100%!important;
+ text-align:left!important;overflow:hidden!important;border-radius:15px!important;
+}
+.shop-categories .category-photo{
+ width:100%!important;height:155px!important;min-height:155px!important;
+ flex:0 0 155px!important;box-sizing:border-box!important;
+ display:grid!important;place-items:center!important;padding:9px!important;
+ background:#f5f7fa!important;border-radius:14px 14px 0 0!important;
+ overflow:hidden!important;
+}
+.shop-categories .category-photo img{
+ display:block!important;width:100%!important;height:100%!important;
+ max-width:100%!important;max-height:100%!important;
+ object-fit:contain!important;object-position:center!important;
+ border-radius:9px!important;
+ animation:categoryImageSoft 4s ease-in-out infinite!important;
+}
+.shop-categories .category-fallback{
+ font-size:68px!important;animation:categoryFallbackSoft 4s ease-in-out infinite!important;
+}
+.shop-categories .category-body{
+ flex:1 0 auto!important;min-height:68px!important;
+ display:flex!important;align-items:center!important;
+ padding:11px 12px!important;box-sizing:border-box!important;
+}
+@keyframes categoryImageSoft{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+@keyframes categoryFallbackSoft{0%,100%{transform:scale(.98)}50%{transform:scale(1.05)}}
+@media(max-width:620px){
+ .shop-categories .category-photo{height:135px!important;min-height:135px!important;flex-basis:135px!important;padding:8px!important}
+ .shop-categories .category-fallback{font-size:60px!important}
+ .shop-categories .category-body{min-height:64px!important;padding:9px 10px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .shop-categories .category-photo img,.shop-categories .category-fallback{animation:none!important}
+}
+
 </style>
 </head>
 <body>
