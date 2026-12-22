@@ -1443,15 +1443,32 @@ function productImageUrl(p){
 }
 async function loadStoreProducts(){
  const grid=document.getElementById("productGrid");
- grid.innerHTML='<div class="empty">Loading products...</div>';
+ const cacheKey="mOnaisPublicProductsCache";
+ let showedCachedProducts=false;
+ try{
+  const cached=localStorage.getItem(cacheKey);
+  if(cached){
+   const cachedProducts=JSON.parse(cached);
+   if(Array.isArray(cachedProducts)){
+    products=cachedProducts;
+    renderCategories();
+    renderProducts();
+    renderAdSlider();
+    showedCachedProducts=true;
+   }
+  }
+ }catch(cacheError){console.warn("Product cache unavailable:",cacheError);}
+ if(!showedCachedProducts)grid.innerHTML='<div class="empty">Loading products...</div>';
  try{
   const snapshot=await getDocs(collection(db,"products"));
   products=snapshot.docs.map(d=>({id:d.id,...d.data()}));
+  try{localStorage.setItem(cacheKey,JSON.stringify(products));}
+  catch(cacheWriteError){console.warn("Product cache could not be updated:",cacheWriteError);}
   renderCategories();
   renderProducts();
   renderAdSlider();
  }catch(error){
-  grid.innerHTML='<div class="empty">Products could not be loaded. Please try again later.</div>';
+  if(!showedCachedProducts)grid.innerHTML='<div class="empty">Products could not be loaded. Please check your connection and try again.</div>';
   console.error("Product loading error:",error);
  }
 }
