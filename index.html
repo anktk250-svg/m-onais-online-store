@@ -867,6 +867,53 @@ footer a{display:block;margin:5px 0}
  #cartOverlay .total{font-size:19px!important}
 }
 
+
+/* Daraz-inspired cart product gallery: large two-column product cards */
+#cartOverlay .modal{width:min(900px,100%)!important;max-height:94dvh!important}
+#cartContents{
+ display:grid!important;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:14px!important;
+ align-items:start;
+}
+#cartContents .cart-row{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ gap:9px!important;min-width:0;padding:10px!important;
+ border:1px solid #e3e7ed!important;border-radius:13px!important;
+ background:#fff!important;box-shadow:0 2px 8px #071a350d;
+}
+#cartContents .cart-thumb{
+ display:block!important;width:100%!important;height:auto!important;
+ aspect-ratio:1/1!important;object-fit:contain!important;object-position:center!important;
+ padding:5px!important;background:#f7f8fa!important;
+ border:1px solid #edf0f5!important;border-radius:9px!important;
+}
+#cartContents .cart-item-info{width:100%;gap:7px!important}
+#cartContents .cart-item-name{
+ font-size:14px!important;font-weight:800!important;line-height:1.35!important;
+ min-height:38px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+#cartContents .cart-item-price{font-size:16px!important;font-weight:900!important}
+#cartContents .cart-qty{gap:12px!important}
+#cartContents .cart-qty button{width:36px!important;height:36px!important;font-size:21px!important}
+#cartContents .cart-qty strong{font-size:15px!important}
+#cartContents .cart-remove{align-self:flex-start!important;font-size:12px!important;padding:8px 12px!important}
+#cartOverlay .total{font-size:21px!important}
+@media(min-width:760px){
+ #cartContents{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+@media(max-width:520px){
+ #cartOverlay{padding:7px!important}
+ #cartOverlay .modal{padding:13px!important;width:100%!important;max-height:95dvh!important}
+ #cartContents{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ #cartContents .cart-row{padding:7px!important;gap:7px!important}
+ #cartContents .cart-item-name{font-size:12px!important;min-height:34px}
+ #cartContents .cart-item-price{font-size:14px!important}
+ #cartContents .cart-qty{gap:9px!important}
+ #cartContents .cart-qty button{width:32px!important;height:32px!important}
+ #cartContents .cart-remove{font-size:11px!important;padding:7px 9px!important}
+}
+
 </style>
 </head>
 <body>
