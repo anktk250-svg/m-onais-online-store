@@ -357,7 +357,7 @@ function renderProducts(){
   activeCategory==="All"?"Explore our product collection.":"Products in this category.";
  document.getElementById("productGrid").innerHTML=shown.length?
   shown.map(p=>{const imageUrl=productImageUrl(p);return `<article class="product" data-product-id="${escapeHtml(p.id)}" tabindex="0" role="button" aria-label="View details for ${escapeHtml(p.name)}">
-   <div class="product-art">${imageUrl?'<img src="'+escapeHtml(imageUrl)+'" alt="" onerror="this.style.display=\\'none\\';this.nextElementSibling.style.display=\\'grid\\'">':""}<span class="product-image-fallback" style="${imageUrl?'display:none':''}">${escapeHtml(p.icon||"📦")}</span></div>
+   <div class="product-art">${imageUrl?'<img src="'+escapeHtml(imageUrl)+'" alt="" onerror="this.style.display=&quot;none&quot;;this.nextElementSibling.style.display=&quot;grid&quot;">':""}<span class="product-image-fallback" style="${imageUrl?'display:none':''}">${escapeHtml(p.icon||"📦")}</span></div>
    <div class="product-info">
     <div class="type">${escapeHtml(p.category)}</div>
     <h3>${escapeHtml(p.name)}</h3>
@@ -387,7 +387,7 @@ function openProductDetail(id){
  if(!p)return;
  const imageUrl=productImageUrl(p);
  const imageMarkup=imageUrl
-  ? '<img class="detail-photo" id="detailProductPhoto" src="'+escapeHtml(imageUrl)+'" alt="'+escapeHtml(p.name)+'" title="Tap to enlarge" onerror="this.style.display=\\'none\\';this.nextElementSibling.style.display=\\'grid\\'"><div class="detail-photo-fallback" style="display:none">'+escapeHtml(p.icon||"📦")+'</div>'
+  ? '<img class="detail-photo" id="detailProductPhoto" src="'+escapeHtml(imageUrl)+'" alt="'+escapeHtml(p.name)+'" title="Tap to enlarge" onerror="this.style.display=&quot;none&quot;;this.nextElementSibling.style.display=&quot;grid&quot;"><div class="detail-photo-fallback" style="display:none">'+escapeHtml(p.icon||"📦")+'</div>'
   : '<div class="detail-photo-fallback">'+escapeHtml(p.icon||"📦")+'</div>';
  document.getElementById("productDetailContent").innerHTML=
   '<div class="detail-layout"><div>'+imageMarkup+(imageUrl?'<p class="note" style="text-align:center">تصویر کو بڑا دیکھنے کے لیے اس پر کلک کریں</p>':'')+'</div>'+
