@@ -330,6 +330,36 @@ footer a{display:block;margin:5px 0}
  .shop-categories .category strong{font-size:10px!important;min-height:28px!important}
  .shop-categories .category .small-count{font-size:8px!important}
 }
+
+/* Correct order: large rotating advertisement first, category tiles second, brand banner third */
+.ad-carousel{position:relative!important;min-height:410px!important;margin:0 0 18px!important;padding-top:78px!important;border-radius:17px!important}
+.ad-carousel-track,.ad-slide{min-height:332px!important}
+.ad-slide{padding-top:18px!important;padding-bottom:38px!important}
+.ad-carousel .search{position:absolute!important;z-index:10!important;top:15px!important;left:6%!important;width:88%!important;height:50px!important;max-width:900px!important;margin:0!important;background:#fff!important;border:2px solid #f4bd28!important;border-radius:13px!important;box-shadow:0 6px 20px #0005!important}
+.ad-carousel .search input{font-size:16px!important;padding:10px 15px!important}
+.ad-carousel .search button{min-width:58px!important;font-size:24px!important}
+.shop-categories .category-photo{width:112px!important;margin-bottom:11px!important}
+.shop-categories .category-fallback{font-size:48px!important}
+.shop-categories .category{padding:15px 9px 13px!important}
+.shop-categories .category strong{font-size:12px!important}
+.shop-categories .category .small-count{font-size:9px!important}
+.banner{position:relative!important;height:210px!important;max-height:none!important;margin:0 0 18px!important;border-radius:15px!important;overflow:hidden!important}
+.banner img{width:100%!important;height:100%!important;object-fit:cover!important;object-position:center 42%!important;display:block!important}
+@media(max-width:620px){
+ .ad-carousel{min-height:300px!important;padding-top:65px!important;margin-bottom:14px!important}
+ .ad-carousel-track,.ad-slide{min-height:235px!important}
+ .ad-slide{padding:12px 39px 30px!important;grid-template-columns:1fr .9fr!important;gap:9px!important}
+ .ad-carousel .search{top:10px!important;left:4%!important;width:92%!important;height:43px!important}
+ .ad-carousel .search input{font-size:14px!important;padding:8px 11px!important}
+ .ad-carousel .search button{min-width:48px!important;font-size:22px!important}
+ .shop-categories .categories{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px 7px!important}
+ .shop-categories .category-photo{width:78px!important;margin-bottom:8px!important}
+ .shop-categories .category-fallback{font-size:39px!important}
+ .shop-categories .category{padding:11px 5px 10px!important}
+ .shop-categories .category strong{font-size:10px!important;min-height:28px!important}
+ .shop-categories .category .small-count{font-size:8px!important}
+ .banner{height:150px!important;margin-bottom:14px!important}
+}
 </style>
 </head>
 <body>
@@ -351,13 +381,16 @@ footer a{display:block;margin:5px 0}
  </div></nav>
 </header>
 <main id="home">
-  <section class="banner">
-  <img src="mo-nais-banner.png" alt="M.Onais Online Autos and Mega Mart">
+  <section class="ad-carousel" id="adCarousel" aria-label="Featured product advertisements">
 
   <form class="search" id="searchForm">
    <input id="searchInput" type="search" placeholder="Search products..." aria-label="Search products">
    <button type="submit" aria-label="Search">⌕</button>
   </form>
+  <div class="ad-carousel-track" id="adCarouselTrack"><div class="ad-slide ad-empty">Discover products from M.Onais</div></div>
+  <button class="ad-arrow ad-prev" type="button" aria-label="Previous product" id="adPrev">‹</button>
+  <button class="ad-arrow ad-next" type="button" aria-label="Next product" id="adNext">›</button>
+  <div class="ad-dots" id="adDots"></div>
  </section>
 <section class="shop-categories" id="categories" aria-label="Featured product advertisements">
   <div class="shop-section-title">
@@ -366,15 +399,11 @@ footer a{display:block;margin:5px 0}
   </div>
   <div class="categories" id="categoryGrid"></div>
  </section>
+<section class="banner">
+  <img src="mo-nais-banner.png" alt="M.Onais Online Autos and Mega Mart">
 
- <section class="ad-carousel" id="adCarousel" aria-label="Featured product advertisements">
-
-  <div class="ad-carousel-track" id="adCarouselTrack"><div class="ad-slide ad-empty">Discover products from M.Onais</div></div>
-  <button class="ad-arrow ad-prev" type="button" aria-label="Previous product" id="adPrev">‹</button>
-  <button class="ad-arrow ad-next" type="button" aria-label="Next product" id="adNext">›</button>
-  <div class="ad-dots" id="adDots"></div>
- </section>
- <section class="benefits">
+  
+ </section><section class="benefits">
   <div class="benefit"><span class="ico">✓</span><div><b>Quality Focus</b><small>Clear product details</small></div></div>
   <div class="benefit"><span class="ico">🚚</span><div><b>Delivery Options</b><small>Confirm when ordering</small></div></div>
   <div class="benefit"><span class="ico">💬</span><div><b>WhatsApp Orders</b><small>Direct contact</small></div></div>
