@@ -1173,6 +1173,48 @@ footer p,footer a{font-size:13px!important}
  .shop-categories .section-head .eyebrow,.shop-categories .section-head h2{animation:none!important}
 }
 
+
+/* Shimmering animated category heading */
+.shop-categories .eyebrow{
+ display:inline-block;
+ font-size:clamp(13px,2vw,17px)!important;
+ font-weight:1000!important;
+ letter-spacing:2px!important;
+ background:linear-gradient(100deg,#e52d58 0%,#f29b18 22%,#087f65 44%,#0874c9 66%,#8b42c8 82%,#e52d58 100%);
+ background-size:250% auto;
+ -webkit-background-clip:text;
+ background-clip:text;
+ color:transparent!important;
+ animation:categoryTextShimmer 3.2s linear infinite,categoryTextGlow 1.8s ease-in-out infinite alternate;
+}
+.shop-categories .shop-section-title h2{
+ font-size:clamp(25px,4vw,36px)!important;
+ font-weight:1000!important;
+ line-height:1.2!important;
+ background:linear-gradient(100deg,#071a35 0%,#e52d58 22%,#f29b18 42%,#087f65 62%,#0874c9 82%,#071a35 100%);
+ background-size:250% auto;
+ -webkit-background-clip:text;
+ background-clip:text;
+ color:transparent!important;
+ animation:categoryTextShimmer 4s linear infinite,categoryTextGlow 2s ease-in-out infinite alternate;
+}
+.shop-categories .shop-section-title p{
+ font-size:clamp(13px,2vw,16px)!important;
+ font-weight:600!important;
+ line-height:1.55!important;
+}
+@keyframes categoryTextShimmer{
+ from{background-position:0% center}
+ to{background-position:250% center}
+}
+@keyframes categoryTextGlow{
+ from{filter:drop-shadow(0 0 1px #e52d5840)}
+ to{filter:drop-shadow(0 0 7px #0874c955)}
+}
+@media(prefers-reduced-motion:reduce){
+ .shop-categories .eyebrow,.shop-categories .shop-section-title h2{animation:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -1213,7 +1255,7 @@ footer p,footer a{font-size:13px!important}
  </section>
 <section class="shop-categories" id="categories" aria-label="Featured product advertisements">
   <div class="shop-section-title">
-   <div><span class="eyebrow">DISCOVER M.ONAIS</span><h2>Shop by Category</h2><p>Find what you need from our eight departments.</p></div>
+   <div><span class="eyebrow">DISCOVER M.ONAIS</span><h2>Shop All by Category</h2><p>Find what you need from our eight departments.</p></div>
    <button class="btn view-all-cta" id="viewAllButton" type="button">View All</button>
   </div>
   <div class="categories" id="categoryGrid"></div>
