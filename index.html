@@ -1145,7 +1145,7 @@ footer p,footer a{font-size:13px!important}
 <section class="shop-categories" id="categories" aria-label="Featured product advertisements">
   <div class="shop-section-title">
    <div><span class="eyebrow">DISCOVER M.ONAIS</span><h2>Shop by Category</h2><p>Find what you need from our eight departments.</p></div>
-   <button class="btn btn-dark" onclick="viewAllProducts()">View All</button>
+   <button class="btn btn-dark" id="viewAllButton" type="button">View All</button>
   </div>
   <div class="categories" id="categoryGrid"></div>
  </section>
@@ -1537,6 +1537,7 @@ function rotateSearchHint(){
 }
 setInterval(rotateSearchHint,2200);
 
+document.getElementById("viewAllButton").addEventListener("click",viewAllProducts);
 document.getElementById("year").textContent=new Date().getFullYear();
 document.querySelectorAll(".navinner a[data-cat]").forEach(link=>{
  link.addEventListener("click",()=>filterCategory(link.dataset.cat));
