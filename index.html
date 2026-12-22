@@ -399,6 +399,30 @@ footer a{display:block;margin:5px 0}
  .shop-categories .category .small-count{font-size:9px!important}
 }
 
+
+/* Gentle attention animation for shop category icons */
+@keyframes categoryIconPulse{
+  0%,100%{transform:scale(.94);filter:drop-shadow(0 2px 3px #071a3520)}
+  50%{transform:scale(1.09);filter:drop-shadow(0 7px 10px #f4bd2870)}
+}
+.shop-categories .category-photo,
+.shop-categories .category-fallback{
+  transform-origin:center;
+  animation:categoryIconPulse 2.4s ease-in-out infinite;
+  will-change:transform;
+}
+.shop-categories .category:nth-child(2n) .category-photo,
+.shop-categories .category:nth-child(2n) .category-fallback{animation-delay:.45s}
+.shop-categories .category:nth-child(3n) .category-photo,
+.shop-categories .category:nth-child(3n) .category-fallback{animation-delay:.9s}
+.shop-categories .category:nth-child(4n) .category-photo,
+.shop-categories .category:nth-child(4n) .category-fallback{animation-delay:1.35s}
+.shop-categories .category{transition:transform .25s ease,box-shadow .25s ease}
+.shop-categories .category:active{transform:scale(.97)}
+@media(prefers-reduced-motion:reduce){
+ .shop-categories .category-photo,.shop-categories .category-fallback{animation:none!important}
+}
+
 </style>
 </head>
 <body>
