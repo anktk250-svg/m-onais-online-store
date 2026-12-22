@@ -1423,14 +1423,26 @@ function openProductDetail(id){
 function closeProductDetail(){document.getElementById("productDetailOverlay").classList.remove("show");}
 function openImageViewer(src){document.getElementById("imageViewerPhoto").src=src;document.getElementById("imageViewer").classList.add("show");}
 function closeImageViewer(){document.getElementById("imageViewer").classList.remove("show");}
-function viewAllProducts(){
+let allProductsOpen=false;
+function toggleViewAllProducts(){
+ const section=document.getElementById("products");
+ const button=document.getElementById("viewAllButton");
+ if(allProductsOpen){
+  section.hidden=true;
+  allProductsOpen=false;
+  button.textContent="View All";
+  document.getElementById("categories").scrollIntoView({behavior:"smooth"});
+  return;
+ }
  const search=document.getElementById("searchInput");
  if(search)search.value="";
  activeCategory="All";
- document.getElementById("products").hidden=false;
+ section.hidden=false;
+ allProductsOpen=true;
+ button.textContent="Close";
  renderCategories();
  renderProducts();
- document.getElementById("products").scrollIntoView({behavior:"smooth"});
+ section.scrollIntoView({behavior:"smooth"});
 }
 function filterCategory(name){
  document.getElementById("products").hidden=false;
@@ -1537,7 +1549,7 @@ function rotateSearchHint(){
 }
 setInterval(rotateSearchHint,2200);
 
-document.getElementById("viewAllButton").addEventListener("click",viewAllProducts);
+document.getElementById("viewAllButton").addEventListener("click",toggleViewAllProducts);
 document.getElementById("year").textContent=new Date().getFullYear();
 document.querySelectorAll(".navinner a[data-cat]").forEach(link=>{
  link.addEventListener("click",()=>filterCategory(link.dataset.cat));
