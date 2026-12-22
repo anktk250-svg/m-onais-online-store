@@ -1425,7 +1425,7 @@ function renderAdSlider(){
    ? '<img src="'+escapeHtml(imageUrl)+'" alt="'+escapeHtml(p.name)+'" onerror="this.style.display=&quot;none&quot;;this.nextElementSibling.style.display=&quot;grid&quot;">'
    : '';
   const promoLines=["M.ONAIS SPECIAL PICK","QUALITY PRODUCTS • GREAT VALUE","DISCOVER YOUR NEXT FAVOURITE","SHOP SMART WITH M.ONAIS","FEATURED PRODUCT"];
-  return '<article class="ad-slide '+(index===adSlideIndex?'is-active':'')+'" data-ad-product-id="'+escapeHtml(p.id)+'" data-slide="'+index+'">'+
+  const adBackgrounds={navy:"linear-gradient(115deg,#071a35,#173e6b 58%,#b07b12)",sunset:"linear-gradient(115deg,#a91424,#f05a18 58%,#ffb21c)",royal:"linear-gradient(115deg,#24104f,#4c3a9b 58%,#1687b9)",emerald:"linear-gradient(115deg,#064e3b,#087f65 58%,#84a91b)",light:"linear-gradient(115deg,#ffffff,#edf2f7)",gold:"linear-gradient(115deg,#7a4b08,#d69b16 58%,#ffe08a)"};const adBg=adBackgrounds[p.adBackground]||adBackgrounds.navy;\n  return '<article class="ad-slide '+(index===adSlideIndex?'is-active':'')+'" style="background:'+adBg+'" data-ad-product-id="'+escapeHtml(p.id)+'" data-slide="'+index+'">'+
    '<div class="ad-slide-copy"><span class="ad-slide-kicker">'+promoLines[index%promoLines.length]+'</span>'+
    '<h2>'+escapeHtml(p.name||'Featured Product')+'</h2>'+
    '<p>'+escapeHtml(p.description||p.category||'Explore this product at M.Onais Online Autos & Mega Mart.')+'</p>'+
