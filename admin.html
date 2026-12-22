@@ -15,9 +15,9 @@
 <label>کیٹیگری</label><select id="category" required><option value="">Select Category</option><option>Motorcycle Spare Parts</option><option>Bicycle Spare Parts</option><option>Electrical Items</option><option>Tools & Accessories</option><option>Kitchen Products</option><option>Home & Living</option><option>General Products</option><option>More Products</option></select>
 <div class="grid"><div><label>خریداری قیمت فی عدد (نجی)</label><input id="purchasePrice" type="number" min="0" step="0.01" required></div><div><label>فروخت کی قیمت فی عدد (عوامی)</label><input id="price" type="number" min="0" step="0.01" required></div></div>
 <label id="quantityLabel">ابتدائی مقدار</label><input id="quantity" type="number" min="0" step="1" required>
-<label>پروڈکٹ آئیکن</label><input id="icon" value="📦" placeholder="مثلاً 🔧"><label>سامان کی تصویر موبائل سے اپلوڈ کریں</label><input id="imageFile" type="file" accept="image/*"><label class="auto-bg-option"><input id="removeBg" type="checkbox" checked style="width:auto;margin:0 7px 0 0"> تصویر کا بیک گراؤنڈ خودکار طور پر ختم کریں (AI)</label><small>پہلی بار AI ماڈل تقریباً 30MB ڈاؤن لوڈ ہوگا؛ تصویر آپ کے موبائل پر ہی پروسیس ہوگی۔</small><div id="imagePreview" style="display:none;margin:10px 0;padding:12px;border:1px dashed #cbd5e1;border-radius:12px;background:repeating-conic-gradient(#f1f5f9 0% 25%,#fff 0% 50%) 50%/18px 18px;text-align:center"><img id="imagePreviewImg" alt="Image preview" style="max-width:180px;max-height:180px;object-fit:contain"></div><label for="adBackground">اشتہار کا بیک گراؤنڈ منتخب کریں</label><select id="adBackground"><option value="navy">M.Onais نیوی بلیو</option><option value="sunset">سن سیٹ نارنجی اور سرخ</option><option value="royal">رائل جامنی اور نیلا</option><option value="emerald">ایمرلڈ سبز</option><option value="light">صاف سفید</option><option value="gold">گولڈن</option></select><small>یہ رنگ ویب سائٹ کے اشتہار میں پروڈکٹ کے پیچھے دکھائی دے گا۔ شفاف PNG تصویر بہترین نتیجہ دے گی۔</small><label>تصویر کا لنک (اختیاری متبادل)</label><input id="imageUrl" type="url" placeholder="اگر تصویر اپلوڈ نہ کریں تو لنک درج کریں"><label>تفصیل</label><textarea id="description" placeholder="Product Description"></textarea>
+<label>پروڈکٹ آئیکن</label><input id="icon" value="📦" placeholder="مثلاً 🔧"><label>سامان کی تصویر موبائل سے اپلوڈ کریں</label><input id="imageFile" type="file" accept="image/*"><small>تصویر اپ لوڈ ہوتے ہی AI خودکار طور پر اس کا بیک گراؤنڈ ختم کرے گا۔ پہلی بار ماڈل ڈاؤن لوڈ ہونے میں وقت اور انٹرنیٹ ڈیٹا لگ سکتا ہے۔</small><div id="imagePreview" style="display:none;margin:10px 0;padding:12px;border:1px dashed #cbd5e1;border-radius:12px;background:repeating-conic-gradient(#f1f5f9 0% 25%,#fff 0% 50%) 50%/18px 18px;text-align:center"><img id="imagePreviewImg" alt="Image preview" style="max-width:180px;max-height:180px;object-fit:contain"></div><label>تصویر کا لنک (اختیاری متبادل)</label><input id="imageUrl" type="url" placeholder="اگر تصویر اپلوڈ نہ کریں تو لنک درج کریں"><label>تفصیل</label><textarea id="description" placeholder="Product Description"></textarea>
 <button class="gold" type="submit" id="saveButton">سامان محفوظ کریں</button> <button type="button" onclick="resetForm()">صاف کریں</button></form><p id="message" role="status"></p></div>
-<div class="card"><h3>تمام سامان اور نجی اسٹاک</h3><div id="productList">Loading...</div></div>
+<div class="card"><h3>تمام سامان اور نجی اسٹاک</h3><button type="button" class="gold" id="removeAllBackgrounds" style="margin:8px 0">تمام پرانی تصاویر کا بیک گراؤنڈ ختم کریں</button><div id="productList">Loading...</div></div>
 <div class="card"><h3>حالیہ فروخت کا نجی ریکارڈ</h3><div id="salesList">Loading...</div></div><button onclick="logout()" class="danger">Logout</button></div></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
@@ -105,8 +105,8 @@ $("productForm").addEventListener("submit",async e=>{
   let pid=editingId;
   if(!pid)pid=doc(collection(db,"products")).id;
   let imageUrl=$("imageUrl").value.trim();
-  if(file){imageUrl=$("removeBg")?.checked?await removeProductImageBackground(file):await compressImage(file);}
-  const publicData={name:$("productName").value.trim(),category:$("category").value,price:sell,icon:$("icon").value.trim()||"📦",imageUrl,description:$("description").value.trim(),adBackground:$("adBackground").value||"navy",updatedAt:serverTimestamp()};
+  if(file){imageUrl=await removeProductImageBackground(file);}
+  const publicData={name:$("productName").value.trim(),category:$("category").value,price:sell,icon:$("icon").value.trim()||"📦",imageUrl,description:$("description").value.trim(),updatedAt:serverTimestamp()};
   const oldInv=editingId?inv(productsCache.find(p=>p.id===editingId)):null;
   const sold=oldInv?Number(oldInv.soldQuantity||0):0;
   const privateData={purchasePrice:purchase,quantity:qty+sold,soldQuantity:sold,remainingQuantity:qty,updatedAt:serverTimestamp()};
@@ -122,6 +122,29 @@ $("productForm").addEventListener("submit",async e=>{
  }catch(err){$("message").textContent="محفوظ نہیں ہو سکا: "+err.message;}
  finally{$("saveButton").disabled=false;}
 });
+async function removeAllExistingProductBackgrounds(){
+ const items=productsCache.filter(p=>p.imageUrl);
+ if(!items.length){$("message").textContent="پروڈکٹ کی کوئی محفوظ تصویر نہیں ملی۔";return;}
+ if(!confirm("کیا "+items.length+" موجودہ پروڈکٹ تصاویر کا بیک گراؤنڈ ایک ایک کرکے ختم کرنا ہے؟ اس میں وقت اور انٹرنیٹ ڈیٹا لگ سکتا ہے۔"))return;
+ const button=$("removeAllBackgrounds");button.disabled=true;
+ let done=0,failed=0;
+ try{
+  const removeBackground=await getBackgroundRemover();
+  for(const p of items){
+   try{
+    $("message").textContent="تصویر "+(done+failed+1)+" از "+items.length+" پروسیس ہو رہی ہے: "+(p.name||"پروڈکٹ");
+    const response=await fetch(p.imageUrl);if(!response.ok)throw new Error("تصویر حاصل نہیں ہو سکی");
+    const sourceBlob=await response.blob();
+    const transparentBlob=await removeBackground(sourceBlob,{model:"isnet_quint8",output:{format:"image/png"}});
+    const result=await makeTransparentImageData(transparentBlob);
+    await updateDoc(doc(db,"products",p.id),{imageUrl:result,updatedAt:serverTimestamp()});
+    done++;
+   }catch(err){failed++;console.error("Background removal failed for",p.id,err);}
+  }
+  $("message").textContent="مکمل: "+done+" تصاویر کا بیک گراؤنڈ ختم ہوا۔ ناکام: "+failed+"۔";
+  await refreshAll();
+ }finally{button.disabled=false;}
+}
 async function removeExistingProductBackground(id,button){
  const p=productsCache.find(x=>x.id===id);if(!p||!p.imageUrl)return;
  if(!confirm("کیا اس پروڈکٹ کی موجودہ تصویر کا بیک گراؤنڈ ختم کرکے محفوظ کرنا ہے؟"))return;
@@ -134,12 +157,13 @@ async function removeExistingProductBackground(id,button){
  }catch(err){$("message").textContent="تصویر تبدیل نہیں ہو سکی: "+err.message;}
  finally{button.disabled=false;button.textContent=old;}
 }
+$("removeAllBackgrounds").addEventListener("click",removeAllExistingProductBackgrounds);
 $("imageFile").addEventListener("change",()=>{
  const file=$("imageFile").files[0],wrap=$("imagePreview"),img=$("imagePreviewImg");
  if(!file){wrap.style.display="none";return;}
  const url=URL.createObjectURL(file);img.onload=()=>URL.revokeObjectURL(url);img.src=url;wrap.style.display="block";
 });
-function editProduct(p){const v=inv(p);editingId=p.id;$("imageFile").value="";$("productName").value=p.name||"";$("category").value=p.category||"";$("purchasePrice").value=v.purchasePrice??"";$("price").value=p.price??"";$("quantity").value=Number(v.remainingQuantity||0);$("quantityLabel").textContent="باقی موجود مقدار";$("icon").value=p.icon||"📦";$("imageUrl").value=p.imageUrl||"";$("description").value=p.description||"";$("adBackground").value=p.adBackground||"navy";$("formTitle").textContent="سامان میں ترمیم";$("saveButton").textContent="تبدیلی محفوظ کریں";window.scrollTo({top:0,behavior:"smooth"});}
+function editProduct(p){const v=inv(p);editingId=p.id;$("imageFile").value="";$("productName").value=p.name||"";$("category").value=p.category||"";$("purchasePrice").value=v.purchasePrice??"";$("price").value=p.price??"";$("quantity").value=Number(v.remainingQuantity||0);$("quantityLabel").textContent="باقی موجود مقدار";$("icon").value=p.icon||"📦";$("imageUrl").value=p.imageUrl||"";$("description").value=p.description||"";$("formTitle").textContent="سامان میں ترمیم";$("saveButton").textContent="تبدیلی محفوظ کریں";window.scrollTo({top:0,behavior:"smooth"});}
 async function recordSale(id,raw){const qty=Number(raw);if(!Number.isInteger(qty)||qty<1){alert("فروخت کی درست مقدار درج کریں۔");return;}try{await runTransaction(db,async tx=>{const pr=doc(db,"products",id),ir=doc(db,"inventory",id),ps=await tx.get(pr),is=await tx.get(ir);if(!ps.exists()||!is.exists())throw new Error("اس پروڈکٹ کا نجی اسٹاک پہلے درج کریں۔");const p=ps.data(),v=is.data(),rem=Number(v.remainingQuantity||0);if(qty>rem)throw new Error("اتنا اسٹاک موجود نہیں۔ باقی مقدار: "+rem);const price=Number(p.price||0),saleRef=doc(collection(db,"sales"));tx.update(ir,{soldQuantity:Number(v.soldQuantity||0)+qty,remainingQuantity:rem-qty,updatedAt:serverTimestamp()});tx.set(saleRef,{productId:id,productName:p.name||"",quantity:qty,unitPrice:price,total:qty*price,createdAt:serverTimestamp()});});await refreshAll();}catch(e){alert("فروخت درج نہیں ہوئی: "+e.message);}}
 async function removeProduct(id){if(!confirm("پروڈکٹ اور اس کا نجی اسٹاک حذف کریں؟ فروخت کا پرانا ریکارڈ برقرار رہے گا۔"))return;try{await deleteDoc(doc(db,"products",id));await deleteDoc(doc(db,"inventory",id));await refreshAll();}catch(e){alert("حذف نہیں ہوا: "+e.message);}}
 window.resetForm=()=>{editingId=null;$("productForm").reset();$("imageFile").value="";$("icon").value="📦";$("formTitle").textContent="نیا سامان شامل کریں";$("quantityLabel").textContent="ابتدائی مقدار";$("saveButton").textContent="سامان محفوظ کریں";};
