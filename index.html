@@ -74,6 +74,21 @@ main{max-width:1240px;margin:auto;padding:23px 18px}
 .products{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
 .product{background:white;border:1px solid var(--line);border-radius:17px;overflow:hidden;transition:.22s;box-shadow:0 4px 14px #071a3507}
 .product:hover{transform:translateY(-4px);box-shadow:0 13px 26px #071a3514}
+.product{cursor:pointer}
+.product:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.detail-modal{width:min(760px,100%);padding:20px}
+.detail-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px;margin-top:18px}
+.detail-photo{width:100%;height:330px;object-fit:contain;background:#f1f4f8;border-radius:14px;cursor:zoom-in}
+.detail-photo-fallback{height:330px;border-radius:14px;background:#f1f4f8;display:grid;place-items:center;font-size:90px}
+.detail-copy h3{margin:8px 0;color:var(--navy);font-size:23px;line-height:1.35}
+.detail-copy .detail-description{color:#526075;font-size:14px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+.detail-copy .detail-price{font-size:23px;font-weight:900;color:var(--navy);margin:16px 0}
+.detail-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.image-viewer{position:fixed;inset:0;background:#020916ed;z-index:80;display:none;align-items:center;justify-content:center;padding:18px}
+.image-viewer.show{display:flex}
+.image-viewer img{max-width:100%;max-height:90vh;object-fit:contain}
+.image-viewer .close{position:absolute;top:15px;right:15px}
+@media(max-width:620px){.detail-layout{grid-template-columns:1fr;gap:14px}.detail-photo,.detail-photo-fallback{height:260px}.detail-copy h3{font-size:20px}.detail-modal{padding:16px}}
 .product-art{height:166px;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#fff 0,#edf2f8 72%,#e4eaf3 100%);font-size:66px;position:relative;overflow:hidden}
 .product-art img{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;font-size:0;color:transparent}
 .product-image-fallback{display:none;position:absolute;inset:0;place-items:center;font-size:58px;color:var(--navy)}
@@ -212,6 +227,16 @@ footer a{display:block;margin:5px 0}
  </div>
  <div class="copyright">© <span id="year"></span> M.Onais Online Autos &amp; Mega Mart. All rights reserved.</div>
 </footer>
+<div class="overlay" id="productDetailOverlay" role="dialog" aria-modal="true" aria-label="Product details">
+ <div class="modal detail-modal">
+  <div class="modal-head"><h2>Product Details</h2><button class="close" type="button" id="closeProductDetail">×</button></div>
+  <div id="productDetailContent"></div>
+ </div>
+</div>
+<div class="image-viewer" id="imageViewer" role="dialog" aria-modal="true" aria-label="Enlarged product image">
+ <button class="close" type="button" id="closeImageViewer">×</button>
+ <img id="imageViewerPhoto" alt="Enlarged product">
+</div>
 <div class="overlay" id="cartOverlay" role="dialog" aria-modal="true">
  <div class="modal">
   <div class="modal-head"><h2>Your Shopping Cart</h2><button class="close" onclick="closeCart()">×</button></div>
@@ -331,22 +356,55 @@ function renderProducts(){
  document.getElementById("productSubheading").textContent=
   activeCategory==="All"?"Explore our product collection.":"Products in this category.";
  document.getElementById("productGrid").innerHTML=shown.length?
-  shown.map(p=>{const imageUrl=productImageUrl(p);return `<article class="product">
-   <div class="product-art">${imageUrl?'<img src="'+escapeHtml(imageUrl)+'" alt="" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'grid\'">':""}<span class="product-image-fallback" style="${imageUrl?'display:none':''}">${escapeHtml(p.icon||"📦")}</span></div>
+  shown.map(p=>{const imageUrl=productImageUrl(p);return `<article class="product" data-product-id="${escapeHtml(p.id)}" tabindex="0" role="button" aria-label="View details for ${escapeHtml(p.name)}">
+   <div class="product-art">${imageUrl?'<img src="'+escapeHtml(imageUrl)+'" alt="" onerror="this.style.display=\\'none\\';this.nextElementSibling.style.display=\\'grid\\'">':""}<span class="product-image-fallback" style="${imageUrl?'display:none':''}">${escapeHtml(p.icon||"📦")}</span></div>
    <div class="product-info">
     <div class="type">${escapeHtml(p.category)}</div>
     <h3>${escapeHtml(p.name)}</h3>
     ${p.description?'<p class="product-description">'+escapeHtml(p.description)+'</p>':''}
     <div class="price">${p.price===null||p.price===undefined||p.price===""?"Price on request":money(p.price)}</div>
     <div class="product-actions">
-     <button class="btn btn-dark" onclick="addToCart('${p.id}')">Add to Cart</button>
-     <button class="btn btn-gold" onclick="buyNow('${p.id}')">Buy Now</button>
+     <button type="button" class="btn btn-dark" data-cart-id="${escapeHtml(p.id)}">Add to Cart</button>
+     <button type="button" class="btn btn-gold" data-buy-id="${escapeHtml(p.id)}">Buy Now</button>
     </div>
    </div>
   </article>`}).join("")
   :'<div class="empty">No products found. Try another category or search.</div>';
+ document.querySelectorAll("#productGrid [data-product-id]").forEach(card=>{
+  card.addEventListener("click",()=>openProductDetail(card.dataset.productId));
+  card.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();openProductDetail(card.dataset.productId);}});
+ });
+ document.querySelectorAll("#productGrid [data-cart-id]").forEach(button=>{
+  button.addEventListener("click",event=>{event.stopPropagation();addToCart(button.dataset.cartId);});
+ });
+ document.querySelectorAll("#productGrid [data-buy-id]").forEach(button=>{
+  button.addEventListener("click",event=>{event.stopPropagation();buyNow(button.dataset.buyId);});
+ });
 }
 
+function openProductDetail(id){
+ const p=products.find(item=>String(item.id)===String(id));
+ if(!p)return;
+ const imageUrl=productImageUrl(p);
+ const imageMarkup=imageUrl
+  ? '<img class="detail-photo" id="detailProductPhoto" src="'+escapeHtml(imageUrl)+'" alt="'+escapeHtml(p.name)+'" title="Tap to enlarge" onerror="this.style.display=\\'none\\';this.nextElementSibling.style.display=\\'grid\\'"><div class="detail-photo-fallback" style="display:none">'+escapeHtml(p.icon||"📦")+'</div>'
+  : '<div class="detail-photo-fallback">'+escapeHtml(p.icon||"📦")+'</div>';
+ document.getElementById("productDetailContent").innerHTML=
+  '<div class="detail-layout"><div>'+imageMarkup+(imageUrl?'<p class="note" style="text-align:center">تصویر کو بڑا دیکھنے کے لیے اس پر کلک کریں</p>':'')+'</div>'+
+  '<div class="detail-copy"><div class="type">'+escapeHtml(p.category||"")+'</div><h3>'+escapeHtml(p.name||"")+'</h3>'+
+  '<div class="detail-description">'+escapeHtml(p.description||"اس پروڈکٹ کی مزید تفصیل کے لیے ہم سے رابطہ کریں۔")+'</div>'+
+  '<div class="detail-price">'+(p.price===null||p.price===undefined||p.price===""?"Price on request":money(p.price))+'</div>'+
+  '<p class="note">یہاں صرف فروخت کی قیمت دکھائی جاتی ہے۔ خریداری قیمت اور اندرونی اسٹاک نجی رہتا ہے۔</p>'+
+  '<div class="detail-actions"><button type="button" class="btn btn-dark" id="detailAddCart">Add to Cart</button><button type="button" class="btn btn-gold" id="detailBuyNow">Buy Now</button></div></div></div>';
+ document.getElementById("productDetailOverlay").classList.add("show");
+ const photo=document.getElementById("detailProductPhoto");
+ if(photo)photo.addEventListener("click",()=>openImageViewer(photo.src));
+ document.getElementById("detailAddCart").addEventListener("click",()=>addToCart(p.id));
+ document.getElementById("detailBuyNow").addEventListener("click",()=>{buyNow(p.id);closeProductDetail();});
+}
+function closeProductDetail(){document.getElementById("productDetailOverlay").classList.remove("show");}
+function openImageViewer(src){document.getElementById("imageViewerPhoto").src=src;document.getElementById("imageViewer").classList.add("show");}
+function closeImageViewer(){document.getElementById("imageViewer").classList.remove("show");}
 function filterCategory(name){
  activeCategory=name;
  renderCategories();
@@ -365,10 +423,11 @@ function updateCart(){
  document.getElementById("cartCount").textContent=cart.reduce((s,x)=>s+x.qty,0);
  document.getElementById("cartContents").innerHTML=cart.length?
   cart.map(x=>`<div class="cart-row">
-   <span>${x.icon} ${x.name} × ${x.qty}<br>${x.price===null?"Price to be confirmed":money(x.price*x.qty)}</span>
-   <button class="btn" style="padding:6px 9px;background:#eef1f6" onclick="removeItem(${x.id})">Remove</button>
+   <span>${escapeHtml(x.icon||"📦")} ${escapeHtml(x.name)} × ${x.qty}<br>${x.price===null?"Price to be confirmed":money(x.price*x.qty)}</span>
+   <button type="button" class="btn" data-remove-id="${escapeHtml(x.id)}" style="padding:6px 9px;background:#eef1f6">Remove</button>
   </div>`).join("")
   :'<p class="note">Your cart is empty. Add a product to get started.</p>';
+ document.querySelectorAll("#cartContents [data-remove-id]").forEach(button=>button.addEventListener("click",()=>removeItem(button.dataset.removeId)));
  const hasUnknownPrice=cart.some(x=>x.price===null);
  const total=cart.reduce((sum,x)=>sum+(x.price||0)*x.qty,0);
  document.getElementById("cartTotal").textContent=hasUnknownPrice?"Price to be confirmed":money(total);
@@ -417,6 +476,16 @@ document.querySelectorAll(".navinner a[data-cat]").forEach(link=>{
 document.getElementById("cartOverlay").addEventListener("click",e=>{
  if(e.target.id==="cartOverlay")closeCart();
 });
+document.getElementById("productDetailOverlay").addEventListener("click",e=>{
+ if(e.target.id==="productDetailOverlay")closeProductDetail();
+});
+document.getElementById("closeProductDetail").addEventListener("click",closeProductDetail);
+document.getElementById("imageViewer").addEventListener("click",e=>{
+ if(e.target.id==="imageViewer")closeImageViewer();
+});
+document.getElementById("closeImageViewer").addEventListener("click",closeImageViewer);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeProductDetail();closeImageViewer();closeCart();}});
+Object.assign(window,{openCart,closeCart,contactWhatsApp});
 renderCategories();
 loadStoreProducts();
 updateCart();
