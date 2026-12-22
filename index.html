@@ -803,6 +803,26 @@ footer a{display:block;margin:5px 0}
  #categories .category-photo img{animation:none!important;transform:scale(1.65)!important}
 }
 
+
+/* Fit complete category product pictures without cutting off the item */
+#categories .category-photo{
+ height:142px!important;background:#fff!important;padding:5px!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+}
+#categories .category-photo img{
+ display:block!important;width:100%!important;height:100%!important;
+ max-width:100%!important;max-height:100%!important;
+ object-fit:contain!important;object-position:center!important;
+ padding:3px!important;border-radius:8px!important;
+ animation:categoryGentleFit 3.2s ease-in-out infinite!important;
+}
+@keyframes categoryGentleFit{
+ 0%,100%{transform:scale(1)}
+ 50%{transform:scale(1.045)}
+}
+@media(max-width:480px){#categories .category-photo{height:132px!important;padding:5px!important}}
+@media(prefers-reduced-motion:reduce){#categories .category-photo img{animation:none!important;transform:none!important}}
+
 </style>
 </head>
 <body>
