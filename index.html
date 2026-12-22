@@ -871,7 +871,7 @@ footer a{display:block;margin:5px 0}
 
 
 
- <section class="shop-products" id="products">
+ <section class="shop-products" id="products" hidden>
   <div class="shop-section-title product-section-title">
    <div><span class="eyebrow">PICKS FROM OUR STORE</span><h2 id="productHeading">Featured Products</h2><p id="productSubheading">Explore our product collection.</p></div>
    <span class="just-for-you">JUST FOR YOU</span>
@@ -1143,6 +1143,7 @@ function closeProductDetail(){document.getElementById("productDetailOverlay").cl
 function openImageViewer(src){document.getElementById("imageViewerPhoto").src=src;document.getElementById("imageViewer").classList.add("show");}
 function closeImageViewer(){document.getElementById("imageViewer").classList.remove("show");}
 function filterCategory(name){
+ document.getElementById("products").hidden=false;
  activeCategory=name;
  renderCategories();
  renderProducts();
@@ -1210,7 +1211,7 @@ document.getElementById("searchForm").addEventListener("submit",e=>{
  e.preventDefault();activeCategory="All";renderCategories();renderProducts();
  document.getElementById("products").scrollIntoView({behavior:"smooth"});
 });
-document.getElementById("searchInput").addEventListener("input",renderProducts);
+document.getElementById("searchInput").addEventListener("input",()=>{document.getElementById("products").hidden=false;renderProducts();});
 
 /* Search hint rotates through real product names, like a marketplace search bar. */
 const searchHints=["Search products...","Try: motorcycle spare parts","Try: kitchen products","Try: electrical items"];
