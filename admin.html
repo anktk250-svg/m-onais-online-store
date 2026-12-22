@@ -65,6 +65,8 @@ small,.muted{font-size:12px!important;font-weight:700!important;line-height:1.8!
  .actions{flex:1 1 100%!important}
 }
 
+
+#adStudio .actions{display:flex;gap:8px;flex-wrap:wrap}#adStudio canvas{max-width:720px;margin:auto}#adStudio .muted{font-weight:800}
 </style></head><body>
 <header><h2>M.Onais Admin Panel</h2><p>Online Autos & Mega Mart · Private Shop Management</p></header>
 <div class="container"><div class="card" id="loginBox"><h3>Admin Login</h3><input id="email" type="email" placeholder="Admin Email" autocomplete="username"><input id="password" type="password" placeholder="Password" autocomplete="current-password"><button onclick="login()">Login</button><p id="loginMessage"></p></div>
@@ -77,6 +79,18 @@ small,.muted{font-size:12px!important;font-weight:700!important;line-height:1.8!
 <label id="quantityLabel">ابتدائی مقدار</label><input id="quantity" type="number" min="0" step="1" required>
 <label>پروڈکٹ آئیکن</label><input id="icon" value="📦" placeholder="مثلاً 🔧"><label>سامان کی تصویر موبائل سے اپلوڈ کریں</label><input id="imageFile" type="file" accept="image/*"><small>تصویر اپ لوڈ ہوتے ہی AI خودکار طور پر اس کا بیک گراؤنڈ ختم کرے گا۔ پہلی بار ماڈل ڈاؤن لوڈ ہونے میں وقت اور انٹرنیٹ ڈیٹا لگ سکتا ہے۔</small><div id="imagePreview" style="display:none;margin:10px 0;padding:12px;border:1px dashed #cbd5e1;border-radius:12px;background:repeating-conic-gradient(#f1f5f9 0% 25%,#fff 0% 50%) 50%/18px 18px;text-align:center"><img id="imagePreviewImg" alt="Image preview" style="max-width:180px;max-height:180px;object-fit:contain"></div><label>تصویر کا لنک (اختیاری متبادل)</label><input id="imageUrl" type="url" placeholder="اگر تصویر اپلوڈ نہ کریں تو لنک درج کریں"><label>تفصیل</label><textarea id="description" placeholder="Product Description"></textarea><label for="adColor">اس پروڈکٹ کے اشتہار کا رنگ منتخب کریں</label><select id="adColor"><option value="navy">M.Onais نیوی بلیو</option><option value="red">سرخ اور نارنجی</option><option value="gold">گولڈن</option><option value="green">سبز</option><option value="purple">جامنی</option><option value="teal">فیروزی</option><option value="black">کالا اور سلور</option><option value="white">سفید اور ہلکا</option></select><small>یہ صرف اشتہار کے پیچھے والے ڈیزائن کا رنگ ہے؛ پروڈکٹ کی تصویر شفاف ہی رہے گی۔ ہر پروڈکٹ کا رنگ الگ منتخب کریں۔</small>
 <button class="gold" type="submit" id="saveButton">سامان محفوظ کریں</button> <button type="button" onclick="resetForm()">صاف کریں</button></form><p id="message" role="status"></p></div>
+<div class="card" id="adStudio">
+<h3>مفت اشتہار ڈیزائنر</h3>
+<p class="muted">اپنی محفوظ پروڈکٹ منتخب کریں۔ اصل تصویر کو تبدیل نہیں کیا جائے گا؛ صرف اس کے اردگرد اشتہار تیار ہوگا۔</p>
+<label for="adProduct">پروڈکٹ منتخب کریں</label><select id="adProduct"><option value="">پہلے پروڈکٹ منتخب کریں</option></select>
+<div class="grid"><div><label for="adFormat">اشتہار کا سائز</label><select id="adFormat"><option value="square">مربع 1:1</option><option value="wide">چوڑا 16:9</option></select></div><div><label for="adTheme">پس منظر کا رنگ</label><select id="adTheme"><option value="navy">نیوی اور گولڈ</option><option value="red">سرخ اور گولڈ</option><option value="green">سبز اور گولڈ</option><option value="black">کالا اور سلور</option><option value="light">سفید اور نیوی</option></select></div></div>
+<label for="adHeadline">اشتہار کی سرخی</label><input id="adHeadline" value="M.ONAIS SPECIAL OFFER" maxlength="55">
+<label for="adSubline">مختصر تفصیل</label><input id="adSubline" placeholder="معیاری پروڈکٹ، بہترین قیمت" maxlength="80">
+<label for="adPrice">اشتہار میں دکھائی جانے والی قیمت</label><input id="adPrice" placeholder="مثلاً Rs. 1,250">
+<div class="actions"><button type="button" class="gold" id="makeAdButton">اشتہار تیار کریں</button><button type="button" id="downloadAdButton" disabled>PNG محفوظ کریں</button></div>
+<div id="adStatus" class="muted" role="status">اشتہار تیار کرنے کے لیے پروڈکٹ منتخب کریں۔</div>
+<div style="margin-top:10px;background:#e8eef6;border-radius:12px;padding:8px;text-align:center"><canvas id="adCanvas" width="1080" height="1080" style="display:block;width:100%;height:auto;border-radius:8px;background:#071a35"></canvas></div>
+</div>
 <div class="card"><h3>تمام سامان اور نجی اسٹاک</h3><button type="button" class="gold" id="removeAllBackgrounds" style="margin:8px 0">تمام پرانی تصاویر کا بیک گراؤنڈ ختم کریں</button><div id="productList">Loading...</div></div>
 <div class="card"><h3>حالیہ فروخت کا نجی ریکارڈ</h3><div id="salesList">Loading...</div></div><button onclick="logout()" class="danger">Logout</button></div></div>
 <script type="module">
@@ -152,7 +166,7 @@ onAuthStateChanged(auth,async user=>{const ok=!!user&&(user.email||"").toLowerCa
 async function refreshAll(){await loadProducts();await loadSales();}
 async function loadProducts(){try{const [ps,ins]=await Promise.all([getDocs(collection(db,"products")),getDocs(collection(db,"inventory"))]);const legacy=["purchasePrice","quantity","soldQuantity","remainingQuantity"];for(const d of ps.docs){const data=d.data(),clean={};let needsClean=false;for(const k of legacy){if(Object.prototype.hasOwnProperty.call(data,k)){clean[k]=deleteField();needsClean=true;}}if(needsClean)await updateDoc(doc(db,"products",d.id),clean);}productsCache=ps.docs.map(d=>({id:d.id,...d.data()}));inventoryMap={};ins.docs.forEach(d=>inventoryMap[d.id]=d.data());renderProducts();renderSummary();}catch(e){$("productList").textContent="ڈیٹا لوڈ نہیں ہوا: "+e.message;}}
 function inv(p){return inventoryMap[p.id]||{purchasePrice:0,quantity:0,soldQuantity:0,remainingQuantity:0};}
-function renderProducts(){const list=$("productList");if(!productsCache.length){list.textContent="ابھی کوئی سامان شامل نہیں کیا گیا۔";return;}list.innerHTML="";productsCache.forEach(p=>{const v=inv(p),rem=Number(v.remainingQuantity||0),div=document.createElement("div");div.className="product";const image=p.imageUrl?'<img src="'+safe(p.imageUrl)+'" alt="">':'<span style="font-size:30px">'+safe(p.icon||"📦")+'</span>';div.innerHTML='<div class="product-info">'+image+'<div><strong>'+safe(p.name)+'</strong><br><small>'+safe(p.category)+'</small><br><small>فروخت قیمت: '+money(p.price)+'</small><br><small>باقی: '+rem+' · فروخت شدہ: '+Number(v.soldQuantity||0)+'</small><br><small>خریداری قیمت (نجی): '+money(v.purchasePrice)+'</small></div></div><div class="actions"><button class="gold edit">Edit</button><button class="danger delete">Delete</button></div><div class="sale-row"><input class="saleQty" type="number" min="1" step="1" max="'+rem+'" placeholder="تعداد" '+(rem<1?'disabled':'')+'><button class="recordSale" '+(rem<1?'disabled':'')+'>فروخت درج کریں</button></div>';div.querySelector(".edit").onclick=()=>editProduct(p);div.querySelector(".delete").onclick=()=>removeProduct(p.id);const bgButton=document.createElement("button");bgButton.type="button";bgButton.className="gold bg-remove";bgButton.textContent="پس منظر ختم کریں";bgButton.style.marginTop="6px";bgButton.onclick=()=>removeExistingProductBackground(p.id,bgButton);div.querySelector(".actions").appendChild(bgButton);if(!p.imageUrl)bgButton.disabled=true;div.querySelector(".recordSale").onclick=()=>recordSale(p.id,div.querySelector(".saleQty").value);list.appendChild(div);});}
+function renderProducts(){refreshAdProductOptions();const list=$("productList");if(!productsCache.length){list.textContent="ابھی کوئی سامان شامل نہیں کیا گیا۔";return;}list.innerHTML="";productsCache.forEach(p=>{const v=inv(p),rem=Number(v.remainingQuantity||0),div=document.createElement("div");div.className="product";const image=p.imageUrl?'<img src="'+safe(p.imageUrl)+'" alt="">':'<span style="font-size:30px">'+safe(p.icon||"📦")+'</span>';div.innerHTML='<div class="product-info">'+image+'<div><strong>'+safe(p.name)+'</strong><br><small>'+safe(p.category)+'</small><br><small>فروخت قیمت: '+money(p.price)+'</small><br><small>باقی: '+rem+' · فروخت شدہ: '+Number(v.soldQuantity||0)+'</small><br><small>خریداری قیمت (نجی): '+money(v.purchasePrice)+'</small></div></div><div class="actions"><button class="gold edit">Edit</button><button class="danger delete">Delete</button></div><div class="sale-row"><input class="saleQty" type="number" min="1" step="1" max="'+rem+'" placeholder="تعداد" '+(rem<1?'disabled':'')+'><button class="recordSale" '+(rem<1?'disabled':'')+'>فروخت درج کریں</button></div>';div.querySelector(".edit").onclick=()=>editProduct(p);div.querySelector(".delete").onclick=()=>removeProduct(p.id);const bgButton=document.createElement("button");bgButton.type="button";bgButton.className="gold bg-remove";bgButton.textContent="پس منظر ختم کریں";bgButton.style.marginTop="6px";bgButton.onclick=()=>removeExistingProductBackground(p.id,bgButton);div.querySelector(".actions").appendChild(bgButton);if(!p.imageUrl)bgButton.disabled=true;div.querySelector(".recordSale").onclick=()=>recordSale(p.id,div.querySelector(".saleQty").value);list.appendChild(div);});}
 function renderSummary(){let cost=0,value=0,units=0;productsCache.forEach(p=>{const v=inv(p),r=Number(v.remainingQuantity||0);cost+=r*Number(v.purchasePrice||0);value+=r*Number(p.price||0);units+=r;});$("stockCost").textContent=money(cost);$("stockSaleValue").textContent=money(value);$("stockUnits").textContent=units;}
 async function loadSales(){try{const s=await getDocs(query(collection(db,"sales"),orderBy("createdAt","desc"),limit(20)));const rows=s.docs.map(d=>d.data());$("salesTotal").textContent=money(rows.reduce((n,x)=>n+Number(x.total||0),0));$("salesList").innerHTML=rows.length?rows.map(x=>'<div class="product"><div><strong>'+safe(x.productName)+'</strong><br><small>تعداد: '+Number(x.quantity||0)+' · '+money(x.total)+'</small></div><small>'+(x.createdAt?.toDate?x.createdAt.toDate().toLocaleString("ur-PK"):"")+'</small></div>').join(""):"ابھی کوئی فروخت درج نہیں ہوئی۔";}catch(e){$("salesList").textContent="فروخت کا ریکارڈ لوڈ نہیں ہوا: "+e.message;}}
 $("productForm").addEventListener("submit",async e=>{
@@ -182,6 +196,57 @@ $("productForm").addEventListener("submit",async e=>{
  }catch(err){$("message").textContent="محفوظ نہیں ہو سکا: "+err.message;}
  finally{$("saveButton").disabled=false;}
 });
+
+function refreshAdProductOptions(){
+ const select=$("adProduct"),current=select.value;
+ select.innerHTML='<option value="">پروڈکٹ منتخب کریں</option>'+productsCache.map(p=>'<option value="'+safe(p.id)+'">'+safe(p.name||"بغیر نام پروڈکٹ")+'</option>').join("");
+ if(productsCache.some(p=>p.id===current))select.value=current;
+}
+function drawAdText(ctx,text,x,y,maxWidth,font,color,align="left"){
+ ctx.font=font;ctx.fillStyle=color;ctx.textAlign=align;ctx.direction="ltr";
+ let value=String(text||"");while(value.length>3&&ctx.measureText(value).width>maxWidth)value=value.slice(0,-2)+"…";
+ ctx.fillText(value,x,y,maxWidth);
+}
+async function createProductAd(){
+ const p=productsCache.find(x=>x.id===$("adProduct").value);
+ if(!p){$("adStatus").textContent="پہلے پروڈکٹ منتخب کریں۔";return;}
+ const canvas=$("adCanvas"),ctx=canvas.getContext("2d"),wide=$("adFormat").value==="wide";
+ canvas.width=wide?1600:1080;canvas.height=wide?900:1080;
+ const themes={navy:["#06172f","#174477","#f4bd28"],red:["#711426","#d83a20","#ffd35a"],green:["#063e34","#087b63","#e5c85a"],black:["#101820","#46515d","#e5e7eb"],light:["#f5f8fc","#dce7f3","#102b50"]};
+ const t=themes[$("adTheme").value]||themes.navy,w=canvas.width,h=canvas.height;
+ const bg=ctx.createLinearGradient(0,0,w,h);bg.addColorStop(0,t[0]);bg.addColorStop(.62,t[1]);bg.addColorStop(1,t[0]);ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
+ ctx.fillStyle=t[2];ctx.globalAlpha=.16;ctx.beginPath();ctx.arc(w*.88,h*.18,h*.24,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;
+ const pad=wide?88:70,copyW=wide?w*.47:w*.52;
+ drawAdText(ctx,"M.ONAIS  |  ONLINE AUTOS & MEGA MART",pad,wide?90:85,w-pad*2,wide?"bold 28px Arial":"bold 24px Arial",t[2]);
+ ctx.fillStyle=t[2];ctx.fillRect(pad,wide?120:115,wide?340:300,6);
+ drawAdText(ctx,$("adHeadline").value||p.name,pad,wide?230:230,copyW,wide?"900 58px Arial":"900 58px Arial","#ffffff");
+ const sub=$("adSubline").value||p.description||p.category||"Quality products from M.Onais";
+ ctx.font=wide?"30px Arial":"28px Arial";ctx.fillStyle="#eaf0f8";ctx.textAlign="left";ctx.direction="ltr";
+ const words=String(sub).split(/\s+/);let line="",yy=wide?300:315;
+ for(const word of words){const test=line?line+" "+word:word;if(ctx.measureText(test).width>copyW&&line){ctx.fillText(line,pad,yy);yy+=42;line=word;}else line=test;}
+ if(line)ctx.fillText(line,pad,yy);
+ const price=$("adPrice").value.trim()||((p.price!==undefined&&p.price!==null&&p.price!=="")?"Rs. "+Number(p.price).toLocaleString("en-PK"):"Price on request");
+ ctx.fillStyle=t[2];ctx.beginPath();ctx.roundRect(pad,wide?yy+48:yy+65,wide?copyW*.92:copyW*.9,wide?100:112,18);ctx.fill();
+ ctx.font=wide?"900 48px Arial":"900 46px Arial";ctx.fillStyle=$("adTheme").value==="light"?"#ffffff":"#071a35";ctx.textAlign="left";ctx.fillText(price,pad+24,(wide?yy+112:yy+137));
+ ctx.font="bold 27px Arial";ctx.fillStyle="#ffffff";ctx.fillText("SHOP NOW  →",pad,wide?790: h-90);
+ const imageUrl=String(p.imageUrl||"").trim();
+ if(imageUrl){
+  try{
+   const img=new Image();if(!imageUrl.startsWith("data:"))img.crossOrigin="anonymous";
+   await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(new Error("تصویر لوڈ نہیں ہوئی۔"));img.src=imageUrl;});
+   const box={x:wide?w*.56:w*.55,y:wide?150:310,w:wide?w*.38:w*.4,h:wide?610:660};
+   const scale=Math.min(box.w/img.width,box.h/img.height),iw=img.width*scale,ih=img.height*scale;
+   ctx.drawImage(img,box.x+(box.w-iw)/2,box.y+(box.h-ih)/2,iw,ih);
+  }catch(e){$("adStatus").textContent="تصویر نہیں لگ سکی: "+e.message;return;}
+ }else{
+  ctx.fillStyle="#ffffff";ctx.globalAlpha=.15;ctx.beginPath();ctx.roundRect(w*.59,h*.28,w*.32,h*.42,28);ctx.fill();ctx.globalAlpha=1;
+  drawAdText(ctx,p.icon||"PRODUCT",w*.75,h*.52,w*.28,"900 64px Arial","#ffffff","center");
+ }
+ $("downloadAdButton").disabled=false;$("adStatus").textContent="اشتہار تیار ہے۔ پروڈکٹ کی اصل تصویر جوں کی توں استعمال کی گئی ہے۔";
+}
+$("makeAdButton").addEventListener("click",createProductAd);
+$("downloadAdButton").addEventListener("click",()=>{const a=document.createElement("a");a.download="M-Onais-Product-Ad.png";a.href=$("adCanvas").toDataURL("image/png");a.click();});
+$("adProduct").addEventListener("change",()=>{const p=productsCache.find(x=>x.id===$("adProduct").value);if(p){$("adPrice").value=p.price!==undefined&&p.price!==null?"Rs. "+Number(p.price).toLocaleString("en-PK"):"";$("adHeadline").value=p.name||"M.ONAIS SPECIAL OFFER";$("adSubline").value=p.description||p.category||"";$("adTheme").value=p.adColor==="red"?"red":p.adColor==="green"?"green":"navy";}});
 async function removeAllExistingProductBackgrounds(){
  const items=productsCache.filter(p=>p.imageUrl);
  if(!items.length){$("message").textContent="پروڈکٹ کی کوئی محفوظ تصویر نہیں ملی۔";return;}
