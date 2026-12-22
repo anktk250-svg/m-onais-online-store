@@ -213,14 +213,33 @@ footer a{display:block;margin:5px 0}
  .shop-products .price{font-size:14px}
 }
 
+
+/* Animated M.Onais header inspired by modern marketplace storefronts */
+.logo-motion{position:relative;isolation:isolate;overflow:visible;animation:logoPulse 3.2s ease-in-out infinite}
+.logo-letter{position:relative;z-index:2;display:grid;place-items:center;width:100%;height:100%;border-radius:13px;background:linear-gradient(145deg,var(--navy),#28558a)}
+.orbit{position:absolute;z-index:3;width:19px;height:19px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1px solid var(--gold);font-size:11px;box-shadow:0 2px 7px #071a3530}
+.orbit-one{top:-7px;left:-6px;animation:orbitOne 5s linear infinite}
+.orbit-two{right:-8px;top:3px;animation:orbitTwo 5.8s linear infinite}
+.orbit-three{bottom:-7px;left:15px;animation:orbitThree 4.7s linear infinite}
+@keyframes logoPulse{0%,100%{box-shadow:0 5px 14px #071a3528}50%{box-shadow:0 7px 22px #f4bd2860}}
+@keyframes orbitOne{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(8px,8px) rotate(180deg)}100%{transform:translate(0,0) rotate(360deg)}}
+@keyframes orbitTwo{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(-9px,9px) rotate(-180deg)}100%{transform:translate(0,0) rotate(-360deg)}}
+@keyframes orbitThree{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(-5px,-8px) rotate(180deg)}100%{transform:translate(0,0) rotate(360deg)}}
+.promo-ribbon{min-height:37px;display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 14px;background:linear-gradient(90deg,#fff8df,#fff,#fff8df);border-top:1px solid #f4e7bd;color:var(--navy);font-size:11px;font-weight:800;letter-spacing:.2px}
+.promo-dot{width:7px;height:7px;border-radius:50%;background:#d49a00;box-shadow:0 0 0 4px #f4bd2830;flex:0 0 7px}
+.promo-next{font-size:8px;letter-spacing:1px;color:#987000;border-left:1px solid #e8d79e;padding-left:10px}
+#topbarMessage,#promoMessage{transition:opacity .25s ease}
+@media(max-width:480px){.promo-ribbon{min-height:34px;font-size:9px;gap:7px;padding:7px 8px}.promo-next{font-size:7px;padding-left:7px}.logo-motion{margin-right:2px}}
+@media(prefers-reduced-motion:reduce){.logo-motion,.orbit-one,.orbit-two,.orbit-three{animation:none!important}}
+
 </style>
 </head>
 <body>
-<div class="topbar">WELCOME TO M.ONAIS • QUALITY PRODUCTS • TRUSTED SERVICE</div>
+<div class="topbar" aria-live="polite"><span id="topbarMessage">WELCOME TO M.ONAIS • QUALITY PRODUCTS • TRUSTED SERVICE</span></div>
 <header>
  <div class="head">
   <a class="brand" href="#home">
-   <div class="logo">M</div>
+   <div class="logo logo-motion" aria-label="M.Onais animated logo"><span class="logo-letter">M</span><span class="orbit orbit-one">🏍️</span><span class="orbit orbit-two">🛍️</span><span class="orbit orbit-three">⚡</span></div>
    <div><strong>M.Onais</strong><small>ONLINE AUTOS &amp; MEGA MART</small></div>
   </a>
   <form class="search" id="searchForm">
@@ -305,6 +324,28 @@ footer a{display:block;margin:5px 0}
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+
+/* Rotate the store welcome messages and marketplace-style promo line. */
+const headerMessages = [
+ "WELCOME TO M.ONAIS • QUALITY PRODUCTS • TRUSTED SERVICE",
+ "AUTO PARTS • BICYCLE PARTS • EVERYDAY ESSENTIALS",
+ "DISCOVER MORE PRODUCTS AT M.ONAIS MEGA MART"
+];
+const promoMessages = [
+ "Explore motorcycle and bicycle spare parts",
+ "Find electrical items, tools and accessories",
+ "Discover kitchen, home and everyday products",
+ "Browse the latest products added to our store"
+];
+let headerSlide=0, promoSlide=0;
+function rotateHeaderMessages(){
+ const top=document.getElementById("topbarMessage");
+ const promo=document.getElementById("promoMessage");
+ if(top){top.style.opacity="0";setTimeout(()=>{headerSlide=(headerSlide+1)%headerMessages.length;top.textContent=headerMessages[headerSlide];top.style.opacity="1";},220);}
+ if(promo){promo.style.opacity="0";setTimeout(()=>{promoSlide=(promoSlide+1)%promoMessages.length;promo.textContent=promoMessages[promoSlide];promo.style.opacity="1";},220);}
+}
+setInterval(rotateHeaderMessages,4000);
 
 const firebaseConfig = {
   apiKey: "AIzaSyBBKzsdOcR9PIod20CWfhoga1J7-26eCqo",
