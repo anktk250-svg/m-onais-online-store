@@ -1,10 +1,70 @@
 <!DOCTYPE html>
-<html lang="en"><head>
+<html lang="ur" dir="rtl"><head>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#071a35">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>M.Onais Admin Panel</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f1f4f9;font-family:"Noto Naskh Arabic","Noto Sans Arabic",Arial,sans-serif;color:#17243a;font-size:15px;font-weight:700;line-height:1.75}header{background:#071a35;color:white;padding:20px;text-align:center}label{display:block;font-weight:800;text-align:right;line-height:1.9}input,select,textarea{font-weight:700;line-height:1.7}input::placeholder,textarea::placeholder{font-weight:600;opacity:1}.card h3,.stat,.product-info,.product-info strong,.product-info small,.muted,small,#message,#loginMessage{font-weight:700}.stat strong{font-weight:900}header h2{margin:0;color:#f4bd28}.container{max-width:950px;margin:20px auto;padding:12px}.card{background:white;padding:18px;border-radius:14px;margin-bottom:16px;box-shadow:0 4px 15px #0001}input,select,textarea{width:100%;padding:12px;margin:8px 0 12px;border:1px solid #ddd;border-radius:8px;font:inherit}button{padding:11px 15px;border:0;border-radius:8px;background:#071a35;color:white;font-weight:bold;cursor:pointer}.gold{background:#f4bd28;color:#071a35}.danger{background:#b42318}.hidden{display:none!important}.grid,.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{background:#f6f8fc;border:1px solid #e4e9f2;border-radius:10px;padding:13px}.stat strong{display:block;font-size:19px;margin-top:5px;overflow-wrap:anywhere}.product{border-bottom:1px solid #e5e7eb;padding:14px 0;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.product img{width:58px;height:58px;object-fit:cover;border-radius:8px}.product-info{display:flex;align-items:center;gap:10px;min-width:0}.product-info>div{min-width:0;overflow-wrap:anywhere}.actions,.sale-row{display:flex;gap:6px;flex-wrap:wrap}.sale-row input{max-width:100px;margin:0}small,.muted{color:#64748b}@media(max-width:520px){.grid,.stats{grid-template-columns:1fr}.product{align-items:flex-start;flex-direction:column}}
+
+/* M.Onais admin mobile readability refresh */
+:root{color-scheme:light}
+html{direction:rtl;text-size-adjust:100%;-webkit-text-size-adjust:100%}
+body{
+ background:linear-gradient(145deg,#e7eef8 0%,#f4f7fc 55%,#e8eff8 100%)!important;
+ color:#10233f!important;
+ font-family:"Noto Naskh Arabic","Noto Sans Arabic",Tahoma,Arial,sans-serif!important;
+ font-size:15px!important;font-weight:800!important;line-height:1.65!important;
+}
+header{background:linear-gradient(120deg,#06172f,#12365e)!important;padding:16px 14px!important}
+header h2{font-size:21px!important;font-weight:900!important;letter-spacing:.1px}
+header p{font-size:12px!important;font-weight:800!important;color:#f1f5fb}
+.container{max-width:850px!important;margin:12px auto!important;padding:10px!important}
+.card{
+ background:#fff!important;border:1px solid #dce5f1!important;
+ border-radius:14px!important;padding:14px!important;margin-bottom:12px!important;
+ box-shadow:0 4px 14px rgba(13,38,70,.07)!important;
+}
+.card h3{font-size:17px!important;font-weight:900!important;color:#09264a!important;margin:0 0 10px!important}
+label{display:block!important;text-align:right!important;color:#102b4c!important;font-size:14px!important;font-weight:900!important;line-height:1.7!important;margin-top:5px}
+input,select,textarea{
+ width:100%!important;min-height:39px!important;padding:8px 10px!important;
+ margin:5px 0 8px!important;border:1px solid #c8d5e5!important;
+ border-radius:8px!important;background:#f8fafd!important;color:#10233f!important;
+ font-family:inherit!important;font-size:14px!important;font-weight:800!important;
+ line-height:1.5!important;box-shadow:inset 0 1px 2px rgba(8,31,58,.04)!important;
+}
+textarea{min-height:74px!important}
+input::placeholder,textarea::placeholder{color:#53657c!important;opacity:1!important;font-weight:700!important}
+input[type="file"]{min-height:40px!important;padding:6px!important;font-size:12px!important}
+select{padding-inline:10px!important}
+button{font-family:inherit!important;font-size:13px!important;font-weight:900!important;min-height:38px!important;padding:8px 12px!important;border-radius:8px!important}
+small,.muted{font-size:12px!important;font-weight:700!important;line-height:1.8!important;color:#52647a!important}
+.stat{background:#f3f7fc!important;border:1px solid #dbe5f1!important;border-radius:10px!important;padding:10px!important;font-size:13px!important;font-weight:800!important;line-height:1.7!important}
+.stat strong{font-size:18px!important;font-weight:900!important;color:#09264a!important}
+.product{padding:10px 0!important;gap:8px!important}
+.product-info{font-size:13px!important;font-weight:800!important}
+.product-info strong{font-size:14px!important;font-weight:900!important;color:#09264a!important}
+.product-info small{font-size:12px!important;font-weight:800!important}
+.actions,.sale-row{gap:5px!important}
+.actions button{min-height:34px!important;padding:6px 9px!important;font-size:12px!important}
+#message,#loginMessage{font-size:14px!important;font-weight:900!important;line-height:1.8!important}
+@media(max-width:520px){
+ .container{padding:8px!important;margin:8px auto!important}
+ .card{padding:12px!important;margin-bottom:10px!important}
+ .card h3{font-size:16px!important}
+ .grid,.stats{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}
+ .stat{padding:8px!important;font-size:12px!important}
+ .stat strong{font-size:16px!important}
+ label{font-size:13px!important}
+ input,select,textarea{min-height:37px!important;font-size:13px!important;padding:7px 8px!important}
+ textarea{min-height:68px!important}
+ header{padding:13px 10px!important}
+ header h2{font-size:19px!important}
+ .product{flex-direction:row!important;align-items:center!important;flex-wrap:wrap!important}
+ .product-info{flex:1 1 190px!important}
+ .actions{flex:1 1 100%!important}
+}
+
 </style></head><body>
 <header><h2>M.Onais Admin Panel</h2><p>Online Autos & Mega Mart · Private Shop Management</p></header>
 <div class="container"><div class="card" id="loginBox"><h3>Admin Login</h3><input id="email" type="email" placeholder="Admin Email" autocomplete="username"><input id="password" type="password" placeholder="Password" autocomplete="current-password"><button onclick="login()">Login</button><p id="loginMessage"></p></div>
