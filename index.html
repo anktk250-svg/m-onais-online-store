@@ -1401,8 +1401,7 @@ footer p,footer a{font-size:13px!important}
  </div>
  <div class="copyright">© <span id="year"></span> M.Onais Online Autos &amp; Mega Mart. All rights reserved.</div>
 </footer>
-<div class="mo-offer-layer" id="moOfferDetail"></div><div class="mo-offer-layer" id="moOffersList"></div><div class="mo-offer-layer" id="moServiceInfo"></div><nav class="mo-bottom-nav" aria-label="Quick navigation"><button type="button" data-mo-nav="home" class="active"><span>⌂</span><span>Home</span></button><button type="button" data-mo-nav="categories"><span>▦</span><span>Categories</span></button><button type="button" data-mo-nav="offers"><span>🎁</span><span>Offers</span></button><button type="button" data-mo-nav="cart"><span>🛒</span><span>Cart</span></button><button type="button" data-mo-nav="account"><span>♙</span><span>Account</span></button></nav><script type="module" src="storefront-features.js"></script>
-<div class="overlay" id="productDetailOverlay" role="dialog" aria-modal="true" aria-label="Product details">
+<div class="mo-offer-layer" id="moOfferDetail"></div><div class="mo-offer-layer" id="moOffersList"></div><div class="mo-offer-layer" id="moServiceInfo"></div><nav class="mo-bottom-nav" aria-label="Quick navigation"><button type="button" data-mo-nav="home" class="active"><span>⌂</span><span>Home</span></button><button type="button" data-mo-nav="categories"><span>▦</span><span>Categories</span></button><button type="button" data-mo-nav="offers"><span>🎁</span><span>Offers</span></button><button type="button" data-mo-nav="cart"><span>🛒</span><span>Cart</span></button><button type="button" data-mo-nav="account"><span>♙</span><span>Account</span></button></nav><div class="overlay" id="productDetailOverlay" role="dialog" aria-modal="true" aria-label="Product details">
  <div class="modal detail-modal">
   <div class="modal-head"><h2>Product Details</h2><button class="close" type="button" id="closeProductDetail">×</button></div>
   <div id="productDetailContent"></div>
@@ -1814,6 +1813,7 @@ renderCategories();
 loadStoreProducts();
 updateCart();
 </script>
+<script type="module" src="storefront-features.js"></script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(err=>console.error("PWA setup:",err)));}</script>
 </body>
 </html>
