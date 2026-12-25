@@ -499,6 +499,51 @@ button{min-height:46px!important;padding:10px 16px!important;font-size:15px!impo
  input,select,textarea{font-size:15px!important;min-height:46px!important}
 }
 
+
+
+/* EXTRA LARGE admin controls and sections */
+.container{max-width:1200px!important;padding:20px!important}
+.card{padding:28px!important;margin-bottom:22px!important;border-radius:18px!important}
+.card h3{font-size:23px!important;margin-bottom:18px!important}
+.admin-quick-nav{gap:16px!important;padding:16px!important}
+.admin-quick-nav a{min-height:130px!important;padding:20px 12px!important;font-size:21px!important;border-radius:16px!important}
+.admin-panel,.admin-fold{padding:16px!important}
+.admin-panel>summary,.admin-fold>summary{min-height:105px!important;padding:20px!important;font-size:21px!important}
+.stat{min-height:120px!important;padding:19px!important;font-size:17px!important}
+.stat strong{font-size:27px!important}
+input,select,textarea{min-height:54px!important;padding:13px 15px!important;font-size:17px!important}
+textarea{min-height:120px!important}
+button{min-height:52px!important;padding:12px 19px!important;font-size:16px!important}
+.product{padding:20px 0!important;gap:17px!important}
+.product img{width:84px!important;height:84px!important}
+.product-info{font-size:17px!important;gap:14px!important}
+.product-info strong{font-size:19px!important}
+.product-info small,small,.muted{font-size:15px!important}
+.actions{gap:10px!important}
+.actions button{min-height:48px!important;font-size:15px!important;padding:10px 14px!important}
+@media(max-width:600px){
+ .container{padding:10px 4px 18px!important}
+ #dashboard{gap:17px!important}
+ #dashboard>.admin-quick-nav{gap:14px!important;padding:14px!important}
+ #dashboard>.admin-quick-nav a{min-height:130px!important;font-size:20px!important;padding:19px 8px!important}
+ #dashboard>.card:first-of-type{padding:22px!important}
+ #dashboard>details.admin-panel{padding:15px!important}
+ #dashboard>details.admin-panel>summary{min-height:104px!important;font-size:20px!important;padding:18px!important}
+ #dashboard>#moAdsAdminCard{padding:18px!important}
+ .card{padding:20px!important}
+ .card h3{font-size:21px!important}
+ .stat{min-height:115px!important;padding:15px!important;font-size:15px!important}
+ .stat strong{font-size:25px!important}
+ input,select,textarea{min-height:52px!important;font-size:16px!important;padding:11px 12px!important}
+ textarea{min-height:110px!important}
+ button{min-height:49px!important;font-size:15px!important;padding:10px 14px!important}
+ .product img{width:78px!important;height:78px!important}
+ .product-info{font-size:15px!important}
+ .product-info strong{font-size:17px!important}
+ .product-info small,small,.muted{font-size:13px!important}
+ .actions button{min-height:44px!important;font-size:13px!important}
+}
+
 </style></head><body>
 <header><h2>M.Onais Admin Panel</h2><p>Online Autos & Mega Mart · Private Shop Management</p></header>
 <div class="container"><div class="card" id="loginBox"><h3>Admin Login</h3><input id="email" type="email" placeholder="Admin Email" autocomplete="username"><input id="password" type="password" placeholder="Password" autocomplete="current-password"><button onclick="login()">Login</button><p id="loginMessage"></p></div>
