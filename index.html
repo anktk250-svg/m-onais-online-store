@@ -1388,7 +1388,7 @@ footer p,footer a{font-size:13px!important}
 
 
 /* Reference-matched M.Onais storefront layout */
-#home>.ad-carousel{display:none!important}
+#home>.ad-carousel{display:block!important;position:relative!important;min-height:190px!important;margin:0 0 8px!important;border-radius:0!important;overflow:hidden!important;background:linear-gradient(110deg,#071a35,#173e6b 58%,#b07b12)!important;box-shadow:none!important;}
 #home>[data-ad-slot="wide-banner"]{margin:0 0 8px!important;position:relative;overflow:hidden;border-radius:0!important}
 .mo-wide-ad{display:none!important}
 .mo-wide-ad.mo-wide-ad-active{display:block!important;width:100%!important;border-radius:0!important;background:#fff!important;box-shadow:none!important}
@@ -1591,6 +1591,21 @@ footer p,footer a{font-size:13px!important}
 #products .products>.product{flex:0 0 44%!important;width:44%!important;scroll-snap-align:start!important}
 @media(min-width:760px){#products .products>.product{flex-basis:23%!important;width:23%!important}}
 
+
+/* Top reference hero: always visible, image-led rotating featured products */
+#adCarousel{display:block!important;min-height:190px!important;width:100%!important}
+#adCarouselTrack{position:relative!important;min-height:190px!important}
+#adCarousel .ad-slide{display:none!important;grid-template-columns:1fr 1fr!important;min-height:190px!important;padding:12px 24px 28px!important;gap:8px!important;align-items:center!important}
+#adCarousel .ad-slide.is-active{display:grid!important}
+#adCarousel .ad-slide-copy h2{font-size:clamp(16px,4vw,27px)!important;line-height:1.15!important}
+#adCarousel .ad-slide-copy p{font-size:10px!important;line-height:1.3!important}
+#adCarousel .ad-slide-kicker{font-size:7px!important;padding:4px 7px!important}
+#adCarousel .ad-slide-price{font-size:15px!important;margin-top:6px!important}
+#adCarousel .ad-slide-image{width:100%!important;height:145px!important;min-height:0!important;border:0!important;border-radius:8px!important;background:#fff!important;box-shadow:none!important}
+#adCarousel .ad-slide-image img{width:100%!important;height:100%!important;object-fit:contain!important;padding:5px!important}
+#adCarousel .ad-dots{bottom:4px!important}
+@media(min-width:700px){#adCarousel,#adCarouselTrack{min-height:300px!important}#adCarousel .ad-slide{min-height:300px!important;padding:25px 8%!important}#adCarousel .ad-slide-image{height:240px!important}}
+
 </style>
 </head>
 <body>
@@ -1602,7 +1617,10 @@ footer p,footer a{font-size:13px!important}
 
 </header>
 <main id="home">
-  <section class="mo-ad-slot" data-ad-slot="wide-banner" aria-label="Special advertisement banners"></section>
+  <section class="ad-carousel" id="adCarousel" aria-label="Featured product advertisements">
+ <div class="ad-carousel-track" id="adCarouselTrack"><div class="ad-slide ad-empty is-active"><div><strong>M.Onais Featured Products</strong><p>Featured items will appear here.</p></div></div></div>
+ <div class="ad-dots" id="adDots"></div>
+</section>
 <form class="search" id="searchForm">
    <input id="searchInput" type="search" placeholder="Search products..." aria-label="Search products">
    <button class="camera-search-icon" type="button" aria-label="Camera">📷</button>
