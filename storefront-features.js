@@ -15,18 +15,21 @@ function allOffers(){const l=$("moOffersList"),list=ads.filter(a=>["top-offer","
 function render(){
  const top=ads.filter(a=>a.placement==="top-offer"),rail=$("moOfferRail");
  if(rail){if(!top.length)rail.innerHTML='<div class="mo-offer-empty">🎁 <span><b>Special Offers</b><small>New offers will appear here</small></span></div>';else{const a=top[offerIndex%top.length];rail.innerHTML=card(a,true);rail.querySelector("button").onclick=()=>detail(a);}}
- const wide=ads.filter(a=>a.placement==="wide-banner"),host=$('[data-ad-slot="wide-banner"]');
+ const wide=ads.filter(a=>a.placement==="wide-banner");
+ const hero=wide.length?wide:top;
+ const host=$('[data-ad-slot="wide-banner"]');
  if(host){
-  host.innerHTML=wide.map((a,i)=>'<button class="mo-wide-ad '+(i===wideIndex?'mo-wide-ad-active':'')+'" type="button" data-wide-id="'+esc(a.id)+'">'+(img(a)?'<img src="'+esc(img(a))+'" alt="'+esc(a.title||"Advertisement")+'" loading="'+(i===wideIndex?'eager':'lazy')+'">':'<span>'+esc(a.title||"Special offer")+'</span>')+'</button>').join("")+(wide.length>1?'<div class="mo-ad-dots">'+wide.map((a,i)=>'<button type="button" class="mo-ad-dot '+(i===wideIndex?'active':'')+'" data-wide-dot="'+i+'" aria-label="Show advertisement '+(i+1)+'"></button>').join("")+'</div>':'');
-  host.querySelectorAll("[data-wide-id]").forEach(b=>b.onclick=()=>{const a=wide.find(x=>x.id===b.dataset.wideId);if(a)target(a);});
+  host.innerHTML=hero.map((a,i)=>'<button class="mo-wide-ad '+(i===wideIndex?'mo-wide-ad-active':'')+'" type="button" data-wide-id="'+esc(a.id)+'">'+(img(a)?'<img src="'+esc(img(a))+'" alt="'+esc(a.title||"Advertisement")+'" loading="'+(i===wideIndex?'eager':'lazy')+'">':'<span>'+esc(a.title||"Special offer")+'</span>')+'</button>').join("")+(hero.length>1?'<div class="mo-ad-dots">'+hero.map((a,i)=>'<button type="button" class="mo-ad-dot '+(i===wideIndex?'active':'')+'" data-wide-dot="'+i+'" aria-label="Show advertisement '+(i+1)+'"></button>').join("")+'</div>':'');
+  host.querySelectorAll("[data-wide-id]").forEach(b=>b.onclick=()=>{const a=hero.find(x=>x.id===b.dataset.wideId);if(a)target(a);});
   host.querySelectorAll("[data-wide-dot]").forEach(b=>b.onclick=e=>{e.stopPropagation();showWide(Number(b.dataset.wideDot));});
  }
  ["flash-sale","daily-choice"].forEach(slot=>{const box=$('[data-ad-slot="'+slot+'"]');if(!box)return;const list=ads.filter(a=>a.placement===slot);box.innerHTML=list.map(a=>'<button class="mo-wide-ad mo-wide-ad-active" type="button" data-wide-id="'+esc(a.id)+'">'+(img(a)?'<img src="'+esc(img(a))+'" alt="'+esc(a.title||"Advertisement")+'" loading="lazy">':'<span>'+esc(a.title||"Special offer")+'</span>')+'</button>').join("");box.querySelectorAll("[data-wide-id]").forEach(b=>b.onclick=()=>{const a=list.find(x=>x.id===b.dataset.wideId);if(a)target(a);});});
 }
 function showWide(index){
  const wide=ads.filter(a=>a.placement==="wide-banner");
- if(!wide.length)return;
- wideIndex=(index+wide.length)%wide.length;
+ const hero=wide.length?wide:ads.filter(a=>a.placement==="top-offer");
+ if(!hero.length)return;
+ wideIndex=(index+hero.length)%hero.length;
  const host=$('[data-ad-slot="wide-banner"]');
  host?.querySelectorAll("[data-wide-id]").forEach((b,i)=>b.classList.toggle("mo-wide-ad-active",i===wideIndex));
  host?.querySelectorAll("[data-wide-dot]").forEach((b,i)=>b.classList.toggle("active",i===wideIndex));
@@ -38,5 +41,5 @@ document.addEventListener("DOMContentLoaded",async()=>{
  document.querySelectorAll("[data-mo-nav]").forEach(b=>b.addEventListener("click",()=>{const a=b.dataset.moNav;if(a==="home")window.scrollTo({top:0,behavior:"smooth"});if(a==="categories")$("categories")?.scrollIntoView({behavior:"smooth"});if(a==="offers")allOffers();if(a==="cart")window.openCart?.();if(a==="account")service("Customer Support","Customer account sign-in is not enabled yet. Contact M.Onais for product availability and order support.");document.querySelectorAll("[data-mo-nav]").forEach(x=>x.classList.toggle("active",x===b));}));
  ["moOfferDetail","moOffersList","moServiceInfo"].forEach(id=>$(id)?.addEventListener("click",e=>{if(e.target.id===id)e.currentTarget.classList.remove("show");}));
  document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".mo-offer-layer").forEach(x=>x.classList.remove("show"));});
- try{const s=await getDocs(query(collection(db,"advertisements"),where("active","==",true)));ads=s.docs.map(d=>({id:d.id,...d.data()})).filter(a=>a.active===true).sort((a,b)=>Number(a.sortOrder||0)-Number(b.sortOrder||0));render();const top=ads.filter(a=>a.placement==="top-offer");if(top.length>1)setInterval(()=>{offerIndex++;render();},4500);if(ads.filter(a=>a.placement==="wide-banner").length>1)wideTimer=setInterval(()=>showWide(wideIndex+1),4500);}catch(e){console.warn("Advertisement collection is not ready:",e);}
+ try{const s=await getDocs(query(collection(db,"advertisements"),where("active","==",true)));ads=s.docs.map(d=>({id:d.id,...d.data()})).filter(a=>a.active===true).sort((a,b)=>Number(a.sortOrder||0)-Number(b.sortOrder||0));render();const top=ads.filter(a=>a.placement==="top-offer");if(top.length>1)setInterval(()=>{offerIndex++;render();},4500);if((ads.some(a=>a.placement==="wide-banner")?ads.filter(a=>a.placement==="wide-banner"):top).length>1)wideTimer=setInterval(()=>showWide(wideIndex+1),4500);}catch(e){console.warn("Advertisement collection is not ready:",e);}
 });
