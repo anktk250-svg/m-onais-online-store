@@ -455,6 +455,50 @@ html,body{width:100%!important;max-width:100%!important;overflow-x:hidden!import
   height:100px!important;min-height:100px!important;max-height:100px!important;
  }
 }
+
+
+/* FINAL: enlarge the entire admin panel and every work area */
+.container{max-width:1100px!important;padding:16px!important}
+.card{padding:22px!important;margin-bottom:18px!important;border-radius:16px!important}
+.card h3{font-size:20px!important;margin-bottom:14px!important}
+input,select,textarea{min-height:48px!important;padding:11px 13px!important;font-size:16px!important;margin:7px 0 12px!important}
+textarea{min-height:100px!important}
+button{min-height:46px!important;padding:10px 16px!important;font-size:15px!important}
+.admin-quick-nav{gap:12px!important;padding:12px!important}
+.admin-quick-nav a{min-height:110px!important;height:auto!important;max-height:none!important;padding:16px 10px!important;font-size:19px!important}
+.admin-panel,.admin-fold{padding:12px!important}
+.admin-panel>summary,.admin-fold>summary{min-height:88px!important;padding:16px!important;font-size:19px!important}
+.stat{min-height:105px!important;padding:16px!important;font-size:16px!important}
+.stat strong{font-size:24px!important}
+.product{padding:16px 0!important;gap:14px!important}
+.product img{width:72px!important;height:72px!important}
+.product-info{font-size:16px!important;gap:12px!important}
+.product-info strong{font-size:17px!important}
+.product-info small,small,.muted{font-size:14px!important}
+.actions{gap:8px!important}
+.actions button{min-height:42px!important;font-size:14px!important;padding:9px 12px!important}
+@media(max-width:600px){
+ .container{width:100%!important;max-width:none!important;margin:0!important;padding:8px 4px 14px!important}
+ #dashboard{
+  display:flex!important;flex-direction:column!important;gap:14px!important;
+  height:auto!important;min-height:calc(100svh - 110px)!important;
+  grid-template-rows:none!important;align-content:initial!important;
+ }
+ #dashboard>*{width:100%!important;height:auto!important;min-height:0!important;flex:none!important;margin:0!important}
+ #dashboard>.admin-quick-nav{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;padding:12px!important}
+ #dashboard>.admin-quick-nav a{height:auto!important;min-height:110px!important;max-height:none!important;font-size:18px!important;padding:16px 8px!important}
+ #dashboard>.card:first-of-type{min-height:0!important;padding:18px!important}
+ #dashboard>.card:first-of-type .stats{gap:10px!important}
+ #dashboard>details.admin-panel{display:block!important;min-height:0!important;padding:12px!important}
+ #dashboard>details.admin-panel>summary{display:flex!important;min-height:88px!important;font-size:18px!important;padding:15px!important}
+ #dashboard>#moAdsAdminCard{min-height:0!important;height:auto!important;overflow:visible!important;padding:14px!important}
+ #dashboard>button.danger{width:auto!important;min-height:46px!important;align-self:flex-start!important}
+ .stat{min-height:100px!important;padding:13px!important;font-size:14px!important}
+ .stat strong{font-size:22px!important}
+ .card h3{font-size:19px!important}
+ input,select,textarea{font-size:15px!important;min-height:46px!important}
+}
+
 </style></head><body>
 <header><h2>M.Onais Admin Panel</h2><p>Online Autos & Mega Mart · Private Shop Management</p></header>
 <div class="container"><div class="card" id="loginBox"><h3>Admin Login</h3><input id="email" type="email" placeholder="Admin Email" autocomplete="username"><input id="password" type="password" placeholder="Password" autocomplete="current-password"><button onclick="login()">Login</button><p id="loginMessage"></p></div>
