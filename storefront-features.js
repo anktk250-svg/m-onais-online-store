@@ -66,7 +66,7 @@ function showWide(index){
 }
 function service(title,body){const l=$("moServiceInfo");l.innerHTML='<div class="mo-service-dialog" role="dialog" aria-modal="true"><button class="mo-offer-close" type="button">×</button><h2>'+esc(title)+'</h2><p>'+esc(body)+'</p><button class="mo-service-contact" type="button">Contact M.Onais</button></div>';l.classList.add("show");l.querySelector(".mo-offer-close").onclick=()=>l.classList.remove("show");l.querySelector(".mo-service-contact").onclick=()=>{l.classList.remove("show");window.contactWhatsApp?.();};}
 document.addEventListener("DOMContentLoaded",async()=>{
- $("moOfferOpen")?.addEventListener("click",allOffers);
+
   $("moWhatsappRibbon")?.addEventListener("click",()=>window.contactWhatsApp?.());
  document.querySelectorAll("[data-mo-service]").forEach(b=>b.addEventListener("click",()=>service(b.dataset.title,b.dataset.body)));
  document.querySelectorAll("[data-mo-nav]").forEach(b=>b.addEventListener("click",()=>{const a=b.dataset.moNav;if(a==="home")window.scrollTo({top:0,behavior:"smooth"});if(a==="messages")window.contactWhatsApp?.();if(a==="categories")$("categories")?.scrollIntoView({behavior:"smooth"});if(a==="offers")allOffers();if(a==="cart")window.openCart?.();if(a==="account")service("Customer Support","Customer account sign-in is not enabled yet. Contact M.Onais for product availability and order support.");document.querySelectorAll("[data-mo-nav]").forEach(x=>x.classList.toggle("active",x===b));}));
