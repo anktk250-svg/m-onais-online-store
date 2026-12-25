@@ -178,7 +178,7 @@
 <body>
 <main id="home"><span id="cartCount" hidden>0</span>
 <form class="search" id="searchForm"><input id="searchInput" type="search" placeholder="Search products..." aria-label="Search products"><button class="search-submit" type="submit">Search</button></form>
-<section class="ad-carousel" id="adCarousel" aria-label="Featured product advertisements"><div class="ad-carousel-track" id="adCarouselTrack"><div class="ad-slide ad-empty is-active"><div><strong>M.Onais Featured Products</strong><p>Featured items will appear here.</p></div></div></div><div class="ad-dots" id="adDots"></div></section>
+<section class="ad-carousel" id="adCarousel" aria-label="M.Onais advertisements"><div class="ad-carousel-track" id="adCarouselTrack"></div><div class="ad-dots" id="adDots"></div></section>
 <section class="mo-trust-strip" aria-label="Shopping services">
 <button type="button" data-mo-service data-title="Safe Shopping" data-body="M.Onais shares product details and confirms price and availability with you before an order is finalized."><span class="mo-trust-icon">✓</span><span><b>Safe Shopping</b><small>Clear product details</small></span></button>
 <button type="button" data-mo-service data-title="Delivery Options" data-body="Delivery availability, charges and estimated timing are confirmed with M.Onais when you place an order."><span class="mo-trust-icon">🚚</span><span><b>Delivery Options</b><small>Confirm when ordering</small></span></button>
@@ -307,7 +307,6 @@ async function loadStoreProducts(){
     products=cachedProducts;
     renderCategories();
     renderProducts();
-    renderAdSlider();
     showedCachedProducts=true;
    }
   }
@@ -320,57 +319,13 @@ async function loadStoreProducts(){
   catch(cacheWriteError){console.warn("Product cache could not be updated:",cacheWriteError);}
   renderCategories();
   renderProducts();
-  renderAdSlider();
  }catch(error){
   if(!showedCachedProducts)grid.innerHTML='<div class="empty">Products could not be loaded. Please check your connection and try again.</div>';
   console.error("Product loading error:",error);
  }
 }
 
-let adSlideIndex=0;
-let adSlideTimer=null;
-function renderAdSlider(){
- if(window.moAdsHeroReady)return;
- const track=document.getElementById("adCarouselTrack");
- const dots=document.getElementById("adDots");
- if(!track||!dots)return;
- const featured=products.slice(0,6);
- if(!featured.length){
-  track.innerHTML='<div class="ad-slide ad-empty is-active"><div><strong>Featured products will appear here</strong><p>Add products with photos in the Admin Panel to show them in this advertisement.</p></div></div>';
-  dots.innerHTML="";
-  return;
- }
- track.innerHTML=featured.map((p,index)=>{
-  const imageUrl=productImageUrl(p);
-  const image=imageUrl
-   ? '<img src="'+escapeHtml(imageUrl)+'" alt="'+escapeHtml(p.name)+'" loading="'+(index===0?'eager':'lazy')+'" fetchpriority="'+(index===0?'high':'low')+'" decoding="async" onerror="this.style.display=&quot;none&quot;;this.nextElementSibling.style.display=&quot;grid&quot;">'
-   : '';
-  const promoLines=["M.ONAIS SPECIAL PICK","QUALITY PRODUCTS • GREAT VALUE","DISCOVER YOUR NEXT FAVOURITE","SHOP SMART WITH M.ONAIS","FEATURED PRODUCT"];
-  const adColors={navy:"linear-gradient(115deg,#071a35,#173e6b 58%,#b07b12)",red:"linear-gradient(115deg,#9d1026,#e94318 58%,#ff9b22)",gold:"linear-gradient(115deg,#69430b,#c58b12 58%,#ffe08a)",green:"linear-gradient(115deg,#064e3b,#087f65 58%,#9abf35)",purple:"linear-gradient(115deg,#24104f,#563a9b 58%,#9c69d6)",teal:"linear-gradient(115deg,#064b55,#078b91 58%,#7bd4c8)",black:"linear-gradient(115deg,#101820,#39434d 58%,#9ba4ad)",white:"linear-gradient(115deg,#ffffff,#e9eef5 58%,#d4dce8)"};const adColor=adColors[p.adColor]||adColors.navy;
-  return '<article class="ad-slide '+(index===adSlideIndex?'is-active':'')+'" style="background:'+adColor+'" data-ad-product-id="'+escapeHtml(p.id)+'" data-slide="'+index+'">'+
-   '<div class="ad-slide-copy"><span class="ad-slide-kicker">'+promoLines[index%promoLines.length]+'</span>'+
-   '<h2>'+escapeHtml(p.name||'Featured Product')+'</h2>'+
-   '<p>'+escapeHtml(p.description||p.category||'Explore this product at M.Onais Online Autos & Mega Mart.')+'</p>'+
-   '<div class="ad-slide-price">'+(p.price===null||p.price===undefined||p.price===''?'Price on request':money(p.price))+'</div>'+
-   '<span class="ad-slide-cta">VIEW PRODUCT <b>➜</b></span></div>'+
-   '<div class="ad-slide-image">'+image+'<span class="ad-slide-fallback" style="'+(imageUrl?'display:none':'')+'">'+escapeHtml(p.icon||'📦')+'</span></div></article>';
- }).join('');
- dots.innerHTML=featured.map((p,index)=>'<button type="button" class="ad-dot '+(index===adSlideIndex?'active':'')+'" data-ad-dot="'+index+'" aria-label="Show advertisement '+(index+1)+'"></button>').join('');
- track.querySelectorAll('[data-ad-product-id]').forEach(slide=>slide.addEventListener('click',()=>openProductDetail(slide.dataset.adProductId)));
- dots.querySelectorAll('[data-ad-dot]').forEach(dot=>dot.addEventListener('click',event=>{event.stopPropagation();showAdSlide(Number(dot.dataset.adDot));}));
- const prev=document.getElementById('adPrev'), next=document.getElementById('adNext');
- if(prev)prev.onclick=()=>showAdSlide((adSlideIndex+featured.length-1)%featured.length);
- if(next)next.onclick=()=>showAdSlide((adSlideIndex+1)%featured.length);
- if(adSlideTimer)clearInterval(adSlideTimer);
- if(featured.length>1)adSlideTimer=setInterval(()=>showAdSlide((adSlideIndex+1)%featured.length),4500);
-}
-function showAdSlide(index){
- const featured=products.slice(0,6);
- if(!featured.length)return;
- adSlideIndex=(index+featured.length)%featured.length;
- document.querySelectorAll('#adCarouselTrack .ad-slide[data-ad-product-id]').forEach((slide,i)=>slide.classList.toggle('is-active',i===adSlideIndex));
- document.querySelectorAll('#adDots .ad-dot').forEach((dot,i)=>dot.classList.toggle('active',i===adSlideIndex));
-}
+/* پرانا پروڈکٹ اشتہار سلائیڈر مکمل طور پر ختم؛ بڑے اشتہارات صرف Admin Panel سے آئیں گے۔ */
 
 function renderCategories(){
  const grid=document.getElementById("categoryGrid");
