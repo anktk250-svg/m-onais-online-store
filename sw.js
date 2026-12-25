@@ -1,4 +1,4 @@
-const CACHE="m-onais-pwa-v41";
+const CACHE="m-onais-pwa-v42";
 const CORE=["./","./index.html","./admin.html","./app.html","./manifest.webmanifest","./icons/icon.svg","./icons/icon-192.png","./icons/icon-512.png"];
 self.addEventListener("install",event=>{
  event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting()));
@@ -11,17 +11,15 @@ self.addEventListener("fetch",event=>{
  if(req.method!=="GET"||url.origin!==self.location.origin)return;
  if(req.mode==="navigate"){
   event.respondWith((async()=>{
-   const cached=await caches.match(req)||await caches.match("./index.html");
-   const networkUpdate=fetch(req).then(res=>{
-    if(res.ok){const copy=res.clone();caches.open(CACHE).then(cache=>cache.put(req,copy));}
-    return res;
-   });
-   if(cached){
-    event.waitUntil(networkUpdate.catch(()=>{}));
-    return cached;
+   try{
+    const fresh=await fetch(req,{cache:"no-store"});
+    if(fresh.ok){const copy=fresh.clone();caches.open(CACHE).then(cache=>cache.put(req,copy));}
+    return fresh;
+   }catch(error){
+    const cached=await caches.match(req)||await caches.match("./index.html");
+    if(cached)return cached;
+    return new Response("M.Onais is temporarily unavailable. Please check your internet connection and try again.",{status:503,headers:{"Content-Type":"text/plain; charset=utf-8"}});
    }
-   try{return await networkUpdate;}
-   catch(error){return new Response("M.Onais is temporarily unavailable. Please check your internet connection and try again.",{status:503,headers:{"Content-Type":"text/plain; charset=utf-8"}});}
   })());
  }else{
   event.respondWith(caches.match(req).then(cached=>cached||fetch(req).then(res=>{
