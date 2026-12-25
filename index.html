@@ -134,18 +134,15 @@
 .mo-market-ribbon .mo-offer-launch b,.mo-market-ribbon .mo-whatsapp-ribbon b{font-size:clamp(12px,3vw,15px)}
 @media(max-width:420px){.mo-action-row{gap:7px}.mo-market-ribbon .mo-whatsapp-ribbon,.mo-market-ribbon .mo-offer-launch{min-height:54px;padding:6px;gap:6px}}
 
-/* Large sale banner with a compact LED-style green offer display */
-.mo-sale-promo{position:relative;margin:12px 0 9px;min-height:clamp(235px,58vw,370px);background:#071b13;overflow:hidden;border-radius:0}
-.mo-sale-banner{width:100%;min-height:clamp(235px,58vw,370px);background:linear-gradient(120deg,#092f27,#155b40)}
-.mo-sale-banner .mo-wide-ad{display:block;width:100%;padding:0;border:0;background:transparent}
-.mo-sale-banner .mo-wide-ad img{display:block;width:100%;height:clamp(235px,58vw,370px);object-fit:fill;background:#fff}
-.mo-sale-offers{position:absolute;z-index:2;top:12px;left:8%;width:84%;max-height:102px;display:flex;align-items:center;gap:7px;padding:7px 9px;border:4px solid #26352e;border-radius:8px;background:repeating-linear-gradient(0deg,#001b0b 0px,#001b0b 3px,#00250f 4px,#001b0b 6px);box-shadow:0 0 0 2px #090e0b,0 0 12px #00ff6655,inset 0 0 14px #00ff3322;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
+/* LED television-shaped offer display only; sale banner and all other layout stay unchanged */
+.mo-sale-offers{position:absolute;z-index:2;top:12px;left:50%;transform:translateX(-50%);width:84%;height:92px;max-height:92px;box-sizing:border-box;display:flex;align-items:center;gap:7px;padding:7px 10px;border:7px solid #202629;border-radius:12px;background:repeating-linear-gradient(0deg,#001b0b 0px,#001b0b 3px,#00250f 4px,#001b0b 6px);box-shadow:0 0 0 2px #090e0b,0 5px 0 -1px #343b3e,0 8px 0 -2px #101416,0 0 15px #00ff6655,inset 0 0 14px #00ff3322;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
 .mo-sale-offers:empty{display:none}
-.mo-sale-offers .mo-offer-card{flex:0 0 185px;min-width:185px;min-height:76px;padding:6px 8px;background:linear-gradient(135deg,#002b13,#003b19);border:1px solid #39ff75;border-radius:4px;color:#caffd5;box-shadow:inset 0 0 9px #00ff4433,0 0 6px #00ff6655}
-.mo-sale-offers .mo-offer-card img{width:54px;height:54px;flex-basis:54px;background:#eaffef;border:1px solid #8cffaa;border-radius:3px}
+.mo-sale-offers:before{content:"";position:absolute;inset:2px;border:1px solid #55705c;border-radius:3px;pointer-events:none;box-shadow:inset 0 0 10px #00ff3022}
+.mo-sale-offers .mo-offer-card{position:relative;z-index:1;flex:0 0 185px;min-width:185px;min-height:70px;padding:5px 7px;background:linear-gradient(135deg,#002b13,#003b19);border:1px solid #39ff75;border-radius:3px;color:#caffd5;box-shadow:inset 0 0 9px #00ff4433,0 0 6px #00ff6655}
+.mo-sale-offers .mo-offer-card img{width:50px;height:50px;flex-basis:50px;background:#eaffef;border:1px solid #8cffaa;border-radius:2px}
 .mo-sale-offers .mo-offer-copy b,.mo-sale-offers .mo-offer-copy small{color:#baffc8;text-shadow:0 0 5px #39ff75,0 0 10px #00d94c}
 .mo-sale-offers .mo-offer-copy b{font-size:11px;letter-spacing:.25px}.mo-sale-offers .mo-offer-copy small{font-size:9px}
-@media(max-width:520px){.mo-sale-promo{margin:9px 0;min-height:clamp(225px,65vw,285px)}.mo-sale-banner,.mo-sale-banner .mo-wide-ad img{min-height:clamp(225px,65vw,285px);height:clamp(225px,65vw,285px)}.mo-sale-offers{top:8px;left:3%;width:94%;max-height:88px;padding:5px 6px;gap:5px;border-width:3px}.mo-sale-offers .mo-offer-card{flex-basis:160px;min-width:160px;min-height:68px;padding:4px 6px}.mo-sale-offers .mo-offer-card img{width:48px;height:48px;flex-basis:48px}.mo-sale-offers .mo-offer-copy b{font-size:10px}.mo-sale-offers .mo-offer-copy small{font-size:8px}}
+@media(max-width:520px){.mo-sale-offers{top:8px;left:50%;width:92%;height:82px;max-height:82px;padding:5px 6px;gap:5px;border-width:5px;border-radius:9px}.mo-sale-offers .mo-offer-card{flex-basis:160px;min-width:160px;min-height:64px;padding:4px 6px}.mo-sale-offers .mo-offer-card img{width:44px;height:44px;flex-basis:44px}.mo-sale-offers .mo-offer-copy b{font-size:10px}.mo-sale-offers .mo-offer-copy small{font-size:8px}}
 </style>
 </head>
 <body>
