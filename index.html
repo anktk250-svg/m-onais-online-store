@@ -33,8 +33,8 @@
 </style>
 </head>
 <body>
-<main id="home">
-<form class="search" id="searchForm"><input id="searchInput" type="search" placeholder="Search products..." aria-label="Search products"><button class="camera-search-icon" type="button" aria-label="Camera">📷</button><button class="search-submit" type="submit">Search</button></form>
+<main id="home"><span id="cartCount" hidden>0</span>
+<form class="search" id="searchForm"><input id="searchInput" type="search" placeholder="Search products..." aria-label="Search products"><button class="search-submit" type="submit">Search</button></form>
 <section class="ad-carousel" id="adCarousel" aria-label="Featured product advertisements"><div class="ad-carousel-track" id="adCarouselTrack"><div class="ad-slide ad-empty is-active"><div><strong>M.Onais Featured Products</strong><p>Featured items will appear here.</p></div></div></div><div class="ad-dots" id="adDots"></div></section>
 <section class="mo-trust-strip" aria-label="Shopping services">
 <button type="button" data-mo-service data-title="Safe Shopping" data-body="M.Onais shares product details and confirms price and availability with you before an order is finalized."><span class="mo-trust-icon">✓</span><span><b>Safe Shopping</b><small>Clear product details</small></span></button>
@@ -424,7 +424,7 @@ function rotateSearchHint(){
 setInterval(rotateSearchHint,2200);
 
 document.getElementById("viewAllButton").addEventListener("click",toggleViewAllProducts);
-document.getElementById("year").textContent=new Date().getFullYear();
+
 document.querySelectorAll(".navinner a[data-cat]").forEach(link=>{
  link.addEventListener("click",event=>{event.preventDefault();filterCategory(link.dataset.cat);});
 });
