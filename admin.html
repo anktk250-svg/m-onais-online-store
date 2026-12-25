@@ -339,6 +339,74 @@ html,body{width:100%!important;max-width:100%!important;overflow-x:hidden!import
  }
 }
 
+
+/* Final override: fill the installed app's usable viewport, not a short svh area */
+@media(max-width:600px){
+ .container{
+  width:100%!important;max-width:none!important;
+  min-height:0!important;height:auto!important;
+  margin:0!important;padding:6px 4px 8px!important;
+  box-sizing:border-box!important;
+ }
+ #dashboard{
+  display:grid!important;
+  width:100%!important;max-width:none!important;
+  height:calc(100vh - 64px)!important;
+  min-height:calc(100vh - 64px)!important;
+  box-sizing:border-box!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:1.05fr 1.25fr .9fr .9fr .9fr 1.8fr 40px!important;
+  align-content:stretch!important;
+  gap:8px!important;
+ }
+ #dashboard>.admin-quick-nav,
+ #dashboard>.card:first-of-type,
+ #dashboard>details.admin-panel,
+ #dashboard>#moAdsAdminCard,
+ #dashboard>button.danger{
+  width:100%!important;height:100%!important;min-height:0!important;
+  min-width:0!important;margin:0!important;box-sizing:border-box!important;
+ }
+ #dashboard>.admin-quick-nav{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:8px!important;padding:8px!important;
+ }
+ #dashboard>.admin-quick-nav a{
+  min-height:0!important;height:100%!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  font-size:18px!important;font-weight:1000!important;
+ }
+ #dashboard>.card:first-of-type{
+  display:flex!important;flex-direction:column!important;
+  justify-content:space-around!important;padding:12px!important;
+ }
+ #dashboard>.card:first-of-type h3{font-size:18px!important;font-weight:1000!important}
+ #dashboard>.card:first-of-type .stats{flex:1!important;align-content:space-around!important;gap:9px!important}
+ #dashboard>.card:first-of-type .stat{font-size:15px!important;font-weight:900!important;padding:12px!important}
+ #dashboard>.card:first-of-type .stat strong{font-size:22px!important;font-weight:1000!important}
+ #dashboard>details.admin-panel{
+  display:flex!important;flex-direction:column!important;justify-content:center!important;
+  padding:8px!important;
+ }
+ #dashboard>details.admin-panel>summary{
+  display:flex!important;align-items:center!important;
+  min-height:0!important;height:100%!important;
+  font-size:18px!important;font-weight:1000!important;padding:14px!important;
+ }
+ #dashboard>#moAdsAdminCard{
+  overflow:auto!important;padding:12px!important;
+ }
+ #dashboard>#moAdsAdminCard h3,
+ #dashboard>#moAdsAdminCard h4{font-size:18px!important;font-weight:1000!important}
+ #dashboard>#moAdsAdminCard p,
+ #dashboard>#moAdsAdminCard label{font-size:14px!important;font-weight:800!important}
+ #dashboard>button.danger{
+  width:82px!important;justify-self:end!important;align-self:stretch!important;
+  min-height:0!important;font-size:15px!important;font-weight:1000!important;
+ }
+ #dashboard>details.admin-panel[open]{height:auto!important;min-height:max-content!important}
+}
+
 </style></head><body>
 <header><h2>M.Onais Admin Panel</h2><p>Online Autos & Mega Mart · Private Shop Management</p></header>
 <div class="container"><div class="card" id="loginBox"><h3>Admin Login</h3><input id="email" type="email" placeholder="Admin Email" autocomplete="username"><input id="password" type="password" placeholder="Password" autocomplete="current-password"><button onclick="login()">Login</button><p id="loginMessage"></p></div>
