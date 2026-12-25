@@ -190,6 +190,29 @@ html,body{width:100%!important;max-width:100%!important;overflow-x:hidden!import
  #dashboard>#moAdsAdminCard{min-height:255px!important}
 }
 
+
+/* True full-height dashboard layout on phones */
+@media(max-width:600px){
+ #dashboard{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:minmax(145px,1fr) minmax(180px,1.2fr) repeat(3,minmax(100px,.8fr)) minmax(240px,1.7fr) 44px!important;
+  align-content:stretch!important;
+  justify-content:stretch!important;
+  gap:10px!important;
+  min-height:calc(100vh - 215px)!important;
+  min-height:calc(100dvh - 215px)!important;
+ }
+ #dashboard>.admin-quick-nav,#dashboard>.card,#dashboard>details,#dashboard>#moAdsAdminCard{
+  width:100%!important;height:100%!important;min-height:0!important;margin:0!important;
+ }
+ #dashboard>.card:first-of-type{display:flex!important;flex-direction:column!important;justify-content:space-around!important}
+ #dashboard>.admin-panel{display:flex!important;flex-direction:column!important;justify-content:center!important}
+ #dashboard>.admin-panel>summary{width:100%!important;min-height:76px!important}
+ #dashboard>#moAdsAdminCard{overflow:auto!important}
+ #dashboard>button.danger{min-height:42px!important;justify-self:end!important;width:auto!important}
+}
+
 </style></head><body>
 <header><h2>M.Onais Admin Panel</h2><p>Online Autos & Mega Mart · Private Shop Management</p></header>
 <div class="container"><div class="card" id="loginBox"><h3>Admin Login</h3><input id="email" type="email" placeholder="Admin Email" autocomplete="username"><input id="password" type="password" placeholder="Password" autocomplete="current-password"><button onclick="login()">Login</button><p id="loginMessage"></p></div>
