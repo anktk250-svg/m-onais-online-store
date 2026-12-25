@@ -566,6 +566,11 @@ updateCart();
 </script>
 <script type="module" src="storefront-features.js"></script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(err=>console.error("PWA setup:",err)));}</script>
-<script type="module" src="storefront-banner.js"></script>
+<script type="module">
+import {getApp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import {getFirestore,doc,onSnapshot} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+const db=getFirestore(getApp()),banner=document.getElementById("moMainBrandBanner");
+if(banner){onSnapshot(doc(db,"siteSettings","brandBanner"),snapshot=>{const data=snapshot.exists()?snapshot.data():null;const url=typeof data?.imageUrl==="string"?data.imageUrl.trim():"";if(url.startsWith("https://")&&banner.src!==url)banner.src=url;},error=>console.warn("M.Onais banner settings could not be loaded:",error));}
+</script>
 </body>
 </html>
