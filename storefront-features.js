@@ -15,22 +15,26 @@ function allOffers(){const l=$("moOffersList"),list=ads.filter(a=>["top-offer","
 function render(){
  const top=ads.filter(a=>a.placement==="top-offer"),rail=$("moOfferRail");
  if(rail){if(!top.length)rail.innerHTML='<div class="mo-offer-empty">🎁 <span><b>Special Offers</b><small>New offers will appear here</small></span></div>';else{const a=top[offerIndex%top.length];rail.innerHTML=card(a,true);rail.querySelector("button").onclick=()=>detail(a);}}
- const hero=ads;
- const host=$('[data-ad-slot="wide-banner"]');
- if(host){
-  host.innerHTML=hero.map((a,i)=>'<button class="mo-wide-ad '+(i===wideIndex?'mo-wide-ad-active':'')+'" type="button" data-wide-id="'+esc(a.id)+'">'+(img(a)?'<img src="'+esc(img(a))+'" alt="'+esc(a.title||"Advertisement")+'" loading="'+(i===wideIndex?'eager':'lazy')+'">':'<span>'+esc(a.title||"Special offer")+'</span>')+'</button>').join("")+(hero.length>1?'<div class="mo-ad-dots">'+hero.map((a,i)=>'<button type="button" class="mo-ad-dot '+(i===wideIndex?'active':'')+'" data-wide-dot="'+i+'" aria-label="Show advertisement '+(i+1)+'"></button>').join("")+'</div>':'');
-  host.querySelectorAll("[data-wide-id]").forEach(b=>b.onclick=()=>{const a=hero.find(x=>x.id===b.dataset.wideId);if(a)target(a);});
-  host.querySelectorAll("[data-wide-dot]").forEach(b=>b.onclick=e=>{e.stopPropagation();showWide(Number(b.dataset.wideDot));});
+ const track=$("adCarouselTrack"),dots=$("adDots");
+ if(track){
+  const hero=ads.filter(a=>!!img(a));
+  if(hero.length){
+   window.moAdsHeroReady=true;
+   track.innerHTML=hero.map((a,i)=>'<article class="ad-slide '+(i===wideIndex?'is-active':'')+'" data-mo-hero-id="'+esc(a.id)+'" role="button" tabindex="0"><div class="ad-slide-copy"><span class="ad-slide-kicker">M.ONAIS SPECIAL OFFER</span><h2>'+esc(a.title||"Featured Product")+'</h2><p>'+esc(a.subtitle||"Discover this offer at M.Onais Online Autos & Mega Mart.")+'</p><span class="ad-slide-cta">VIEW OFFER <b>➜</b></span></div><div class="ad-slide-image"><img src="'+esc(img(a))+'" alt="'+esc(a.title||"Advertisement")+'" loading="'+(i===wideIndex?'eager':'lazy')+'"></div></article>').join("");
+   if(dots)dots.innerHTML=hero.map((a,i)=>'<button type="button" class="ad-dot '+(i===wideIndex?'active':'')+'" data-mo-hero-dot="'+i+'" aria-label="Show advertisement '+(i+1)+'"></button>').join("");
+   track.querySelectorAll("[data-mo-hero-id]").forEach(b=>{const open=()=>{const a=hero.find(x=>x.id===b.dataset.moHeroId);if(a)target(a);};b.addEventListener("click",open);b.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open();}});});
+   dots?.querySelectorAll("[data-mo-hero-dot]").forEach(b=>b.onclick=e=>{e.stopPropagation();showWide(Number(b.dataset.moHeroDot));});
+  }
  }
  ["flash-sale","daily-choice"].forEach(slot=>{const box=$('[data-ad-slot="'+slot+'"]');if(!box)return;const list=ads.filter(a=>a.placement===slot);box.innerHTML=list.map(a=>'<button class="mo-wide-ad mo-wide-ad-active" type="button" data-wide-id="'+esc(a.id)+'">'+(img(a)?'<img src="'+esc(img(a))+'" alt="'+esc(a.title||"Advertisement")+'" loading="lazy">':'<span>'+esc(a.title||"Special offer")+'</span>')+'</button>').join("");box.querySelectorAll("[data-wide-id]").forEach(b=>b.onclick=()=>{const a=list.find(x=>x.id===b.dataset.wideId);if(a)target(a);});});
 }
 function showWide(index){
- const hero=ads;
+ const hero=ads.filter(a=>!!img(a));
  if(!hero.length)return;
  wideIndex=(index+hero.length)%hero.length;
- const host=$('[data-ad-slot="wide-banner"]');
- host?.querySelectorAll("[data-wide-id]").forEach((b,i)=>b.classList.toggle("mo-wide-ad-active",i===wideIndex));
- host?.querySelectorAll("[data-wide-dot]").forEach((b,i)=>b.classList.toggle("active",i===wideIndex));
+ const track=$("adCarouselTrack"),dots=$("adDots");
+ track?.querySelectorAll("[data-mo-hero-id]").forEach((b,i)=>b.classList.toggle("is-active",i===wideIndex));
+ dots?.querySelectorAll("[data-mo-hero-dot]").forEach((b,i)=>b.classList.toggle("active",i===wideIndex));
 }
 function service(title,body){const l=$("moServiceInfo");l.innerHTML='<div class="mo-service-dialog" role="dialog" aria-modal="true"><button class="mo-offer-close" type="button">×</button><h2>'+esc(title)+'</h2><p>'+esc(body)+'</p><button class="mo-service-contact" type="button">Contact M.Onais</button></div>';l.classList.add("show");l.querySelector(".mo-offer-close").onclick=()=>l.classList.remove("show");l.querySelector(".mo-service-contact").onclick=()=>{l.classList.remove("show");window.contactWhatsApp?.();};}
 document.addEventListener("DOMContentLoaded",async()=>{
@@ -39,5 +43,5 @@ document.addEventListener("DOMContentLoaded",async()=>{
  document.querySelectorAll("[data-mo-nav]").forEach(b=>b.addEventListener("click",()=>{const a=b.dataset.moNav;if(a==="home")window.scrollTo({top:0,behavior:"smooth"});if(a==="categories")$("categories")?.scrollIntoView({behavior:"smooth"});if(a==="offers")allOffers();if(a==="cart")window.openCart?.();if(a==="account")service("Customer Support","Customer account sign-in is not enabled yet. Contact M.Onais for product availability and order support.");document.querySelectorAll("[data-mo-nav]").forEach(x=>x.classList.toggle("active",x===b));}));
  ["moOfferDetail","moOffersList","moServiceInfo"].forEach(id=>$(id)?.addEventListener("click",e=>{if(e.target.id===id)e.currentTarget.classList.remove("show");}));
  document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".mo-offer-layer").forEach(x=>x.classList.remove("show"));});
- try{const s=await getDocs(query(collection(db,"advertisements"),where("active","==",true)));ads=s.docs.map(d=>({id:d.id,...d.data()})).filter(a=>a.active===true).sort((a,b)=>Number(a.sortOrder||0)-Number(b.sortOrder||0));render();const top=ads.filter(a=>a.placement==="top-offer");if(top.length>1)setInterval(()=>{offerIndex++;render();},4500);if((ads.some(a=>a.placement==="wide-banner")?ads.filter(a=>a.placement==="wide-banner"):top).length>1)wideTimer=setInterval(()=>showWide(wideIndex+1),4500);}catch(e){console.warn("Advertisement collection is not ready:",e);}
+ try{const s=await getDocs(query(collection(db,"advertisements"),where("active","==",true)));ads=s.docs.map(d=>({id:d.id,...d.data()})).filter(a=>a.active===true).sort((a,b)=>Number(a.sortOrder||0)-Number(b.sortOrder||0));render();const top=ads.filter(a=>a.placement==="top-offer");if(top.length>1)setInterval(()=>{offerIndex++;render();},4500);if(ads.filter(a=>!!img(a)).length>1)wideTimer=setInterval(()=>showWide(wideIndex+1),4500);}catch(e){console.warn("Advertisement collection is not ready:",e);}
 });
