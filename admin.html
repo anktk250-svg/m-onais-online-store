@@ -565,6 +565,28 @@ button{min-height:52px!important;padding:12px 19px!important;font-size:16px!impo
  font-weight:1000!important;
 }
 
+
+
+/* Extra-heavy typography: visibly thicker strokes throughout admin */
+#dashboard,#dashboard *{
+ font-weight:900!important;
+ -webkit-text-stroke:.35px currentColor!important;
+ text-shadow:0 0 .35px currentColor;
+}
+#dashboard input,#dashboard select,#dashboard textarea,
+#dashboard input::placeholder,#dashboard textarea::placeholder{
+ font-weight:900!important;
+ -webkit-text-stroke:.3px currentColor!important;
+ text-shadow:0 0 .3px currentColor;
+}
+#dashboard button,#dashboard .admin-quick-nav a,
+#dashboard summary,#dashboard label,
+#dashboard .stat strong,#dashboard .product-info strong,
+#dashboard h3,#dashboard h4{
+ -webkit-text-stroke:.5px currentColor!important;
+ text-shadow:0 0 .5px currentColor;
+}
+
 </style></head><body>
 <header><h2>M.Onais Admin Panel</h2><p>Online Autos & Mega Mart · Private Shop Management</p></header>
 <div class="container"><div class="card" id="loginBox"><h3>Admin Login</h3><input id="email" type="email" placeholder="Admin Email" autocomplete="username"><input id="password" type="password" placeholder="Password" autocomplete="current-password"><button onclick="login()">Login</button><p id="loginMessage"></p></div>
