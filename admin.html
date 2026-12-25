@@ -237,6 +237,49 @@ html,body{width:100%!important;max-width:100%!important;overflow-x:hidden!import
  #dashboard>button.danger{height:40px!important;justify-self:end!important;align-self:end!important}
 }
 
+
+/* FINAL mobile-app layout: flex fills the available height without fixed grid overflow */
+@media(max-width:600px){
+ html,body{min-height:100%;height:auto}
+ body{min-height:100dvh}
+ .container{
+  width:100%!important;max-width:none!important;
+  margin:6px auto 0!important;padding:5px 4px 10px!important;
+ }
+ #dashboard{
+  display:flex!important;flex-direction:column!important;
+  width:100%!important;max-width:none!important;
+  height:auto!important;min-height:calc(100dvh - 115px)!important;
+  grid-template-rows:none!important;align-content:stretch!important;
+  gap:10px!important;
+ }
+ #dashboard>*{width:100%!important;box-sizing:border-box!important;margin:0!important}
+ #dashboard>.admin-quick-nav{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  flex:1 1 135px!important;min-height:128px!important;
+ }
+ #dashboard>.card:first-of-type{
+  flex:1.4 1 160px!important;min-height:150px!important;
+  display:flex!important;flex-direction:column!important;justify-content:space-around!important;
+ }
+ #dashboard>details.admin-panel{
+  flex:1 1 92px!important;min-height:88px!important;
+  display:flex!important;flex-direction:column!important;justify-content:center!important;
+ }
+ #dashboard>details.admin-panel>summary{
+  min-height:76px!important;font-size:17px!important;
+  font-weight:1000!important;padding:14px!important;
+ }
+ #dashboard>#moAdsAdminCard{
+  flex:1.5 1 190px!important;min-height:180px!important;
+  overflow:visible!important;
+ }
+ #dashboard>button.danger{flex:0 0 44px!important;align-self:flex-end!important}
+ .admin-quick-nav a{min-height:58px!important;font-size:16px!important;font-weight:1000!important}
+ .stat{font-size:14px!important}
+ .stat strong{font-size:20px!important}
+}
+
 </style></head><body>
 <header><h2>M.Onais Admin Panel</h2><p>Online Autos & Mega Mart · Private Shop Management</p></header>
 <div class="container"><div class="card" id="loginBox"><h3>Admin Login</h3><input id="email" type="email" placeholder="Admin Email" autocomplete="username"><input id="password" type="password" placeholder="Password" autocomplete="current-password"><button onclick="login()">Login</button><p id="loginMessage"></p></div>
