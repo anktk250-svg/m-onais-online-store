@@ -213,6 +213,30 @@ html,body{width:100%!important;max-width:100%!important;overflow-x:hidden!import
  #dashboard>button.danger{min-height:42px!important;justify-self:end!important;width:auto!important}
 }
 
+
+/* Fix: give the dashboard a definite viewport height so fractional rows expand */
+@media(max-width:600px){
+ body{min-height:100dvh}
+ .container{margin:8px auto!important;padding:6px 4px!important}
+ #dashboard{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:88px 138px minmax(76px,1fr) minmax(76px,1fr) minmax(76px,1fr) minmax(190px,1.7fr) 40px!important;
+  height:calc(100dvh - 150px)!important;
+  min-height:620px!important;
+  box-sizing:border-box!important;
+  align-content:stretch!important;
+  gap:8px!important;
+ }
+ #dashboard>*{box-sizing:border-box!important;min-height:0!important;margin:0!important}
+ #dashboard>.admin-quick-nav{height:100%!important}
+ #dashboard>.card:first-of-type{height:100%!important;display:flex!important;flex-direction:column!important;justify-content:space-around!important;padding:10px!important}
+ #dashboard>details.admin-panel{height:100%!important;display:flex!important;flex-direction:column!important;justify-content:center!important}
+ #dashboard>details.admin-panel>summary{min-height:64px!important}
+ #dashboard>#moAdsAdminCard{height:100%!important;overflow:auto!important;padding:10px!important}
+ #dashboard>button.danger{height:40px!important;justify-self:end!important;align-self:end!important}
+}
+
 </style></head><body>
 <header><h2>M.Onais Admin Panel</h2><p>Online Autos & Mega Mart · Private Shop Management</p></header>
 <div class="container"><div class="card" id="loginBox"><h3>Admin Login</h3><input id="email" type="email" placeholder="Admin Email" autocomplete="username"><input id="password" type="password" placeholder="Password" autocomplete="current-password"><button onclick="login()">Login</button><p id="loginMessage"></p></div>
