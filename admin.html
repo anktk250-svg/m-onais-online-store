@@ -725,12 +725,46 @@ document.querySelectorAll("#dashboard > details.admin-panel").forEach(panel => {
 import {getApp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 import {getAuth,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 import {getFirestore,doc,setDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
-import {getStorage,ref,uploadBytes,getDownloadURL} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-storage.js";
-const ADMIN_EMAIL="anktk250@gmail.com",auth=getAuth(getApp()),db=getFirestore(getApp()),storage=getStorage(getApp());
+const ADMIN_EMAIL="anktk250@gmail.com",auth=getAuth(getApp()),db=getFirestore(getApp());
 const $=id=>document.getElementById(id),card=$("moBrandBannerAdminCard"),fileInput=$("moBrandBannerFile"),preview=$("moBrandBannerPreviewImg"),message=$("moBrandBannerMessage"),save=$("moBrandBannerSave");
 let selectedFile=null;
 onAuthStateChanged(auth,user=>{if(card)card.hidden=!(user&&(user.email||"").toLowerCase()===ADMIN_EMAIL);});
-fileInput?.addEventListener("change",()=>{selectedFile=fileInput.files?.[0]||null;if(!selectedFile){preview.removeAttribute("src");return;}if(!selectedFile.type.startsWith("image/")){selectedFile=null;fileInput.value="";message.textContent="صرف تصویر والی فائل منتخب کریں۔";return;}const u=URL.createObjectURL(selectedFile);preview.onload=()=>URL.revokeObjectURL(u);preview.src=u;});
-save?.addEventListener("click",async()=>{const user=auth.currentUser;if(!user||(user.email||"").toLowerCase()!==ADMIN_EMAIL){message.textContent="صرف ایڈمن یہ تبدیلی کر سکتا ہے۔";return;}if(!selectedFile){message.textContent="پہلے موبائل سے بینر کی تصویر منتخب کریں۔";return;}if(selectedFile.size>8*1024*1024){message.textContent="تصویر 8 MB سے چھوٹی منتخب کریں۔";return;}save.disabled=true;message.textContent="تصویر Firebase میں اپ لوڈ ہو رہی ہے...";try{const ext=selectedFile.type==="image/png"?"png":selectedFile.type==="image/webp"?"webp":"jpg",path="site-banners/main-banner-"+Date.now()+"."+ext,imageRef=ref(storage,path);await uploadBytes(imageRef,selectedFile,{contentType:selectedFile.type,cacheControl:"public,max-age=300"});const imageUrl=await getDownloadURL(imageRef);await setDoc(doc(db,"siteSettings","brandBanner"),{imageUrl,storagePath:path,updatedAt:serverTimestamp(),updatedBy:user.email},{merge:true});preview.src=imageUrl;selectedFile=null;fileInput.value="";message.textContent="نیا مرکزی بینر کامیابی سے محفوظ ہوگیا۔ ویب سائٹ پر بھی اپ ڈیٹ ہو جائے گا۔";}catch(error){message.textContent="بینر محفوظ نہیں ہو سکا: "+(error?.message||"Firebase Storage کی اجازت چیک کریں۔");}finally{save.disabled=false;}});
-</script>
+fileInput?.addEventListener("change",()=>{
+ selectedFile=fileInput.files?.[0]||null;
+ if(!selectedFile){preview.removeAttribute("src");return;}
+ if(!selectedFile.type.startsWith("image/")){selectedFile=null;fileInput.value="";message.textContent="صرف تصویر والی فائل منتخب کریں۔";return;}
+ const u=URL.createObjectURL(selectedFile);preview.onload=()=>URL.revokeObjectURL(u);preview.src=u;
+});
+async function makeSmallBanner(file){
+ const bitmap=await createImageBitmap(file);
+ const maxSide=1400,scale=Math.min(1,maxSide/Math.max(bitmap.width,bitmap.height));
+ const canvas=document.createElement("canvas");
+ canvas.width=Math.max(1,Math.round(bitmap.width*scale));
+ canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+ const ctx=canvas.getContext("2d");
+ if(!ctx)throw new Error("تصویر تیار نہیں ہو سکی۔");
+ ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();
+ let quality=.82,dataUrl="";
+ for(let i=0;i<8;i++){
+  dataUrl=canvas.toDataURL("image/webp",quality);
+  if(dataUrl.length<=650*1024)break;
+  quality-=.06;
+ }
+ if(dataUrl.length>650*1024)throw new Error("تصویر بہت بڑی ہے؛ چھوٹی تصویر منتخب کریں۔");
+ return dataUrl;
+}
+save?.addEventListener("click",async()=>{
+ const user=auth.currentUser;
+ if(!user||(user.email||"").toLowerCase()!==ADMIN_EMAIL){message.textContent="صرف ایڈمن یہ تبدیلی کر سکتا ہے۔";return;}
+ if(!selectedFile){message.textContent="پہلے موبائل سے بینر کی تصویر منتخب کریں۔";return;}
+ save.disabled=true;message.textContent="بینر کی تصویر تیار اور محفوظ ہو رہی ہے...";
+ try{
+  const dataUrl=await makeSmallBanner(selectedFile);
+  await setDoc(doc(db,"siteSettings","brandBanner"),{dataUrl,updatedAt:serverTimestamp(),updatedBy:user.email},{merge:true});
+  preview.src=dataUrl;selectedFile=null;fileInput.value="";
+  message.textContent="نیا مرکزی بینر کامیابی سے محفوظ ہوگیا۔ ویب سائٹ پر بھی اپ ڈیٹ ہو جائے گا۔";
+ }catch(error){
+  message.textContent="بینر محفوظ نہیں ہو سکا: "+(error?.message||"Firestore اجازت یا انٹرنیٹ چیک کریں۔");
+ }finally{save.disabled=false;}
+});</script>
 </body></html>
