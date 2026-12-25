@@ -1810,6 +1810,7 @@ async function loadStoreProducts(){
 let adSlideIndex=0;
 let adSlideTimer=null;
 function renderAdSlider(){
+ if(window.moAdsHeroReady)return;
  const track=document.getElementById("adCarouselTrack");
  const dots=document.getElementById("adDots");
  if(!track||!dots)return;
