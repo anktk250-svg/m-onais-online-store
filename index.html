@@ -1386,6 +1386,61 @@ footer p,footer a{font-size:13px!important}
 }
 @media(prefers-reduced-motion:reduce){.ad-slide,.topbar #topbarMessage{animation:none!important;transition:none!important}}
 
+
+/* Reference-matched M.Onais storefront layout */
+#home>.ad-carousel{display:none!important}
+#home>[data-ad-slot="wide-banner"]{margin:0 0 8px!important;position:relative;overflow:hidden;border-radius:0!important}
+.mo-wide-ad{display:none!important}
+.mo-wide-ad.mo-wide-ad-active{display:block!important;width:100%!important;border-radius:0!important;background:#fff!important;box-shadow:none!important}
+.mo-wide-ad img{display:block!important;width:100%!important;height:clamp(190px,42vw,360px)!important;max-height:none!important;min-height:0!important;object-fit:contain!important;background:#fff!important}
+.mo-ad-dots{display:flex;justify-content:center;gap:7px;padding:7px 0;background:#fff}
+.mo-ad-dot{width:7px;height:7px;border:0;border-radius:50%;padding:0;background:#c7ced8}
+.mo-ad-dot.active{width:20px;border-radius:8px;background:#f4bd28}
+#searchForm{display:flex;position:relative;inset:auto;width:100%;height:44px;margin:8px 0 12px;border:1px solid #e1e6ee;border-radius:10px;background:#fff;box-shadow:0 3px 12px #071a3510}
+#searchForm input{min-width:0;flex:1;border:0;background:transparent;padding:8px 12px;font-size:13px}
+#searchForm button{border:0;border-radius:8px;padding:0 12px;background:#f4bd28;color:#071a35;font-weight:800}
+.mo-trust-strip{position:relative;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:3px!important;margin:0 0 10px!important;padding:10px 5px!important;border-radius:0!important;overflow:hidden;background:linear-gradient(100deg,#ff7a00,#ffb000,#ff5a36,#ffb000,#ff7a00)!important;background-size:250% 100%!important;animation:moColorFlow 8s linear infinite}
+.mo-trust-strip button{min-width:0;min-height:48px!important;flex-direction:column!important;gap:3px!important;padding:4px 2px!important;border:0!important;border-radius:0!important;background:transparent!important;color:#fff!important;box-shadow:none!important;text-align:center!important}
+.mo-trust-icon{width:22px!important;height:22px!important;flex-basis:22px!important;background:#ffffff30!important;color:#fff!important}
+.mo-trust-strip b{font-size:9px!important;color:#fff!important}
+.mo-trust-strip small{font-size:7px!important;color:#fff!important}
+.mo-ad-slot[data-ad-slot="flash-sale"],.mo-ad-slot[data-ad-slot="daily-choice"]{margin:8px 0!important}
+.mo-ad-slot[data-ad-slot="flash-sale"] .mo-wide-ad,.mo-ad-slot[data-ad-slot="daily-choice"] .mo-wide-ad{display:block!important;margin:0 0 8px!important;border-radius:10px!important}
+.mo-ad-slot[data-ad-slot="flash-sale"] .mo-wide-ad img,.mo-ad-slot[data-ad-slot="daily-choice"] .mo-wide-ad img{height:clamp(105px,26vw,220px)!important;object-fit:contain!important}
+.shop-categories{margin:10px 0 8px!important;padding:12px 8px!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important}
+.shop-section-title{position:relative;min-height:48px;margin:0 0 10px!important;padding:7px 10px!important;border-radius:9px!important;overflow:hidden;background:linear-gradient(100deg,#fff8df,#fff,#eaf5ff)!important}
+.shop-section-title:after{content:"";position:absolute;left:-45%;top:0;width:38%;height:100%;background:linear-gradient(90deg,transparent,#ffffffb8,transparent);transform:skewX(-20deg);animation:moShine 4s linear infinite;pointer-events:none}
+.shop-section-title h2{font-size:19px!important;color:#071a35!important}
+.shop-section-title p{font-size:10px!important}
+.shop-categories .categories{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}
+.shop-categories .category{min-width:0!important;padding:5px!important;border:1px solid #f1d77d!important;border-radius:10px!important;background:linear-gradient(145deg,#fff,#fff9e9)!important;box-shadow:0 2px 7px #071a3510!important}
+.shop-categories .category-photo{width:100%!important;height:clamp(72px,21vw,135px)!important;min-height:0!important;aspect-ratio:auto!important;margin:0 auto 4px!important;border-radius:7px!important;background:#fff!important;border:0!important}
+.shop-categories .category-photo img{width:100%!important;height:100%!important;object-fit:contain!important;border-radius:7px!important}
+.shop-categories .category strong{font-size:10px!important;min-height:25px!important;color:#102b50!important}
+.shop-categories .category .small-count{font-size:8px!important}
+.shop-categories .category-tag{display:none!important}
+.shop-categories .category-arrow{display:none!important}
+.mo-market-ribbon{position:relative;margin:8px 0 12px!important;padding:9px!important;border-radius:10px!important;overflow:hidden;background:linear-gradient(100deg,#092b59,#7a2c91,#ed6b19,#087e76,#092b59)!important;background-size:300% 100%!important;animation:moColorFlow 10s linear infinite;box-shadow:0 4px 14px #071a3520!important}
+.mo-offer-launch{background:linear-gradient(135deg,#fff1ad,#f4bd28)!important}
+.banner{height:auto!important;max-height:none!important;margin:10px 0 14px!important;border-radius:0!important;overflow:hidden!important}
+.banner img{display:block;width:100%!important;height:auto!important;max-height:300px;object-fit:contain!important}
+.shop-products{margin:8px 0 20px!important;padding:10px 0 14px!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important}
+.shop-products .shop-section-title{margin:0 8px 10px!important}
+#products .products{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;gap:10px!important;padding:4px 10px 14px!important;scroll-snap-type:x mandatory!important;scrollbar-width:thin!important;-webkit-overflow-scrolling:touch!important}
+#products .product{flex:0 0 43%!important;max-width:230px!important;min-width:0!important;scroll-snap-align:start!important;border:1px solid #e8ecf2!important;border-radius:11px!important;overflow:hidden!important}
+#products .product-art{height:clamp(125px,38vw,190px)!important;background:#f7f8fa!important}
+#products .product-art img{width:100%!important;height:100%!important;object-fit:contain!important;padding:6px!important}
+#products .product-info{padding:8px!important}
+#products .product-info h3{font-size:11px!important;min-height:30px!important}
+#products .product-description{font-size:9px!important}
+#products .price{font-size:14px!important}
+#products .product-actions{grid-template-columns:1fr!important;gap:4px!important}
+#products .product-actions button{min-height:33px!important;font-size:9px!important}
+@keyframes moColorFlow{0%{background-position:0% 50%}100%{background-position:250% 50%}}
+@keyframes moShine{0%{left:-45%}65%,100%{left:130%}}
+@media(min-width:760px){#products .product{flex-basis:22%!important}.shop-categories .categories{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media(prefers-reduced-motion:reduce){.mo-trust-strip,.mo-market-ribbon{animation:none!important}.shop-section-title:after{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -1408,44 +1463,39 @@ footer p,footer a{font-size:13px!important}
 </header>
 <main id="home">
   <section class="mo-ad-slot" data-ad-slot="wide-banner" aria-label="Special advertisement banners"></section>
-  <section class="ad-carousel" id="adCarousel" aria-label="Featured product advertisements">
-
-  <form class="search" id="searchForm">
+<form class="search" id="searchForm">
    <input id="searchInput" type="search" placeholder="Search products..." aria-label="Search products">
    <button class="camera-search-icon" type="button" aria-label="Camera">📷</button>
    <button class="search-submit" type="submit" aria-label="Search">Search</button>
   </form>
-  <div class="ad-carousel-track" id="adCarouselTrack"><div class="ad-slide ad-empty">Discover products from M.Onais</div></div>
-  <button class="ad-arrow ad-prev" type="button" aria-label="Previous product" id="adPrev">‹</button>
-  <button class="ad-arrow ad-next" type="button" aria-label="Next product" id="adNext">›</button>
-  <div class="ad-dots" id="adDots"></div>
- </section>
-<section class="mo-market-ribbon" aria-label="M.Onais special offers"><button type="button" class="mo-offer-launch" id="moOfferOpen"><span class="gift">🎁</span><span><b>HOT OFFERS</b><small>Tap to explore</small></span></button><div class="mo-offer-rail" id="moOfferRail"><div class="mo-offer-empty">🎁 <span><b>Special Offers</b><small>Loading offers...</small></span></div></div></section>
-<section class="shop-categories" id="categories" aria-label="Featured product advertisements">
-  <div class="shop-section-title">
-   <div><span class="eyebrow">DISCOVER M.ONAIS</span><h2>Shop All by Category</h2><p>Find what you need from our eight departments.</p></div>
-   <button class="btn view-all-cta" id="viewAllButton" type="button">View All</button>
-  </div>
-  <div class="categories" id="categoryGrid"></div>
- </section>
-<section class="shop-products" id="products">
-  <div class="shop-section-title product-section-title">
-   <div><span class="eyebrow">PICKS FROM OUR STORE</span><h2 id="productHeading">Featured Products</h2><p id="productSubheading">Explore our product collection.</p></div>
-   <span class="just-for-you">JUST FOR YOU</span>
-  </div>
-  <div class="products" id="productGrid"></div>
- </section>
-<section class="banner">
-  <img src="1797919590092.jpg" alt="M.Onais Online Autos and Mega Mart" fetchpriority="high" decoding="async">
-
-  
- </section>
 <section class="mo-trust-strip" aria-label="Shopping services">
 <button type="button" data-mo-service data-title="Safe Shopping" data-body="M.Onais shares product details and confirms price and availability with you before an order is finalized."><span class="mo-trust-icon">✓</span><span><b>Safe Shopping</b><small>Clear product details</small></span></button>
 <button type="button" data-mo-service data-title="Delivery Options" data-body="Delivery availability, charges and estimated timing are confirmed with M.Onais when you place an order."><span class="mo-trust-icon">🚚</span><span><b>Delivery Options</b><small>Confirm when ordering</small></span></button>
 <button type="button" data-mo-service data-title="WhatsApp Orders" data-body="Contact M.Onais to ask about products, availability and placing an order."><span class="mo-trust-icon">💬</span><span><b>WhatsApp Orders</b><small>Direct contact</small></span></button>
 <button type="button" data-mo-service data-title="Returns & Support" data-body="Please contact M.Onais before ordering to confirm the applicable return and support conditions for your item."><span class="mo-trust-icon">↩</span><span><b>Returns & Support</b><small>Ask before ordering</small></span></button></section>
-<section class="mo-ad-slot" data-ad-slot="flash-sale" aria-label="Flash Sale advertisements"></section><section class="mo-ad-slot" data-ad-slot="daily-choice" aria-label="Daily Choice advertisements"></section>
+<section class="mo-ad-slot" data-ad-slot="flash-sale" aria-label="Flash Sale advertisements"></section>
+<section class="mo-ad-slot" data-ad-slot="daily-choice" aria-label="Daily Choice advertisements"></section>
+<section class="shop-categories" id="categories" aria-label="Featured product advertisements">
+  <div class="shop-section-title">
+   <div><span class="eyebrow">DISCOVER M.ONAIS</span><h2>All Shop Category</h2><p>Choose a category to see all its products.</p></div>
+   <button class="btn view-all-cta" id="viewAllButton" type="button">View All</button>
+  </div>
+  <div class="categories" id="categoryGrid"></div>
+ </section>
+<section class="mo-market-ribbon" aria-label="M.Onais special offers"><button type="button" class="mo-offer-launch" id="moOfferOpen"><span class="gift">🎁</span><span><b>HOT OFFERS</b><small>Tap to explore</small></span></button><div class="mo-offer-rail" id="moOfferRail"><div class="mo-offer-empty">🎁 <span><b>Special Offers</b><small>Loading offers...</small></span></div></div></section>
+<section class="banner">
+  <img src="1797919590092.jpg" alt="M.Onais Online Autos and Mega Mart" fetchpriority="high" decoding="async">
+
+  
+ </section>
+<section class="shop-products" id="products">
+  <div class="shop-section-title product-section-title">
+   <div><span class="eyebrow">M.ONAIS COLLECTION</span><h2 id="productHeading">Choose Your Product</h2><p id="productSubheading">Swipe to explore all products.</p></div>
+   <span class="just-for-you">JUST FOR YOU</span>
+  </div>
+  <div class="products" id="productGrid"></div>
+ </section>
+
 <section class="benefits">
   <div class="benefit"><span class="ico">✓</span><div><b>Quality Focus</b><small>Clear product details</small></div></div>
   <div class="benefit"><span class="ico">🚚</span><div><b>Delivery Options</b><small>Confirm when ordering</small></div></div>
