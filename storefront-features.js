@@ -15,8 +15,7 @@ function allOffers(){const l=$("moOffersList"),list=ads.filter(a=>["top-offer","
 function render(){
  const top=ads.filter(a=>a.placement==="top-offer"),rail=$("moOfferRail");
  if(rail){if(!top.length)rail.innerHTML='<div class="mo-offer-empty">🎁 <span><b>Special Offers</b><small>New offers will appear here</small></span></div>';else{const a=top[offerIndex%top.length];rail.innerHTML=card(a,true);rail.querySelector("button").onclick=()=>detail(a);}}
- const wide=ads.filter(a=>a.placement==="wide-banner");
- const hero=wide.length?wide:top;
+ const hero=ads;
  const host=$('[data-ad-slot="wide-banner"]');
  if(host){
   host.innerHTML=hero.map((a,i)=>'<button class="mo-wide-ad '+(i===wideIndex?'mo-wide-ad-active':'')+'" type="button" data-wide-id="'+esc(a.id)+'">'+(img(a)?'<img src="'+esc(img(a))+'" alt="'+esc(a.title||"Advertisement")+'" loading="'+(i===wideIndex?'eager':'lazy')+'">':'<span>'+esc(a.title||"Special offer")+'</span>')+'</button>').join("")+(hero.length>1?'<div class="mo-ad-dots">'+hero.map((a,i)=>'<button type="button" class="mo-ad-dot '+(i===wideIndex?'active':'')+'" data-wide-dot="'+i+'" aria-label="Show advertisement '+(i+1)+'"></button>').join("")+'</div>':'');
@@ -26,8 +25,7 @@ function render(){
  ["flash-sale","daily-choice"].forEach(slot=>{const box=$('[data-ad-slot="'+slot+'"]');if(!box)return;const list=ads.filter(a=>a.placement===slot);box.innerHTML=list.map(a=>'<button class="mo-wide-ad mo-wide-ad-active" type="button" data-wide-id="'+esc(a.id)+'">'+(img(a)?'<img src="'+esc(img(a))+'" alt="'+esc(a.title||"Advertisement")+'" loading="lazy">':'<span>'+esc(a.title||"Special offer")+'</span>')+'</button>').join("");box.querySelectorAll("[data-wide-id]").forEach(b=>b.onclick=()=>{const a=list.find(x=>x.id===b.dataset.wideId);if(a)target(a);});});
 }
 function showWide(index){
- const wide=ads.filter(a=>a.placement==="wide-banner");
- const hero=wide.length?wide:ads.filter(a=>a.placement==="top-offer");
+ const hero=ads;
  if(!hero.length)return;
  wideIndex=(index+hero.length)%hero.length;
  const host=$('[data-ad-slot="wide-banner"]');
