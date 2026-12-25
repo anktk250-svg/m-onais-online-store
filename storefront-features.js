@@ -16,7 +16,7 @@ function render(){
  const top=ads.filter(a=>a.placement==="top-offer");
  const rail=$("moOfferRail");
  if(rail){
-  rail.innerHTML=top.length?top.map(a=>card(a,true)).join(""):'';
+  rail.innerHTML=top.length?top.map(a=>card(a,true)).join(""):'<div class="mo-led-empty">M.ONAIS SPECIAL OFFERS<small>آفرز یہاں دکھائی دیں گی</small></div>';
   rail.querySelectorAll("[data-ad-id]").forEach(b=>b.onclick=()=>{const a=top.find(x=>x.id===b.dataset.adId);if(a)detail(a);});
  }
  const hero=ads.filter(a=>a.placement==="wide-banner"&&!!img(a));
