@@ -590,7 +590,7 @@ button{min-height:52px!important;padding:12px 19px!important;font-size:16px!impo
 </style></head><body>
 <header><h2>M.Onais Admin Panel</h2><p>Online Autos & Mega Mart · Private Shop Management</p></header>
 <div class="container"><div class="card" id="loginBox"><h3>Admin Login</h3><input id="email" type="email" placeholder="Admin Email" autocomplete="username"><input id="password" type="password" placeholder="Password" autocomplete="current-password"><button onclick="login()">Login</button><p id="loginMessage"></p></div>
-<div id="dashboard" class="hidden"><div id="adminQuickNav" class="admin-quick-nav" aria-label="ایڈمن کے اہم حصے"><a href="#moAdsAdminCard" class="admin-nav-ad" onclick="event.preventDefault();const p=document.getElementById('moAdsAdminCard');p.hidden=!p.hidden;if(!p.hidden)p.scrollIntoView({behavior:'smooth',block:'start'});">📢 اشتہارات</a><a href="#productForm" onclick="event.preventDefault();const p=document.getElementById('productForm').closest('details');p.open=!p.open;if(p.open)p.scrollIntoView({behavior:'smooth',block:'start'});">＋ نیا سامان</a><a href="#productList" onclick="event.preventDefault();const p=document.getElementById('productList').closest('details');p.open=!p.open;if(p.open)p.scrollIntoView({behavior:'smooth',block:'start'});">📦 اسٹاک</a><a href="#salesList" onclick="event.preventDefault();const p=document.getElementById('salesList').closest('details');p.open=!p.open;if(p.open)p.scrollIntoView({behavior:'smooth',block:'start'});">🧾 فروخت</a></div>
+<div id="dashboard" class="hidden"><div id="adminQuickNav" class="admin-quick-nav" aria-label="ایڈمن کے اہم حصے"><a href="#moAdsAdminCard" class="admin-nav-ad" onclick="event.preventDefault();window.toggleAdminSection('ads');">📢 اشتہارات</a><a href="#productForm" onclick="event.preventDefault();window.toggleAdminSection('product');">＋ نیا سامان</a><a href="#productList" onclick="event.preventDefault();window.toggleAdminSection('stock');">📦 اسٹاک</a><a href="#salesList" onclick="event.preventDefault();window.toggleAdminSection('sales');">🧾 فروخت</a></div>
 <div class="card"><h3>دکان کا نجی خلاصہ</h3><div class="stats"><div class="stat">موجودہ اسٹاک کی خریداری مالیت<strong id="stockCost">Rs. 0</strong></div><div class="stat">موجودہ اسٹاک کی فروخت مالیت<strong id="stockSaleValue">Rs. 0</strong></div><div class="stat">کل موجودہ مقدار<strong id="stockUnits">0</strong></div><div class="stat">درج شدہ فروخت<strong id="salesTotal">Rs. 0</strong></div></div><p class="muted">یہ مالی معلومات صرف ایڈمن اکاؤنٹ کے نجی inventory اور sales ریکارڈ سے آتی ہیں۔</p></div>
 <details class="card admin-panel product-entry"><summary id="formTitle">＋ نیا سامان شامل کریں</summary><form id="productForm">
 <label>سامان کا نام</label><input id="productName" required placeholder="Product Name">
@@ -683,4 +683,41 @@ async function recordSale(id,raw){const qty=Number(raw);if(!Number.isInteger(qty
 async function removeProduct(id){if(!confirm("پروڈکٹ اور اس کا نجی اسٹاک حذف کریں؟ فروخت کا پرانا ریکارڈ برقرار رہے گا۔"))return;try{await deleteDoc(doc(db,"products",id));await deleteDoc(doc(db,"inventory",id));await refreshAll();}catch(e){alert("حذف نہیں ہوا: "+e.message);}}
 window.resetForm=()=>{editingId=null;$("productForm").reset();$("imageFile").value="";$("icon").value="📦";$("formTitle").textContent="نیا سامان شامل کریں";$("quantityLabel").textContent="ابتدائی مقدار";$("saveButton").textContent="سامان محفوظ کریں";};
 </script><script type="module" src="admin-ads.js"></script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(err=>console.error("PWA setup:",err)));}</script>
+
+<script>
+/* Four dashboard tiles work as one exclusive accordion. */
+window.toggleAdminSection = function(which) {
+ const panels = {
+  ads: document.getElementById("moAdsAdminCard"),
+  product: document.getElementById("productForm")?.closest("details"),
+  stock: document.getElementById("productList")?.closest("details"),
+  sales: document.getElementById("salesList")?.closest("details")
+ };
+ const target = panels[which];
+ if (!target) return;
+ const wasOpen = which === "ads" ? !target.hidden : target.open;
+ Object.entries(panels).forEach(([key,panel]) => {
+  if (!panel) return;
+  if (key === "ads") panel.hidden = true;
+  else panel.open = false;
+ });
+ if (!wasOpen) {
+  if (which === "ads") target.hidden = false;
+  else target.open = true;
+  target.scrollIntoView({behavior:"smooth",block:"start"});
+ }
+};
+/* Also keep the three native detail panels mutually exclusive. */
+document.querySelectorAll("#dashboard > details.admin-panel").forEach(panel => {
+ panel.addEventListener("toggle", () => {
+  if (!panel.open) return;
+  document.querySelectorAll("#dashboard > details.admin-panel").forEach(other => {
+   if (other !== panel) other.open = false;
+  });
+  const ads = document.getElementById("moAdsAdminCard");
+  if (ads) ads.hidden = true;
+ });
+});
+</script>
+
 </body></html>
