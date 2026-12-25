@@ -408,19 +408,19 @@ html,body{width:100%!important;max-width:100%!important;overflow-x:hidden!import
 }
 
 
-/* Widen only the four top dashboard tiles; keep their height unchanged */
+/* Keep two tiles above and two below; widen each tile while preserving outer margins */
 @media(max-width:600px){
  #dashboard>.admin-quick-nav{
-  width:100%!important;
-  padding-left:2px!important;padding-right:2px!important;
-  column-gap:4px!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  padding-left:10px!important;padding-right:10px!important;
+  column-gap:12px!important;
  }
  #dashboard>.admin-quick-nav a{
   width:100%!important;max-width:none!important;
-  padding-left:4px!important;padding-right:4px!important;
+  transform:scaleX(1.06)!important;
+  transform-origin:center!important;
  }
 }
-
 </style></head><body>
 <header><h2>M.Onais Admin Panel</h2><p>Online Autos & Mega Mart · Private Shop Management</p></header>
 <div class="container"><div class="card" id="loginBox"><h3>Admin Login</h3><input id="email" type="email" placeholder="Admin Email" autocomplete="username"><input id="password" type="password" placeholder="Password" autocomplete="current-password"><button onclick="login()">Login</button><p id="loginMessage"></p></div>
