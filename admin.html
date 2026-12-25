@@ -280,6 +280,65 @@ html,body{width:100%!important;max-width:100%!important;overflow-x:hidden!import
  .stat strong{font-size:20px!important}
 }
 
+
+/* Screen-fit dashboard: allocate the actual app viewport to the dashboard rows */
+@media(max-width:600px){
+ html,body{min-height:100%!important}
+ body{min-height:100svh!important}
+ .container{
+  width:100%!important;max-width:none!important;
+  min-height:calc(100svh - 92px)!important;
+  margin:0!important;padding:6px 4px 8px!important;
+ }
+ #dashboard{
+  display:grid!important;
+  width:100%!important;
+  height:calc(100svh - 112px)!important;
+  min-height:560px!important;
+  box-sizing:border-box!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:1.05fr 1.15fr .78fr .78fr .78fr 1.5fr 38px!important;
+  align-content:stretch!important;
+  gap:7px!important;
+ }
+ #dashboard>.admin-quick-nav,
+ #dashboard>.card:first-of-type,
+ #dashboard>details.admin-panel,
+ #dashboard>#moAdsAdminCard,
+ #dashboard>button.danger{
+  width:100%!important;min-width:0!important;
+  min-height:0!important;height:100%!important;
+  margin:0!important;box-sizing:border-box!important;
+ }
+ #dashboard>.admin-quick-nav{align-self:stretch!important}
+ #dashboard>.admin-quick-nav a{min-height:54px!important;font-size:16px!important}
+ #dashboard>.card:first-of-type{
+  display:flex!important;flex-direction:column!important;
+  justify-content:space-around!important;padding:9px!important;
+ }
+ #dashboard>.card:first-of-type .stats{flex:1!important;align-content:space-around!important}
+ #dashboard>details.admin-panel{
+  display:flex!important;flex-direction:column!important;
+  justify-content:center!important;padding:7px!important;
+ }
+ #dashboard>details.admin-panel>summary{
+  flex:1!important;min-height:58px!important;
+  display:flex!important;align-items:center!important;
+  font-size:16px!important;font-weight:1000!important;
+ }
+ #dashboard>#moAdsAdminCard{
+  overflow:auto!important;padding:9px!important;
+ }
+ #dashboard>button.danger{
+  justify-self:end!important;align-self:stretch!important;
+  width:76px!important;min-height:38px!important;
+ }
+ #dashboard>details.admin-panel[open]{
+  height:auto!important;min-height:max-content!important;
+  overflow:visible!important;
+ }
+}
+
 </style></head><body>
 <header><h2>M.Onais Admin Panel</h2><p>Online Autos & Mega Mart · Private Shop Management</p></header>
 <div class="container"><div class="card" id="loginBox"><h3>Admin Login</h3><input id="email" type="email" placeholder="Admin Email" autocomplete="username"><input id="password" type="password" placeholder="Password" autocomplete="current-password"><button onclick="login()">Login</button><p id="loginMessage"></p></div>
