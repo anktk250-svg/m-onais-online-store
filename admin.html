@@ -67,10 +67,22 @@ small,.muted{font-size:12px!important;font-weight:700!important;line-height:1.8!
 
 
 .mo-admin-ad{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #e4eaf2;flex-wrap:wrap}.mo-admin-ad>img{width:76px;height:58px;object-fit:cover;border-radius:8px}.mo-admin-ad-copy{flex:1;min-width:120px}.mo-admin-ad-copy b,.mo-admin-ad-copy small{display:block}.mo-admin-ad-copy small{font-size:11px;color:#64748b}.mo-admin-ad-actions{display:flex;gap:5px;flex-wrap:wrap}.mo-admin-ad-actions button{min-height:32px!important;padding:5px 8px!important;font-size:11px!important}#moAdsAdminCard[hidden]{display:none!important}
+
+/* M.Onais dashboard navigation and advertisement controls */
+.admin-quick-nav{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:10px;margin:0 0 12px;background:#071a35;border:1px solid #193b62;border-radius:12px;box-shadow:0 5px 16px #071a3522}
+.admin-quick-nav a{display:flex;align-items:center;justify-content:center;min-height:42px;padding:7px 5px;border-radius:8px;background:#fff;color:#071a35;text-align:center;text-decoration:none;font-size:12px;font-weight:900}
+.admin-quick-nav a.admin-nav-ad{background:linear-gradient(135deg,#ffe28a,#f4bd28);color:#071a35}
+#moAdsAdminCard{border:2px solid #e7b52b!important;background:linear-gradient(180deg,#fffdf5,#fff)!important;scroll-margin-top:76px}
+#moAdsAdminCard>h3{display:flex;align-items:center;gap:7px;color:#071a35!important}
+#moAdsAdminCard>h3:before{content:"📢";font-size:20px}
+#moAdsAdminCard form{padding:12px;background:#f7f9fc;border:1px solid #e1e8f1;border-radius:10px}
+#moAdsAdminCard h4{color:#12365e;font-weight:900}
+#productForm,#productList,#salesList{scroll-margin-top:76px}
+@media(max-width:520px){.admin-quick-nav{gap:5px;padding:7px}.admin-quick-nav a{font-size:10px;min-height:40px;padding:5px 2px}}
 </style></head><body>
 <header><h2>M.Onais Admin Panel</h2><p>Online Autos & Mega Mart · Private Shop Management</p></header>
 <div class="container"><div class="card" id="loginBox"><h3>Admin Login</h3><input id="email" type="email" placeholder="Admin Email" autocomplete="username"><input id="password" type="password" placeholder="Password" autocomplete="current-password"><button onclick="login()">Login</button><p id="loginMessage"></p></div>
-<div id="dashboard" class="hidden">
+<div id="dashboard" class="hidden"><div id="adminQuickNav" class="admin-quick-nav" aria-label="ایڈمن کے اہم حصے"><a href="#moAdsAdminCard" class="admin-nav-ad">📢 اشتہارات</a><a href="#productForm">＋ نیا سامان</a><a href="#productList">📦 اسٹاک</a><a href="#salesList">🧾 فروخت</a></div>
 <div class="card"><h3>دکان کا نجی خلاصہ</h3><div class="stats"><div class="stat">موجودہ اسٹاک کی خریداری مالیت<strong id="stockCost">Rs. 0</strong></div><div class="stat">موجودہ اسٹاک کی فروخت مالیت<strong id="stockSaleValue">Rs. 0</strong></div><div class="stat">کل موجودہ مقدار<strong id="stockUnits">0</strong></div><div class="stat">درج شدہ فروخت<strong id="salesTotal">Rs. 0</strong></div></div><p class="muted">یہ مالی معلومات صرف ایڈمن اکاؤنٹ کے نجی inventory اور sales ریکارڈ سے آتی ہیں۔</p></div>
 <div class="card"><h3 id="formTitle">نیا سامان شامل کریں</h3><form id="productForm">
 <label>سامان کا نام</label><input id="productName" required placeholder="Product Name">
