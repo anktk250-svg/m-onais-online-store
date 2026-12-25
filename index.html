@@ -1441,6 +1441,60 @@ footer p,footer a{font-size:13px!important}
 @media(min-width:760px){#products .product{flex-basis:22%!important}.shop-categories .categories{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
 @media(prefers-reduced-motion:reduce){.mo-trust-strip,.mo-market-ribbon{animation:none!important}.shop-section-title:after{animation:none!important}}
 
+
+/* Exact reference layout refinement: three category tiles per row and swipeable product rail */
+#home>[data-ad-slot="wide-banner"]{margin:0 0 7px!important}
+#home>[data-ad-slot="wide-banner"] .mo-wide-ad img{height:clamp(210px,48vw,390px)!important;object-fit:contain!important;background:#fff!important}
+#searchForm{margin:6px 0 8px!important;height:39px!important}
+.mo-trust-strip{margin:0 0 8px!important;min-height:64px!important}
+.mo-ad-slot[data-ad-slot="flash-sale"],.mo-ad-slot[data-ad-slot="daily-choice"]{margin:7px 0!important}
+.mo-ad-slot[data-ad-slot="flash-sale"] .mo-wide-ad img,.mo-ad-slot[data-ad-slot="daily-choice"] .mo-wide-ad img{height:clamp(115px,30vw,245px)!important;max-height:none!important;min-height:0!important;object-fit:contain!important;background:#fff!important}
+.shop-categories{margin:7px 0 6px!important;padding:9px 7px!important}
+.shop-categories .shop-section-title{min-height:44px!important;margin:0 0 8px!important;padding:5px 8px!important}
+.shop-categories .shop-section-title h2{font-family:Georgia,serif!important;font-size:clamp(20px,4vw,27px)!important;font-weight:800!important;color:#111!important}
+.shop-categories .shop-section-title p{font-size:10px!important}
+.shop-categories .view-all-cta{font-family:Georgia,serif!important;font-size:clamp(16px,3vw,23px)!important;font-weight:800!important;color:#111!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:4px 5px!important}
+.shop-categories .categories{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px!important}
+.shop-categories .category{display:flex!important;flex-direction:column!important;min-width:0!important;min-height:0!important;padding:4px!important;border:1px solid #e8c95b!important;border-radius:8px!important;background:linear-gradient(145deg,#fff,#fff9e8)!important;box-shadow:none!important}
+.shop-categories .category-photo{width:100%!important;height:clamp(82px,25vw,155px)!important;min-height:0!important;aspect-ratio:auto!important;margin:0 auto 4px!important;padding:0!important;border:0!important;border-radius:6px!important;background:#fff!important}
+.shop-categories .category-photo img{width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;padding:0!important;border-radius:6px!important;animation:none!important;transform:none!important}
+.shop-categories .category-photo:after{display:none!important}
+.shop-categories .category-body{display:block!important;min-height:0!important;padding:0!important;text-align:center!important}
+.shop-categories .category strong{display:block!important;min-height:24px!important;font-size:clamp(8px,1.8vw,12px)!important;line-height:1.2!important;color:#10233f!important}
+.shop-categories .category .small-count{display:block!important;font-size:8px!important;margin:2px 0 0!important}
+.shop-categories .category-tag,.shop-categories .category-arrow{display:none!important}
+.shop-categories .category:hover,.shop-categories .category.selected{transform:none!important;border-color:#e8ad16!important;background:#fff8df!important}
+.mo-market-ribbon{margin:7px 0 9px!important;padding:8px!important;border-radius:0 0 12px 12px!important;background:linear-gradient(100deg,#087d55,#12a66a,#0c8b79,#16a66a,#087d55)!important;background-size:260% 100%!important;animation:moColorFlow 8s linear infinite!important}
+.mo-offer-launch{flex-basis:108px!important;min-height:48px!important;background:linear-gradient(135deg,#fff,#d8ffdf)!important;color:#08734d!important;border:1px solid #b5efca!important}
+.mo-offer-launch .gift{font-size:22px!important}
+.mo-offer-launch b{font-size:11px!important}
+.mo-offer-card{background:#ffffff20!important}
+.mo-offer-copy b,.mo-offer-copy small{color:#fff!important}
+.banner{margin:7px 0 8px!important}
+.banner img{width:100%!important;height:auto!important;max-height:none!important;object-fit:contain!important}
+.shop-products{margin:5px 0 16px!important;padding:7px 0 12px!important}
+.shop-products .shop-section-title{margin:0 8px 7px!important;background:#fff!important}
+.shop-products .shop-section-title h2{font-family:Georgia,serif!important;font-size:clamp(21px,4vw,29px)!important;color:#111!important;text-align:center!important}
+.shop-products .shop-section-title p,.shop-products .just-for-you{display:none!important}
+#products .products{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;gap:8px!important;padding:4px 9px 12px!important;scroll-snap-type:x mandatory!important;scrollbar-width:thin!important;-webkit-overflow-scrolling:touch!important}
+#products .product{flex:0 0 44%!important;width:44%!important;max-width:245px!important;min-width:0!important;scroll-snap-align:start!important}
+#products .product-art{height:clamp(125px,38vw,205px)!important}
+#products .product-info{padding:8px!important}
+#products .product-info h3{font-size:11px!important;min-height:30px!important}
+#products .product-description{font-size:9px!important}
+#products .price{font-size:14px!important}
+#products .product-actions{grid-template-columns:1fr!important}
+#products .product-actions button{min-height:34px!important;font-size:9px!important}
+@media(min-width:760px){
+ .shop-categories .categories{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ #products .product{flex-basis:24%!important;width:24%!important}
+}
+@media(max-width:390px){
+ .shop-categories .category-photo{height:clamp(72px,23vw,100px)!important}
+ .shop-categories .category strong{font-size:8px!important}
+ #products .product{flex-basis:48%!important;width:48%!important}
+}
+
 </style>
 </head>
 <body>
@@ -1482,7 +1536,7 @@ footer p,footer a{font-size:13px!important}
   </div>
   <div class="categories" id="categoryGrid"></div>
  </section>
-<section class="mo-market-ribbon" aria-label="M.Onais special offers"><button type="button" class="mo-offer-launch" id="moOfferOpen"><span class="gift">🎁</span><span><b>HOT OFFERS</b><small>Tap to explore</small></span></button><div class="mo-offer-rail" id="moOfferRail"><div class="mo-offer-empty">🎁 <span><b>Special Offers</b><small>Loading offers...</small></span></div></div></section>
+<section class="mo-market-ribbon" aria-label="M.Onais special offers"><button type="button" class="mo-offer-launch" id="moOfferOpen"><span class="gift">🛍️</span><span><b>COLLECT ALL</b><small>Tap to explore</small></span></button><div class="mo-offer-rail" id="moOfferRail"><div class="mo-offer-empty">🎁 <span><b>Special Offers</b><small>Loading offers...</small></span></div></div></section>
 <section class="banner">
   <img src="1797919590092.jpg" alt="M.Onais Online Autos and Mega Mart" fetchpriority="high" decoding="async">
 
