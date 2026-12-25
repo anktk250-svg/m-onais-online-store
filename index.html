@@ -104,6 +104,24 @@
  .mo-offer-card img{width:60px;height:60px;flex-basis:60px}
 }
 
+
+/* Exact requested layout: WhatsApp left, Collect All right, on one line */
+.mo-market-ribbon{display:flex;flex-direction:column;gap:7px;min-height:0;padding:9px;border-radius:10px;overflow:hidden}
+.mo-action-row{display:flex;flex-direction:row;align-items:stretch;justify-content:space-between;gap:9px;width:100%}
+.mo-whatsapp-ribbon,.mo-offer-launch{display:flex;flex:1 1 50%;width:50%;min-width:0;min-height:58px;align-items:center;justify-content:center;flex-direction:row;gap:9px;padding:8px 10px;border-radius:9px;font-size:clamp(13px,3.2vw,16px);font-weight:900;white-space:nowrap}
+.mo-whatsapp-ribbon{border:1px solid #b8f1d0;background:linear-gradient(135deg,#fff,#e3fff0);color:#087b48}
+.mo-whatsapp-ribbon .wa-icon{font-size:clamp(24px,6vw,30px)}
+.mo-offer-launch{border:1px solid #ffe7a0;background:linear-gradient(135deg,#fff7d6,#ffd45b);color:#573900;text-align:center}
+.mo-offer-launch .gift{font-size:clamp(22px,5.5vw,28px)}
+.mo-offer-launch .arrow{font-size:18px}
+.mo-offer-launch b,.mo-whatsapp-ribbon b{font-size:clamp(12px,3vw,15px)}
+.mo-offer-rail{width:100%;min-height:0;justify-content:flex-start}
+.mo-offer-empty{font-size:14px}
+.mo-offer-empty b{font-size:11px}
+.mo-offer-empty small{font-size:9px}
+.mo-offer-card{flex:0 0 190px;max-width:190px}
+@media(max-width:420px){.mo-market-ribbon{padding:7px}.mo-action-row{gap:7px}.mo-whatsapp-ribbon,.mo-offer-launch{min-height:54px;padding:6px;gap:6px}.mo-offer-rail:empty{display:none}}
+
 </style>
 </head>
 <body>
@@ -117,7 +135,7 @@
 <button type="button" data-mo-service data-title="Returns & Support" data-body="Please contact M.Onais before ordering to confirm the applicable return and support conditions for your item."><span class="mo-trust-icon">↩</span><span><b>Returns & Support</b><small>Ask before ordering</small></span></button></section>
 <section class="mo-ad-slot" data-ad-slot="flash-sale" aria-label="Flash Sale advertisements"></section><section class="mo-ad-slot" data-ad-slot="daily-choice" aria-label="Daily Choice advertisements"></section>
 <section class="shop-categories" id="categories" aria-label="All shop categories"><div class="shop-section-title"><div><span class="eyebrow">DISCOVER M.ONAIS</span><h2>All Shop Category</h2><p>Choose a category to see all its products.</p></div><button class="btn view-all-cta" id="viewAllButton" type="button">View All</button></div><div class="categories" id="categoryGrid"></div></section>
-<section class="mo-market-ribbon" aria-label="M.Onais special offers"><button type="button" class="mo-offer-launch" id="moOfferOpen"><span class="gift">🎁</span><span><b>COLLECT ALL</b><small>Tap to explore</small></span></button><button type="button" class="mo-whatsapp-ribbon" id="moWhatsappRibbon"><span class="wa-icon">🟢</span><span>WhatsApp</span></button><div class="mo-offer-rail" id="moOfferRail"><div class="mo-offer-empty">🎁 <span><b>Special Offers</b><small>Loading offers...</small></span></div></div></section>
+<section class="mo-market-ribbon" aria-label="WhatsApp and Collect All"><div class="mo-action-row"><button type="button" class="mo-whatsapp-ribbon" id="moWhatsappRibbon"><span class="wa-icon">🟢</span><b>WhatsApp</b></button><button type="button" class="mo-offer-launch" id="moOfferOpen"><span class="gift">🎁</span><b>COLLECT ALL</b><span class="arrow">←</span></button></div><div class="mo-offer-rail" id="moOfferRail"><div class="mo-offer-empty">🎁 <span><b>Special Offers</b><small>Tap Collect All to explore offers</small></span></div></div></section>
 <nav class="navbar" aria-label="Shop categories"><div class="navinner"><a href="#home" class="active">⌂ Home</a><a href="#products" data-cat="Motorcycle Spare Parts">🏍 Motorcycle</a><a href="#products" data-cat="Bicycle Spare Parts">🚲 Bicycle</a><a href="#products" data-cat="Electrical Items">⚡ Electrical</a><a href="#products" data-cat="Tools & Accessories">🛠 Tools</a><a href="#products" data-cat="Kitchen Products">🍳 Kitchen</a><a href="#products" data-cat="General Products">🛍 General</a><a href="#products" data-cat="All">View All</a></div></nav>
 <section class="banner"><img src="1797919590092.jpg" alt="M.Onais Online Autos and Mega Mart" fetchpriority="high" decoding="async"></section>
 <section class="brand-benefits" aria-label="M.Onais service benefits"><div class="benefit"><span class="ico">🏅</span><div><b>100% Genuine</b><small>Products</small></div></div><div class="benefit"><span class="ico">🚚</span><div><b>Fast & Reliable</b><small>Delivery</small></div></div><div class="benefit"><span class="ico">🤝</span><div><b>Trusted by</b><small>Thousands</small></div></div><div class="benefit"><span class="ico">🎧</span><div><b>Customer</b><small>Support</small></div></div></section>
