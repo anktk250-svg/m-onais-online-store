@@ -171,6 +171,25 @@ html,body{width:100%!important;max-width:100%!important;overflow-x:hidden!import
  .card{width:100%!important;border-radius:11px!important}
 }
 
+
+/* Fill the phone's vertical screen area; share spare height across dashboard sections */
+@media(max-width:600px){
+ #dashboard{
+  min-height:calc(100vh - 145px)!important;
+  min-height:calc(100dvh - 145px)!important;
+  display:flex!important;flex-direction:column!important;
+  justify-content:space-between!important;gap:12px!important;
+  padding-bottom:8px!important;
+ }
+ #dashboard>.card,#dashboard>details{
+  flex:1 0 auto!important;
+  margin-bottom:0!important;
+ }
+ #dashboard>.card:first-of-type{min-height:190px!important}
+ #dashboard>details.admin-panel{min-height:105px!important}
+ #dashboard>#moAdsAdminCard{min-height:255px!important}
+}
+
 </style></head><body>
 <header><h2>M.Onais Admin Panel</h2><p>Online Autos & Mega Mart · Private Shop Management</p></header>
 <div class="container"><div class="card" id="loginBox"><h3>Admin Login</h3><input id="email" type="email" placeholder="Admin Email" autocomplete="username"><input id="password" type="password" placeholder="Password" autocomplete="current-password"><button onclick="login()">Login</button><p id="loginMessage"></p></div>
