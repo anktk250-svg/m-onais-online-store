@@ -544,6 +544,27 @@ button{min-height:52px!important;padding:12px 19px!important;font-size:16px!impo
  .actions button{min-height:44px!important;font-size:13px!important}
 }
 
+
+
+/* Make all admin-panel text bold and easy to read */
+#dashboard,#dashboard *{
+ font-weight:900!important;
+}
+#dashboard input,#dashboard select,#dashboard textarea{
+ font-weight:800!important;
+}
+#dashboard input::placeholder,#dashboard textarea::placeholder{
+ font-weight:800!important;
+ opacity:1!important;
+}
+#dashboard button,#dashboard .admin-quick-nav a,
+#dashboard summary,#dashboard label,
+#dashboard .stat,#dashboard .product-info,
+#dashboard .product-info strong,#dashboard .muted,
+#dashboard small,#dashboard h3,#dashboard h4{
+ font-weight:1000!important;
+}
+
 </style></head><body>
 <header><h2>M.Onais Admin Panel</h2><p>Online Autos & Mega Mart · Private Shop Management</p></header>
 <div class="container"><div class="card" id="loginBox"><h3>Admin Login</h3><input id="email" type="email" placeholder="Admin Email" autocomplete="username"><input id="password" type="password" placeholder="Password" autocomplete="current-password"><button onclick="login()">Login</button><p id="loginMessage"></p></div>
