@@ -30,9 +30,9 @@ function render(){
    track.querySelectorAll("[data-mo-hero-id]").forEach(b=>{const open=()=>{const a=hero.find(x=>x.id===b.dataset.moHeroId);if(a)target(a);};b.addEventListener("click",open);b.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open();}});});
    dots?.querySelectorAll("[data-mo-hero-dot]").forEach(b=>b.onclick=e=>{e.stopPropagation();showWide(Number(b.dataset.moHeroDot));});
   }else{
+   /* No separately uploaded wide banner: keep the existing product-based
+      featured carousel visible instead of replacing it with an empty state. */
    window.moAdsHeroReady=false;
-   track.innerHTML='<div class="ad-slide ad-empty is-active"><div><strong>M.Onais Featured Products</strong><p>Admin Panel میں "مکمل چوڑائی والا اشتہار" منتخب کر کے اپنی بینر تصاویر شامل کریں۔</p></div></div>';
-   if(dots)dots.innerHTML="";
   }
  }
  const flash=ads.filter(a=>a.placement==="flash-sale"&&!!img(a));
