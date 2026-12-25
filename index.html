@@ -30,6 +30,53 @@
 @media(min-width:700px){#adCarousel,#adCarouselTrack{min-height:330px}#adCarousel .ad-slide{min-height:330px;padding:25px 9%}.ad-slide-image{height:265px}#productGrid>.product{flex-basis:23%;width:23%}}
 @media(max-width:420px){#adCarousel,#adCarouselTrack{min-height:195px}#adCarousel .ad-slide{min-height:195px;padding:10px 12px 25px;gap:6px}.ad-slide-image{height:140px}.ad-slide-copy h2{font-size:16px}.ad-slide-copy p{font-size:9px}.shop-categories{padding-left:5px;padding-right:5px}#categoryGrid{gap:4px}.category-photo{height:clamp(72px,23vw,95px)}#productGrid>.product{flex-basis:48%;width:48%}.brand-benefits .benefit{flex-direction:column;gap:2px;text-align:center}.brand-benefits .ico{font-size:15px}.brand-benefits b{font-size:7px}.brand-benefits small{font-size:6px}.mo-offers-grid{grid-template-columns:1fr}.detail-layout{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.mo-market-ribbon{animation:none}}
+
+/* Readable marketplace sizing: tuned for Android phones */
+.shop-section-title h2{font-size:clamp(24px,5.4vw,32px)}
+.shop-section-title p,.eyebrow{font-size:11px}
+.category-body strong{font-size:clamp(11px,2.8vw,14px)}
+.small-count{font-size:9px}
+.mo-trust-strip{padding:9px 3px}
+.mo-trust-strip button{min-height:64px}
+.mo-trust-strip b{font-size:clamp(10px,2.5vw,13px)}
+.mo-trust-strip small{font-size:clamp(8px,2vw,10px)}
+.mo-trust-icon{font-size:22px}
+.navinner a{padding:14px 12px;font-size:clamp(11px,2.6vw,14px);gap:6px}
+.mo-market-ribbon{min-height:70px;padding:10px}
+.mo-offer-launch{flex-basis:118px;min-height:54px}
+.mo-offer-launch b,.mo-offer-copy b{font-size:11px}
+.mo-offer-launch small,.mo-offer-copy small{font-size:9px}
+#productGrid>.product{flex-basis:48%;width:48%}
+.product-art{height:clamp(145px,43vw,220px)}
+.product-info h3{font-size:13px;min-height:34px}
+.product-info .type{font-size:9px}
+.product-description{font-size:10px}
+.price{font-size:15px}
+.btn{font-size:10px;padding:10px 7px}
+#productSubheading{font-size:11px}
+#adCarousel,#adCarouselTrack{min-height:clamp(230px,54vw,360px)}
+#adCarousel .ad-slide{min-height:clamp(230px,54vw,360px);padding:18px 5% 30px}
+.ad-slide-image{height:clamp(180px,42vw,300px)}
+.ad-slide-copy h2{font-size:clamp(20px,5.4vw,34px)}
+.ad-slide-copy p{font-size:clamp(12px,2.8vw,16px)}
+.ad-slide-price{font-size:19px}
+.ad-slide-cta{font-size:12px;padding:9px 13px}
+.mo-ad-slot .mo-wide-ad img{height:clamp(145px,38vw,260px);object-fit:contain}
+.mo-ad-slot[data-ad-slot="daily-choice"]{display:flex;gap:8px;overflow-x:auto;padding:7px 8px}
+.mo-ad-slot[data-ad-slot="daily-choice"] .mo-wide-ad{flex:0 0 42%;min-width:42%;border:1px solid #e8cf70;border-radius:9px;overflow:hidden}
+.mo-ad-slot[data-ad-slot="daily-choice"] .mo-wide-ad img{height:100px;object-fit:cover}
+.mo-ad-slot[data-ad-slot="daily-choice"] .mo-wide-ad span{display:block;padding:10px;font-size:12px;font-weight:800}
+@media(max-width:420px){
+ .shop-section-title h2{font-size:24px}
+ .category-photo{height:clamp(88px,27vw,112px)}
+ .brand-benefits b{font-size:9px}
+ .brand-benefits small{font-size:8px}
+ .navinner a{padding:13px 10px;font-size:11px}
+ .mo-bottom-nav button{font-size:10px;min-height:58px}
+ .mo-bottom-nav button span:first-child{font-size:23px}
+ #productGrid>.product{flex-basis:49%;width:49%}
+}
+
 </style>
 </head>
 <body>
