@@ -699,6 +699,72 @@ body{padding-bottom:100px!important}
   }
 }
 
+
+/* Mobile ribbon correction: prevent the buttons and center LED from being clipped. */
+@media(max-width:700px){
+  .mo-market-ribbon{
+    display:block!important;
+    height:auto!important;
+    min-height:78px!important;
+    margin:0!important;
+    padding:5px 0!important;
+    overflow:visible!important;
+    background:transparent!important;
+    border-radius:0!important;
+  }
+  .mo-market-ribbon .mo-action-row{
+    display:grid!important;
+    grid-template-columns:minmax(0,36%) minmax(0,28%) minmax(0,36%)!important;
+    grid-template-rows:70px!important;
+    align-items:stretch!important;
+    gap:0!important;
+    width:100%!important;
+    height:70px!important;
+    overflow:visible!important;
+  }
+  .mo-market-ribbon #moWhatsappRibbon,
+  .mo-market-ribbon #moCollectAll{
+    display:flex!important;
+    width:100%!important;
+    min-width:0!important;
+    height:70px!important;
+    min-height:70px!important;
+    max-height:70px!important;
+    margin:0!important;
+    padding:5px 3px!important;
+    border-radius:9px!important;
+    white-space:normal!important;
+    overflow:hidden!important;
+    font-size:clamp(11px,3.2vw,15px)!important;
+    font-weight:900!important;
+    line-height:1.15!important;
+    box-shadow:0 2px 7px #0002!important;
+  }
+  .mo-market-ribbon #moWhatsappRibbon{
+    grid-column:1!important;grid-row:1!important;
+    background:linear-gradient(135deg,#eafff2,#baf4d1)!important;
+    color:#087b48!important;border:2px solid #20b66a!important;
+  }
+  .mo-market-ribbon #moCollectAll{
+    grid-column:3!important;grid-row:1!important;
+    background:linear-gradient(135deg,#fff8d8,#ffe28a)!important;
+    color:#604500!important;border:2px solid #e6ad19!important;
+  }
+  .mo-market-ribbon #moWhatsappRibbon .wa-icon{
+    width:30px!important;height:30px!important;flex:0 0 30px!important;
+  }
+  .mo-market-ribbon #moCollectAll .gift{font-size:27px!important}
+  .mo-market-ribbon .mo-action-row:before{
+    content:""!important;display:block!important;
+    grid-column:2!important;grid-row:1!important;
+    width:100%!important;height:70px!important;
+    border-radius:8px!important;
+    background:linear-gradient(110deg,#00a86b,#f5d547,#14b8a6,#31c65b,#00a86b)!important;
+    background-size:300% 100%!important;
+    animation:moColorFlow 3s linear infinite!important;
+    box-shadow:inset 0 0 0 2px #ffffff80!important;
+  }
+}
 </style>
 </head>
 <body>
