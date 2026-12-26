@@ -726,5 +726,30 @@ if(banner){onSnapshot(doc(db,"siteSettings","brandBanner"),snapshot=>{
  if(banner.getAttribute("src")!==next)banner.src=next;
 },error=>console.warn("M.Onais banner settings could not be loaded:",error));}
 </script>
+
+<script>
+/* Increase visible text by 5% without scaling images, banners, or layout. */
+(function(){
+ const scaleText=root=>{
+  const nodes=[];
+  if(root.nodeType===1)nodes.push(root);
+  if(root.querySelectorAll)nodes.push(...root.querySelectorAll("*"));
+  nodes.forEach(el=>{
+   if(el.dataset.moTextScaled==="yes"||el.closest("svg,script,style"))return;
+   const hasText=[...el.childNodes].some(n=>n.nodeType===3&&n.nodeValue.trim());
+   const isControl=/^(INPUT|TEXTAREA|SELECT|BUTTON)$/i.test(el.tagName);
+   if(!hasText&&!isControl)return;
+   const size=parseFloat(getComputedStyle(el).fontSize);
+   if(Number.isFinite(size)&&size>0){
+    el.style.setProperty("font-size",(size*1.05)+"px","important");
+    el.dataset.moTextScaled="yes";
+   }
+  });
+ };
+ const start=()=>{scaleText(document.body);new MutationObserver(records=>records.forEach(r=>r.addedNodes.forEach(n=>{if(n.nodeType===1)scaleText(n);}))).observe(document.body,{childList:true,subtree:true});};
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});else start();
+})();
+</script>
+
 </body>
 </html>
