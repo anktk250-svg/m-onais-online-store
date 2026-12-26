@@ -203,6 +203,40 @@
 #adCarousel .ad-dots{display:none!important}
 #adCarousel .ad-slide{padding-bottom:0!important}
 
+
+
+/* Increase page elements vertically only; preserve widths, order, and text weight. */
+.search{padding-top:10px;padding-bottom:10px}
+.search input,.search-submit,.camera-search-icon{height:46px}
+#adCarousel .ad-slide-image img{max-height:420px}
+.mo-trust-strip button{min-height:76px}
+.mo-ad-slot .mo-wide-ad img{height:clamp(125px,34vw,250px)}
+#categoryGrid>.category{padding-top:7px;padding-bottom:7px}
+.category-photo{height:clamp(105px,31vw,165px)}
+.category-body{min-height:42px;padding-top:7px;padding-bottom:5px}
+.mo-market-ribbon{padding-top:12px;padding-bottom:12px}
+.mo-market-ribbon .mo-whatsapp-ribbon,.mo-market-ribbon .mo-offer-launch{min-height:68px}
+.mo-offer-rail{min-height:86px}
+.mo-offer-card{min-height:78px}
+.navinner a{padding-top:17px;padding-bottom:17px}
+.brand-benefits{padding-top:11px;padding-bottom:11px}
+.brand-benefits .benefit{padding-top:7px;padding-bottom:7px}
+.shop-products{padding-top:14px;padding-bottom:20px}
+#productGrid>.product{padding-bottom:4px}
+.product-art{height:clamp(175px,49vw,255px)}
+.product-info{padding-top:11px;padding-bottom:11px}
+.product-actions .btn{padding-top:13px;padding-bottom:13px}
+.mo-bottom-nav{padding-top:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+.mo-bottom-nav button{min-height:66px}
+.mo-sale-promo,.mo-sale-banner,.mo-sale-banner .mo-wide-ad img{min-height:clamp(270px,68vw,420px);height:clamp(270px,68vw,420px)}
+@media(max-width:520px){
+ .category-photo{height:clamp(105px,31vw,130px)}
+ .mo-market-ribbon .mo-whatsapp-ribbon,.mo-market-ribbon .mo-offer-launch{min-height:64px}
+ .navinner a{padding-top:16px;padding-bottom:16px}
+ .product-art{height:clamp(170px,49vw,225px)}
+ .mo-sale-promo,.mo-sale-banner,.mo-sale-banner .mo-wide-ad img{min-height:clamp(250px,70vw,320px);height:clamp(250px,70vw,320px)}
+ .mo-bottom-nav button{min-height:64px}
+}
 </style>
 </head>
 <body>
