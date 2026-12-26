@@ -603,6 +603,7 @@ button{min-height:52px!important;padding:12px 19px!important;font-size:16px!impo
 
 /* Four equal square dashboard buttons */
 #dashboard > #adminQuickNav{
+ display:none!important;
  display:grid!important;
  grid-template-columns:repeat(2,minmax(0,1fr))!important;
  gap:7px!important;padding:7px!important;
@@ -634,6 +635,8 @@ button{min-height:52px!important;padding:12px 19px!important;font-size:16px!impo
 
 /* Entire admin panel scaled down by another 20 percent */
 body{zoom:0.512!important}
+
+#dashboard > #adminQuickNav{display:none!important}
 </style></head><body>
 <header><h2>M.Onais Admin Panel</h2><p>Online Autos & Mega Mart · Private Shop Management</p></header>
 <div class="container"><div class="card" id="loginBox"><h3>Admin Login</h3><input id="email" type="email" placeholder="Admin Email" autocomplete="username"><input id="password" type="password" placeholder="Password" autocomplete="current-password"><button onclick="login()">Login</button><p id="loginMessage"></p></div>
