@@ -314,6 +314,28 @@
 .mo-market-ribbon #moCollectAll{margin-left:auto!important;font-weight:900!important;text-align:center!important}
 .mo-market-ribbon #moWhatsappRibbon b,.mo-market-ribbon #moCollectAll b{font-size:clamp(12px,3.2vw,15px)!important;font-weight:1000!important;letter-spacing:.25px!important}
 
+
+/* Requested refinement: lighter labels, slimmer button borders and clear WhatsApp brand mark. */
+.mo-market-ribbon #moWhatsappRibbon,
+.mo-market-ribbon #moCollectAll {
+  min-height:55px!important;
+  border-width:.5px!important;
+  font-weight:500!important;
+}
+.mo-market-ribbon #moWhatsappRibbon b,
+.mo-market-ribbon #moCollectAll b {
+  font-weight:500!important;
+  letter-spacing:0!important;
+}
+.mo-market-ribbon #moWhatsappRibbon .wa-icon {
+  display:block;width:29px;height:29px;flex:0 0 29px;
+}
+@media(max-width:420px) {
+  .mo-market-ribbon #moWhatsappRibbon,
+  .mo-market-ribbon #moCollectAll { min-height:51px!important; }
+  .mo-market-ribbon #moWhatsappRibbon .wa-icon { width:27px;height:27px;flex-basis:27px; }
+}
+
 </style>
 </head>
 <body>
@@ -336,7 +358,7 @@
 
 
 
-<section class="mo-market-ribbon" aria-label="WhatsApp and Collect All"><div class="mo-action-row"><button type="button" class="mo-whatsapp-ribbon" id="moWhatsappRibbon"><span class="wa-icon">🟢</span><b>WhatsApp</b></button><button type="button" class="mo-offer-launch" id="moCollectAll"><span class="gift">🛍️</span><b>COLLECT ALL</b></button></div></section>
+<section class="mo-market-ribbon" aria-label="WhatsApp and Collect All"><div class="mo-action-row"><button type="button" class="mo-whatsapp-ribbon" id="moWhatsappRibbon"><svg class="wa-icon" viewBox="0 0 32 32" role="img" aria-label="WhatsApp" xmlns="http://www.w3.org/2000/svg"><circle cx="16" cy="16" r="15" fill="#25D366"/><path fill="#fff" d="M23.4 8.6A10.4 10.4 0 0 0 6.9 21.1L5.5 26.2l5.2-1.4A10.4 10.4 0 0 0 23.4 8.6ZM16 24.5c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.6 8.6 0 1 1 16 24.5Zm4.7-6.4c-.3-.2-1.6-.8-1.9-.9-.3-.1-.5-.2-.7.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.4-2.2-1.3-.8-.7-1.3-1.6-1.5-1.8-.2-.3 0-.4.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.2-.7-1.6-.9-2.1-.2-.5-.5-.4-.7-.4h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.1 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.6-.7 1.9-1.3.2-.6.2-1.1.2-1.3-.1-.2-.3-.3-.6-.4Z"/></svg><b>WhatsApp</b></button><button type="button" class="mo-offer-launch" id="moCollectAll"><span class="gift">🛍️</span><b>COLLECT ALL</b></button></div></section>
 <section class="mo-sale-promo" aria-label="Sale banner and special offers"><div class="mo-sale-banner" data-ad-slot="flash-sale" aria-label="Sale banner"></div><div class="mo-sale-offers" id="moOfferRail" aria-label="Special offer products"></div></section>
 
 <nav class="navbar" aria-label="Shop categories"><div class="navinner"><a href="#home" class="active">⌂ Home</a><a href="#products" data-cat="Motorcycle Spare Parts">🏍 Motorcycle</a><a href="#products" data-cat="Bicycle Spare Parts">🚲 Bicycle</a><a href="#products" data-cat="Electrical Items">⚡ Electrical</a><a href="#products" data-cat="Tools & Accessories">🛠 Tools</a><a href="#products" data-cat="Kitchen Products">🍳 Kitchen</a><a href="#products" data-cat="General Products">🛍 General</a><a href="#products" data-cat="All">View All</a></div></nav>
