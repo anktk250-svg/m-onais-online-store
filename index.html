@@ -886,6 +886,158 @@ body{padding-bottom:100px!important}
   .mo-bottom-nav button .mo-nav-icon svg{width:32px!important;height:32px!important}
 }
 
+
+/* STABLE AD SIZE + DARAZ-STYLE FIVE-ITEM BOTTOM NAV */
+@media (max-width: 700px){
+  /* Every uploaded general advertisement uses the same visible window.
+     The complete artwork scales inside it; source image proportions cannot
+     make one slide taller or shorter than the next. */
+  #adCarousel,
+  #adCarouselTrack,
+  #adCarousel .ad-slide{
+    width:100%!important;
+    height:clamp(170px,36vw,240px)!important;
+    min-height:clamp(170px,36vw,240px)!important;
+    max-height:clamp(170px,36vw,240px)!important;
+    overflow:hidden!important;
+  }
+  #adCarousel{position:relative!important;background:#fff!important}
+  #adCarousel .ad-slide{
+    display:none!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    padding:0!important;
+    margin:0!important;
+  }
+  #adCarousel .ad-slide.is-active{display:block!important}
+  #adCarousel .ad-slide-image{
+    display:flex!important;
+    width:100%!important;
+    height:100%!important;
+    min-height:0!important;
+    max-height:none!important;
+    margin:0!important;
+    padding:0!important;
+    border:0!important;
+    border-radius:0!important;
+    background:#fff!important;
+    align-items:center!important;
+    justify-content:center!important;
+    overflow:hidden!important;
+  }
+  #adCarousel .ad-slide-image img{
+    display:block!important;
+    width:100%!important;
+    height:100%!important;
+    max-width:100%!important;
+    max-height:100%!important;
+    object-fit:contain!important;
+    object-position:center!important;
+    padding:0!important;
+    margin:0!important;
+    background:#fff!important;
+  }
+
+  /* Five equal Daraz-style navigation positions: icon above label. */
+  .mo-bottom-nav{
+    display:grid!important;
+    grid-template-columns:repeat(5,minmax(0,1fr))!important;
+    align-items:center!important;
+    justify-items:stretch!important;
+    gap:0!important;
+    width:100%!important;
+    min-height:90px!important;
+    height:auto!important;
+    padding:5px 3px calc(5px + env(safe-area-inset-bottom))!important;
+    background:#fff!important;
+    border-top:1px solid #e4e7ec!important;
+    box-shadow:0 -3px 14px #102b5014!important;
+    overflow:visible!important;
+  }
+  .mo-bottom-nav button{
+    display:flex!important;
+    flex:1 1 0!important;
+    flex-direction:column!important;
+    align-items:center!important;
+    justify-content:center!important;
+    justify-self:stretch!important;
+    width:100%!important;
+    min-width:0!important;
+    min-height:78px!important;
+    height:78px!important;
+    margin:0!important;
+    padding:4px 1px!important;
+    gap:4px!important;
+    border:0!important;
+    border-radius:0!important;
+    background:transparent!important;
+    color:#657080!important;
+    font-size:11px!important;
+    line-height:1.15!important;
+    font-weight:800!important;
+    white-space:nowrap!important;
+    box-shadow:none!important;
+    transform:none!important;
+  }
+  .mo-bottom-nav button .mo-nav-icon{
+    display:grid!important;
+    place-items:center!important;
+    flex:0 0 34px!important;
+    width:34px!important;
+    height:34px!important;
+    border-radius:0!important;
+    background:transparent!important;
+    box-shadow:none!important;
+    outline:0!important;
+    transform:none!important;
+    color:#657080!important;
+  }
+  .mo-bottom-nav button .mo-nav-icon svg{
+    display:block!important;
+    width:31px!important;
+    height:31px!important;
+    stroke:currentColor!important;
+    stroke-width:1.8!important;
+    fill:none!important;
+  }
+  .mo-bottom-nav button.active{color:#e56a13!important}
+  .mo-bottom-nav button.active .mo-nav-icon{color:#e56a13!important}
+  .mo-bottom-nav button:nth-child(3){
+    position:relative!important;
+    z-index:5!important;
+    overflow:visible!important;
+  }
+  .mo-bottom-nav button:nth-child(3) .brand-center{
+    display:grid!important;
+    place-items:center!important;
+    flex:0 0 46px!important;
+    width:46px!important;
+    height:46px!important;
+    min-width:46px!important;
+    min-height:46px!important;
+    max-width:46px!important;
+    margin:0!important;
+    box-sizing:border-box!important;
+    border:2px solid #fff!important;
+    border-radius:13px!important;
+    background:linear-gradient(145deg,#ffd84c,#eda300)!important;
+    color:#102b50!important;
+    font-size:26px!important;
+    font-weight:1000!important;
+    line-height:1!important;
+    box-shadow:0 3px 9px #bd810044!important;
+    transform:none!important;
+  }
+}
+@media (max-width:380px){
+  .mo-bottom-nav button{font-size:10px!important}
+  .mo-bottom-nav button .mo-nav-icon,
+  .mo-bottom-nav button .mo-nav-icon svg{width:29px!important;height:29px!important}
+  .mo-bottom-nav button:nth-child(3) .brand-center{
+    flex-basis:43px!important;width:43px!important;height:43px!important;
+    min-width:43px!important;min-height:43px!important;
+  }
+}
+
 </style>
 </head>
 <body>
