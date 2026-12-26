@@ -336,6 +336,112 @@
   .mo-market-ribbon #moWhatsappRibbon .wa-icon { width:27px;height:27px;flex-basis:27px; }
 }
 
+
+/* Screenshot-based mobile layout: enlarge only the red-marked controls and offer display. */
+.mo-market-ribbon .mo-action-row{
+  gap:10px!important;
+  align-items:stretch!important;
+}
+.mo-market-ribbon .mo-whatsapp-ribbon,
+.mo-market-ribbon .mo-offer-launch,
+.mo-market-ribbon #moWhatsappRibbon,
+.mo-market-ribbon #moCollectAll{
+  min-height:68px!important;
+  padding:10px 8px!important;
+  border-width:1px!important;
+  border-radius:10px!important;
+  font-size:clamp(14px,3.8vw,17px)!important;
+  font-weight:600!important;
+  white-space:normal!important;
+}
+.mo-market-ribbon .mo-whatsapp-ribbon b,
+.mo-market-ribbon .mo-offer-launch b,
+.mo-market-ribbon #moWhatsappRibbon b,
+.mo-market-ribbon #moCollectAll b{
+  font-size:clamp(13px,3.5vw,16px)!important;
+  font-weight:600!important;
+  line-height:1.2!important;
+}
+.mo-market-ribbon #moWhatsappRibbon .wa-icon,
+.mo-market-ribbon .mo-whatsapp-ribbon .wa-icon{
+  width:34px!important;height:34px!important;flex:0 0 34px!important;
+  font-size:34px!important;
+}
+.mo-market-ribbon .mo-offer-launch .gift{font-size:30px!important}
+
+/* Larger LED offer window and a larger, readable product photo. */
+.mo-sale-offers{
+  width:clamp(160px,28vw,220px)!important;
+  height:118px!important;
+  max-height:118px!important;
+  padding:7px!important;
+  gap:6px!important;
+  border-width:6px!important;
+  border-radius:10px!important;
+}
+.mo-sale-offers .mo-offer-card{
+  flex:0 0 100%!important;
+  min-width:100%!important;
+  max-width:100%!important;
+  min-height:100px!important;
+  height:100px!important;
+  padding:5px!important;
+  gap:7px!important;
+}
+.mo-sale-offers .mo-offer-card img{
+  width:72px!important;height:82px!important;flex:0 0 72px!important;
+  object-fit:contain!important;
+}
+.mo-sale-offers .mo-offer-copy b{font-size:12px!important;line-height:1.25!important}
+.mo-sale-offers .mo-offer-copy small{font-size:10px!important;line-height:1.25!important}
+
+/* Category navigation: taller tabs and clearer labels. */
+.navinner{min-height:58px!important;align-items:stretch!important}
+.navinner a{
+  min-height:58px!important;
+  padding:12px 11px!important;
+  gap:6px!important;
+  font-size:12px!important;
+  font-weight:700!important;
+}
+
+/* Five bottom navigation tiles: larger touch areas, icons and captions. */
+body{padding-bottom:100px!important}
+.mo-bottom-nav{
+  min-height:88px!important;
+  padding:7px 5px calc(7px + env(safe-area-inset-bottom))!important;
+}
+.mo-bottom-nav button{
+  min-height:74px!important;
+  padding:5px 2px!important;
+  gap:4px!important;
+  font-size:12px!important;
+  font-weight:600!important;
+}
+.mo-bottom-nav button .mo-nav-icon{
+  width:34px!important;height:34px!important;
+  display:grid!important;place-items:center!important;
+}
+.mo-bottom-nav button .mo-nav-icon svg{
+  width:30px!important;height:30px!important;
+}
+.mo-bottom-nav .brand-center{
+  width:48px!important;height:48px!important;
+  font-size:24px!important;border-radius:13px!important;
+}
+@media(max-width:420px){
+  .mo-market-ribbon .mo-whatsapp-ribbon,
+  .mo-market-ribbon .mo-offer-launch,
+  .mo-market-ribbon #moWhatsappRibbon,
+  .mo-market-ribbon #moCollectAll{min-height:64px!important;padding:8px 5px!important}
+  .mo-sale-offers{width:clamp(155px,44%,205px)!important;height:112px!important;max-height:112px!important}
+  .mo-sale-offers .mo-offer-card{min-height:94px!important;height:94px!important}
+  .mo-sale-offers .mo-offer-card img{width:64px!important;height:76px!important;flex-basis:64px!important}
+  .navinner a{padding:11px 9px!important;font-size:11px!important}
+  .mo-bottom-nav{min-height:84px!important}
+  .mo-bottom-nav button{min-height:70px!important;font-size:11px!important}
+}
+
 </style>
 </head>
 <body>
