@@ -25,7 +25,7 @@ function render(){
   if(hero.length){
    window.moAdsHeroReady=true;
    wideIndex=wideIndex%hero.length;
-   track.innerHTML=hero.map((a,i)=>'<article class="ad-slide '+(i===wideIndex?'is-active':'')+'" data-mo-hero-id="'+esc(a.id)+'" role="button" tabindex="0"><div class="ad-slide-copy"><span class="ad-slide-kicker">M.ONAIS FEATURED AD</span><h2>'+esc(a.title||"Featured Product")+'</h2><p>'+esc(a.subtitle||"Discover this offer at M.Onais Online Autos & Mega Mart.")+'</p><span class="ad-slide-cta">VIEW OFFER <b>➜</b></span></div><div class="ad-slide-image"><img src="'+esc(img(a))+'" alt="'+esc(a.title||"Advertisement")+'" loading="'+(i===wideIndex?'eager':'lazy')+'"></div></article>').join("");
+   track.innerHTML=hero.map((a,i)=>'<article class="ad-slide '+(i===wideIndex?'is-active':'')+'" data-mo-hero-id="'+esc(a.id)+'" role="button" tabindex="0"><div class="ad-slide-image"><img src="'+esc(img(a))+'" alt="'+esc(a.title||"Advertisement")+'" loading="'+(i===wideIndex?'eager':'lazy')+'"></div></article>').join("");
    if(dots)dots.innerHTML=hero.map((a,i)=>'<button type="button" class="ad-dot '+(i===wideIndex?'active':'')+'" data-mo-hero-dot="'+i+'" aria-label="Show advertisement '+(i+1)+'"></button>').join("");
    track.querySelectorAll("[data-mo-hero-id]").forEach(b=>{const open=()=>{const a=hero.find(x=>x.id===b.dataset.moHeroId);if(a)target(a);};b.addEventListener("click",open);b.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open();}});});
    dots?.querySelectorAll("[data-mo-hero-dot]").forEach(b=>b.onclick=e=>{e.stopPropagation();showWide(Number(b.dataset.moHeroDot));});
