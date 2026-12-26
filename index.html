@@ -671,6 +671,42 @@ body{padding-bottom:100px!important}
   .mo-market-ribbon #moWhatsappRibbon .wa-icon{width:23px!important;height:23px!important;flex-basis:23px!important}
   .mo-market-ribbon #moCollectAll .gift{font-size:21px!important}
 }
+
+/* Final mobile bottom navigation polish: larger colourful icons and clear labels. */
+@media(max-width:700px){
+  .mo-bottom-nav{
+    min-height:96px!important;
+    padding:8px 3px calc(8px + env(safe-area-inset-bottom))!important;
+    display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+    align-items:center!important;gap:0!important;
+  }
+  .mo-bottom-nav button{
+    min-width:0!important;min-height:80px!important;
+    display:flex!important;flex-direction:column!important;
+    align-items:center!important;justify-content:center!important;
+    gap:5px!important;padding:4px 1px!important;
+    font-size:11px!important;font-weight:800!important;
+  }
+  .mo-bottom-nav button .mo-nav-icon{
+    width:42px!important;height:42px!important;border-radius:14px!important;
+  }
+  .mo-bottom-nav button .mo-nav-icon svg{
+    width:35px!important;height:35px!important;stroke-width:2.2!important;
+  }
+  .mo-bottom-nav .brand-center{
+    width:54px!important;height:54px!important;
+    display:grid!important;place-items:center!important;
+    font-size:27px!important;border-radius:17px!important;
+  }
+}
+@media(max-width:380px){
+  .mo-bottom-nav{min-height:91px!important}
+  .mo-bottom-nav button{min-height:76px!important;font-size:10px!important}
+  .mo-bottom-nav button .mo-nav-icon{width:38px!important;height:38px!important}
+  .mo-bottom-nav button .mo-nav-icon svg{width:32px!important;height:32px!important}
+  .mo-bottom-nav .brand-center{width:49px!important;height:49px!important;font-size:25px!important}
+}
+
 </style>
 </head>
 <body>
