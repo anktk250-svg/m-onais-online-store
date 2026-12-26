@@ -907,14 +907,13 @@ body{padding-bottom:100px!important}
   .search input{padding:0 10px!important;font-size:14px!important}
   .search-submit{padding:0 12px!important;font-size:14px!important}
 
-  /* Match the wide source artwork ratio so the ad fills the screen width.
-     Keep object-fit:contain so every part of each advertisement remains visible. */
+  /* Enlarge the general advertisement area; crop edges to magnify its artwork. */
   #adCarousel{
     display:block!important;
     position:relative!important;
     width:100%!important;
     max-width:none!important;
-    aspect-ratio:2.67 / 1!important;
+    aspect-ratio:1.25 / 1!important;
     height:auto!important;
     min-height:0!important;
     max-height:none!important;
@@ -952,7 +951,7 @@ body{padding-bottom:100px!important}
     width:100%!important;height:100%!important;
     min-width:100%!important;max-width:100%!important;
     max-height:none!important;
-    object-fit:contain!important;object-position:center!important;
+    object-fit:cover!important;object-position:center!important;
     padding:0!important;margin:0!important;background:#fff!important;
   }
 }
