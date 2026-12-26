@@ -173,6 +173,30 @@
 /* Refine the compact LED position slightly toward the middle */
 .mo-sale-offers{left:7%}
 @media(max-width:520px){.mo-sale-offers{left:7%}}
+
+/* General advertisement: show the complete uploaded artwork at full width */
+#adCarousel,#adCarouselTrack{min-height:0!important;height:auto!important}
+#adCarousel .ad-slide{
+ grid-template-columns:minmax(0,1fr)!important;
+ min-height:0!important;height:auto!important;
+ padding:0 0 30px!important;gap:0!important;
+}
+.ad-slide-image{
+ order:0!important;width:100%!important;min-width:0!important;
+ height:auto!important;min-height:0!important;max-height:none!important;
+ border-radius:0!important;background:#fff!important;
+}
+.ad-slide-image img{
+ display:block!important;width:100%!important;height:auto!important;
+ max-height:360px!important;object-fit:contain!important;
+ padding:0!important;
+}
+.ad-slide-copy{
+ order:1!important;width:100%!important;box-sizing:border-box;
+ padding:10px 14px 4px!important;
+}
+.ad-slide-copy h2{margin:2px 0 5px!important}
+.ad-slide-copy p{margin:3px 0!important}
 </style>
 </head>
 <body>
