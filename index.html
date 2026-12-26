@@ -576,11 +576,12 @@ updateCart();
 <script type="module">
 import {getApp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 import {getFirestore,doc,onSnapshot} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
-const db=getFirestore(getApp()),banner=document.getElementById("moMainBrandBanner");
+const db=getFirestore(getApp()),banner=document.getElementById("moMainBrandBanner"),defaultBanner="wide_vibrant_commercial_banner_on_a_blue_dynamic_b(1)-1.png";
 if(banner){onSnapshot(doc(db,"siteSettings","brandBanner"),snapshot=>{
  const data=snapshot.exists()?snapshot.data():null;
- const image=typeof data?.dataUrl==="string"?data.dataUrl.trim():(typeof data?.imageUrl==="string"?data.imageUrl.trim():"");
- if((image.startsWith("data:image/")||image.startsWith("https://"))&&banner.src!==image)banner.src=image;
+ const image=typeof data?.imageUrl==="string"?data.imageUrl.trim():(typeof data?.dataUrl==="string"?data.dataUrl.trim():"");
+ const next=(image.startsWith("data:image/")||image.startsWith("https://"))?image:defaultBanner;
+ if(banner.getAttribute("src")!==next)banner.src=next;
 },error=>console.warn("M.Onais banner settings could not be loaded:",error));}
 </script>
 </body>
