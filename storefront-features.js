@@ -35,13 +35,17 @@ function render(){
    window.moAdsHeroReady=false;
   }
  }
- const flash=ads.filter(a=>a.placement==="flash-sale"&&!!img(a));
  const flashBox=document.querySelector('[data-ad-slot="flash-sale"]');
+ const flashMatches=ads.filter(a=>a.placement==="flash-sale");
+ const flash=flashMatches.filter(a=>!!img(a));
  if(flashBox){
-  if(!flash.length)flashBox.innerHTML="";
-  else{
+  if(!flash.length){
+   flashBox.innerHTML=flashMatches.length
+    ? '<div class="mo-led-empty">سیل بینر کی انٹری مل گئی، لیکن اس کے ساتھ تصویر موجود نہیں۔ ایڈمن پینل میں تصویر دوبارہ محفوظ کریں۔</div>'
+    : '<div class="mo-led-empty">فعال سیل بینر ویب سائٹ کو نہیں ملا۔ ایڈمن پینل میں Placement کو “سیل بینر” منتخب کرکے محفوظ کریں۔</div>';
+  }else{
    const a=flash[flashIndex%flash.length];
-   flashBox.innerHTML='<button class="mo-wide-ad" type="button" data-flash-id="'+esc(a.id)+'"><img src="'+esc(img(a))+'" alt="'+esc(a.title||"Sale offer")+'" loading="lazy"></button>';
+   flashBox.innerHTML='<button class="mo-wide-ad" type="button" data-flash-id="'+esc(a.id)+'"><img src="'+esc(img(a))+'" alt="'+esc(a.title||"Sale offer")+'" loading="eager"></button>';
    flashBox.querySelector("button").onclick=()=>target(a);
   }
  }
@@ -68,5 +72,9 @@ document.addEventListener("DOMContentLoaded",async()=>{
  document.querySelectorAll("[data-mo-nav]").forEach(b=>b.addEventListener("click",()=>{const a=b.dataset.moNav;if(a==="home")window.scrollTo({top:0,behavior:"smooth"});if(a==="messages")window.contactWhatsApp?.();if(a==="categories")$("categories")?.scrollIntoView({behavior:"smooth"});if(a==="offers")allOffers();if(a==="cart")window.openCart?.();if(a==="account")service("Customer Support","Customer account sign-in is not enabled yet. Contact M.Onais for product availability and order support.");document.querySelectorAll("[data-mo-nav]").forEach(x=>x.classList.toggle("active",x===b));}));
  ["moOfferDetail","moOffersList","moServiceInfo"].forEach(id=>$(id)?.addEventListener("click",e=>{if(e.target.id===id)e.currentTarget.classList.remove("show");}));
  document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".mo-offer-layer").forEach(x=>x.classList.remove("show"));});
- try{const s=await getDocs(query(collection(db,"advertisements"),where("active","==",true)));ads=s.docs.map(d=>({id:d.id,...d.data()})).filter(a=>a.active===true).sort((a,b)=>Number(a.sortOrder||0)-Number(b.sortOrder||0));render();const top=ads.filter(a=>a.placement==="top-offer");if(ads.filter(a=>a.placement==="wide-banner"&&!!img(a)).length>1)wideTimer=setInterval(()=>showWide(wideIndex+1),4500);const flashAds=ads.filter(a=>a.placement==="flash-sale"&&!!img(a));if(flashAds.length>1)flashTimer=setInterval(()=>{flashIndex=(flashIndex+1)%flashAds.length;render();},5000);}catch(e){console.warn("Advertisement collection is not ready:",e);}
+ try{const s=await getDocs(query(collection(db,"advertisements"),where("active","==",true)));ads=s.docs.map(d=>({id:d.id,...d.data()})).filter(a=>a.active===true).sort((a,b)=>Number(a.sortOrder||0)-Number(b.sortOrder||0));render();const top=ads.filter(a=>a.placement==="top-offer");if(ads.filter(a=>a.placement==="wide-banner"&&!!img(a)).length>1)wideTimer=setInterval(()=>showWide(wideIndex+1),4500);const flashAds=ads.filter(a=>a.placement==="flash-sale"&&!!img(a));if(flashAds.length>1)flashTimer=setInterval(()=>{flashIndex=(flashIndex+1)%flashAds.length;render();},5000);}catch(e){
+  console.error("M.Onais advertisement loading failed:",e);
+  const flashBox=document.querySelector('[data-ad-slot="flash-sale"]');
+  if(flashBox)flashBox.innerHTML='<div class="mo-led-empty">سیل بینر لوڈ نہیں ہو سکا۔ انٹرنیٹ یا Firebase اجازت میں مسئلہ ہے۔ صفحہ دوبارہ کھولیں۔</div>';
+ }
 });
