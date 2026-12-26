@@ -725,56 +725,56 @@ document.querySelectorAll("#dashboard > details.admin-panel").forEach(panel => {
 import {getApp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 import {getAuth,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 import {getFirestore,doc,getDoc,setDoc,deleteDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
-import {getStorage,ref,uploadBytes,getDownloadURL,deleteObject} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-storage.js";
-const ADMIN_EMAIL="anktk250@gmail.com",app=getApp(),auth=getAuth(app),db=getFirestore(app),storage=getStorage(app);
+const ADMIN_EMAIL="anktk250@gmail.com",auth=getAuth(getApp()),db=getFirestore(getApp());
 const $=id=>document.getElementById(id),card=$("moBrandBannerAdminCard"),fileInput=$("moBrandBannerFile"),preview=$("moBrandBannerPreviewImg"),message=$("moBrandBannerMessage"),save=$("moBrandBannerSave"),remove=$("moBrandBannerDelete"),settingsRef=doc(db,"siteSettings","brandBanner");
 const DEFAULT_BANNER="wide_vibrant_commercial_banner_on_a_blue_dynamic_b(1)-1.png";
 let selectedFile=null,currentData=null;
-function setBusy(v){save.disabled=v;remove.disabled=v;}
+function busy(v){save.disabled=v;remove.disabled=v;}
 onAuthStateChanged(auth,async user=>{
  const allowed=!!user&&(user.email||"").toLowerCase()===ADMIN_EMAIL;
  if(card)card.hidden=!allowed;
  if(!allowed)return;
- try{const snap=await getDoc(settingsRef);currentData=snap.exists()?snap.data():null;preview.src=currentData?.imageUrl||currentData?.dataUrl||DEFAULT_BANNER;}
+ try{const snap=await getDoc(settingsRef);currentData=snap.exists()?snap.data():null;preview.src=currentData?.dataUrl||currentData?.imageUrl||DEFAULT_BANNER;}
  catch(e){message.textContent="موجودہ بینر لوڈ نہیں ہوا: "+e.message;}
 });
 fileInput?.addEventListener("change",()=>{
  selectedFile=fileInput.files?.[0]||null;
- if(!selectedFile){return;}
+ if(!selectedFile)return;
  if(!selectedFile.type.startsWith("image/")){selectedFile=null;fileInput.value="";message.textContent="صرف تصویر والی فائل منتخب کریں۔";return;}
  const u=URL.createObjectURL(selectedFile);preview.onload=()=>URL.revokeObjectURL(u);preview.src=u;
 });
+async function makeSmallBanner(file){
+ const bitmap=await createImageBitmap(file),maxSide=1400,scale=Math.min(1,maxSide/Math.max(bitmap.width,bitmap.height));
+ const canvas=document.createElement("canvas");canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+ const ctx=canvas.getContext("2d");if(!ctx)throw new Error("تصویر تیار نہیں ہو سکی۔");
+ ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();
+ let quality=.82,dataUrl="";
+ for(let i=0;i<8;i++){dataUrl=canvas.toDataURL("image/webp",quality);if(dataUrl.length<=650*1024)break;quality-=.06;}
+ if(dataUrl.length>650*1024)throw new Error("تصویر بہت بڑی ہے؛ چھوٹی تصویر منتخب کریں۔");
+ return dataUrl;
+}
 save?.addEventListener("click",async()=>{
  const user=auth.currentUser;
  if(!user||(user.email||"").toLowerCase()!==ADMIN_EMAIL){message.textContent="صرف مجاز ایڈمن یہ تبدیلی کر سکتا ہے۔";return;}
  if(!selectedFile){message.textContent="پہلے موبائل سے بینر کی تصویر منتخب کریں۔";return;}
- if(selectedFile.size>5*1024*1024){message.textContent="تصویر 5 MB سے کم ہونی چاہیے۔";return;}
- setBusy(true);message.textContent="تصویر Firebase Storage پر اپلوڈ ہو رہی ہے...";
- const path="site-banners/main-"+Date.now()+"-"+selectedFile.name.replace(/[^a-zA-Z0-9._-]/g,"_");
- const newRef=ref(storage,path);
+ busy(true);message.textContent="تصویر تیار ہو رہی ہے اور Firebase میں محفوظ ہو رہی ہے...";
  try{
-  await uploadBytes(newRef,selectedFile,{contentType:selectedFile.type});
-  const imageUrl=await getDownloadURL(newRef);
-  const previousPath=currentData?.storagePath||"";
-  await setDoc(settingsRef,{imageUrl,storagePath:path,updatedAt:serverTimestamp(),updatedBy:user.email},{merge:true});
-  currentData={imageUrl,storagePath:path};preview.src=imageUrl;selectedFile=null;fileInput.value="";
-  message.textContent="بینر Firebase Storage میں اپلوڈ اور ویب سائٹ سے منسلک ہوگیا۔";
-  if(previousPath&&previousPath!==path){try{await deleteObject(ref(storage,previousPath));}catch(e){console.warn("پرانا بینر خودکار حذف نہ ہو سکا:",e);}}
- }catch(error){
-  try{await deleteObject(newRef);}catch(_){}
-  message.textContent="اپلوڈ ناکام: "+(error?.message||"Firebase Storage کی سیٹنگ یا Rules چیک کریں۔");
- }finally{setBusy(false);}
+  const dataUrl=await makeSmallBanner(selectedFile);
+  await setDoc(settingsRef,{dataUrl,updatedAt:serverTimestamp(),updatedBy:user.email});
+  currentData={dataUrl};preview.src=dataUrl;selectedFile=null;fileInput.value="";
+  message.textContent="نیا بینر مفت Firebase Firestore میں محفوظ ہوگیا اور ویب سائٹ پر اپ ڈیٹ ہو جائے گا۔";
+ }catch(error){message.textContent="بینر محفوظ نہیں ہوا: "+(error?.message||"Firestore Rules یا انٹرنیٹ چیک کریں۔");}
+ finally{busy(false);}
 });
 remove?.addEventListener("click",async()=>{
  const user=auth.currentUser;
  if(!user||(user.email||"").toLowerCase()!==ADMIN_EMAIL){message.textContent="صرف مجاز ایڈمن حذف کر سکتا ہے۔";return;}
- if(!confirm("کیا موجودہ M.Onais بینر تصویر Firebase سے مستقل حذف کرنی ہے؟"))return;
- setBusy(true);message.textContent="بینر حذف ہو رہا ہے...";
+ if(!confirm("کیا موجودہ اپلوڈ شدہ M.Onais بینر حذف کرنا ہے؟"))return;
+ busy(true);message.textContent="بینر حذف ہو رہا ہے...";
  try{
-  if(currentData?.storagePath){try{await deleteObject(ref(storage,currentData.storagePath));}catch(e){if(e.code!=="storage/object-not-found")throw e;}}
   await deleteDoc(settingsRef);currentData=null;selectedFile=null;fileInput.value="";preview.src=DEFAULT_BANNER;
-  message.textContent="اپلوڈ شدہ بینر Firebase سے حذف ہوگیا۔ ویب سائٹ پر اصل ڈیفالٹ بینر دکھایا جائے گا۔";
- }catch(error){message.textContent="بینر حذف نہیں ہوا: "+(error?.message||"Firebase اجازت چیک کریں۔");}
- finally{setBusy(false);}
+  message.textContent="اپلوڈ شدہ بینر Firestore سے حذف ہوگیا۔ ویب سائٹ پر اصل ڈیفالٹ بینر دکھایا جائے گا۔";
+ }catch(error){message.textContent="بینر حذف نہیں ہوا: "+(error?.message||"Firestore Rules چیک کریں۔");}
+ finally{busy(false);}
 });</script>
 </body></html>
