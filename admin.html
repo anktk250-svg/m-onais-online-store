@@ -641,6 +641,43 @@ body{zoom:0.512!important}
 /* Fixed bottom logout button */
 #dashboard{padding-bottom:64px!important}
 #dashboard > button[onclick="logout()"]{position:fixed!important;top:auto!important;bottom:10px!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;display:block!important;box-sizing:border-box!important;width:120px!important;height:32px!important;min-width:120px!important;max-width:120px!important;min-height:32px!important;max-height:32px!important;padding:4px 8px!important;font-size:11px!important;line-height:1.2!important;white-space:nowrap!important;writing-mode:horizontal-tb!important;z-index:9999!important;box-shadow:0 3px 12px rgba(0,0,0,.22)!important}
+
+/* Show the complete ads menu when opened */
+@media(max-width:600px){
+ #dashboard:has(>#moAdsAdminCard:not([hidden])){
+  display:flex!important;
+  flex-direction:column!important;
+  height:auto!important;
+  min-height:0!important;
+  grid-template-rows:none!important;
+  overflow:visible!important;
+  gap:10px!important;
+  padding-bottom:58px!important;
+ }
+ #dashboard>#moAdsAdminCard:not([hidden]){
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow:visible!important;
+  flex:none!important;
+  padding:10px!important;
+ }
+ #moAdsAdminCard .admin-fold,
+ #moAdsAdminCard .ad-form-fold{
+  height:auto!important;
+  max-height:none!important;
+  overflow:visible!important;
+ }
+ #moAdsAdminCard .admin-fold>summary,
+ #moAdsAdminCard .ad-form-fold>summary{
+  min-height:42px!important;
+  height:auto!important;
+  white-space:normal!important;
+  overflow:visible!important;
+ }
+}
 </style></head><body>
 <header><h2>M.Onais Admin Panel</h2><p>Online Autos & Mega Mart · Private Shop Management</p></header>
 <div class="container"><div class="card" id="loginBox"><h3>Admin Login</h3><input id="email" type="email" placeholder="Admin Email" autocomplete="username"><input id="password" type="password" placeholder="Password" autocomplete="current-password"><button onclick="login()">Login</button><p id="loginMessage"></p></div>
