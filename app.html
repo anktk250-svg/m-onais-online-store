@@ -88,7 +88,7 @@ footer{text-align:center;padding:20px;color:#667085}
 © 2026 M.Onais — All Rights Reserved
 </footer>
 <script>
-if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(err=>console.error("PWA setup:",err)));}
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).then(reg=>reg.update()).catch(err=>console.error("PWA setup:",err)));}
 </script>
 </body>
 </html>
