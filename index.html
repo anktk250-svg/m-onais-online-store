@@ -254,6 +254,27 @@
 .mo-bottom-nav button.active .mo-nav-icon{color:#d47a00}
 .mo-bottom-nav .brand-center{width:48px;height:48px;font-size:23px!important;border-radius:14px;box-shadow:0 3px 9px #642e9a44}
 @media(max-width:420px){.mo-bottom-nav button{min-height:70px;font-size:10px}.mo-bottom-nav .mo-nav-icon,.mo-bottom-nav .mo-nav-icon svg{width:28px;height:28px}.mo-bottom-nav .brand-center{width:46px;height:46px}}
+
+
+/* Premium colorful bottom menu: larger icon tiles with clear labels. */
+.mo-bottom-nav{min-height:96px;padding:9px 5px calc(9px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#ffffff 0%,#f4f7fc 100%);border-top:1px solid #dce4ef;box-shadow:0 -7px 24px #102b501f}
+.mo-bottom-nav button{min-height:78px;gap:5px;font-size:11px;font-weight:900;color:#33445e}
+.mo-bottom-nav .mo-nav-icon{width:44px;height:44px;border-radius:15px;display:grid;place-items:center;box-shadow:0 4px 10px #142b4826}
+.mo-bottom-nav .mo-nav-icon svg{width:35px;height:35px;stroke:#fff;stroke-width:2.1;fill:none}
+.mo-bottom-nav button:nth-child(1) .mo-nav-icon{background:linear-gradient(145deg,#ff9b24,#f05b22)}
+.mo-bottom-nav button:nth-child(2) .mo-nav-icon{background:linear-gradient(145deg,#36b9f4,#2463d9)}
+.mo-bottom-nav button:nth-child(4) .mo-nav-icon{background:linear-gradient(145deg,#28c987,#078653)}
+.mo-bottom-nav button:nth-child(5) .mo-nav-icon{background:linear-gradient(145deg,#b06bf3,#6336b5)}
+.mo-bottom-nav button.active{color:#c45b12}
+.mo-bottom-nav button.active .mo-nav-icon{outline:3px solid #ffd99a;outline-offset:2px;transform:translateY(-2px)}
+.mo-bottom-nav .brand-center{width:54px;height:54px;border-radius:18px;background:linear-gradient(145deg,#ffd84c,#ed9b00);color:#102b50;font-size:28px!important;font-weight:1000;box-shadow:0 5px 13px #bd810044;border:2px solid #fff}
+@media(max-width:420px){
+ .mo-bottom-nav{min-height:91px;padding:7px 2px calc(7px + env(safe-area-inset-bottom))}
+ .mo-bottom-nav button{min-height:75px;gap:5px;font-size:10px}
+ .mo-bottom-nav .mo-nav-icon{width:40px;height:40px;border-radius:13px}
+ .mo-bottom-nav .mo-nav-icon svg{width:33px;height:33px}
+ .mo-bottom-nav .brand-center{width:50px;height:50px;font-size:26px!important}
+}
 </style>
 </head>
 <body>
