@@ -237,6 +237,13 @@
  .mo-sale-promo,.mo-sale-banner,.mo-sale-banner .mo-wide-ad img{min-height:clamp(250px,70vw,320px);height:clamp(250px,70vw,320px)}
  .mo-bottom-nav button{min-height:64px}
 }
+
+
+/* Make All Shop Category cards taller only; keep columns, widths and order unchanged. */
+#categoryGrid>.category{padding-top:8px;padding-bottom:8px}
+#categoryGrid .category-photo{height:clamp(125px,36vw,180px)}
+#categoryGrid .category-body{min-height:52px;padding-top:9px;padding-bottom:7px}
+@media(max-width:420px){#categoryGrid .category-photo{height:clamp(125px,36vw,150px)}}
 </style>
 </head>
 <body>
