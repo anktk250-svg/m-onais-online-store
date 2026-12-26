@@ -640,7 +640,7 @@ body{zoom:0.512!important}
 
 /* Fixed bottom logout button */
 #dashboard{padding-bottom:64px!important}
-#dashboard > button[onclick="logout()"]{position:fixed!important;bottom:10px!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:120px!important;min-width:0!important;min-height:30px!important;padding:5px 10px!important;font-size:11px!important;z-index:9999!important;box-shadow:0 3px 12px rgba(0,0,0,.22)!important}
+#dashboard > button[onclick="logout()"]{position:fixed!important;top:auto!important;bottom:10px!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;display:block!important;box-sizing:border-box!important;width:120px!important;height:32px!important;min-width:120px!important;max-width:120px!important;min-height:32px!important;max-height:32px!important;padding:4px 8px!important;font-size:11px!important;line-height:1.2!important;white-space:nowrap!important;writing-mode:horizontal-tb!important;z-index:9999!important;box-shadow:0 3px 12px rgba(0,0,0,.22)!important}
 </style></head><body>
 <header><h2>M.Onais Admin Panel</h2><p>Online Autos & Mega Mart · Private Shop Management</p></header>
 <div class="container"><div class="card" id="loginBox"><h3>Admin Login</h3><input id="email" type="email" placeholder="Admin Email" autocomplete="username"><input id="password" type="password" placeholder="Password" autocomplete="current-password"><button onclick="login()">Login</button><p id="loginMessage"></p></div>
