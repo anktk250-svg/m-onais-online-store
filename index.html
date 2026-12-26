@@ -275,6 +275,21 @@
  .mo-bottom-nav .mo-nav-icon svg{width:33px;height:33px}
  .mo-bottom-nav .brand-center{width:50px;height:50px;font-size:26px!important}
 }
+
+/* Enlarge the Offer LED cards and product photos only; leave the M.Onais brand banner untouched. */
+.mo-sale-offers{width:clamp(205px,34vw,310px)!important;height:126px!important;max-height:126px!important;padding:7px!important;gap:7px!important}
+.mo-sale-offers .mo-offer-card{flex:0 0 205px!important;min-width:205px!important;min-height:104px!important;padding:6px!important;gap:8px!important}
+.mo-sale-offers .mo-offer-card img{width:86px!important;height:86px!important;flex-basis:86px!important;object-fit:contain!important}
+.mo-sale-offers .mo-offer-copy b{font-size:13px!important}
+.mo-sale-offers .mo-offer-copy small{font-size:11px!important}
+@media(max-width:520px){
+ .mo-sale-offers{width:clamp(190px,58%,250px)!important;height:112px!important;max-height:112px!important;padding:6px!important;gap:6px!important}
+ .mo-sale-offers .mo-offer-card{flex:0 0 185px!important;min-width:185px!important;min-height:92px!important;padding:5px!important;gap:7px!important}
+ .mo-sale-offers .mo-offer-card img{width:76px!important;height:76px!important;flex-basis:76px!important}
+ .mo-sale-offers .mo-offer-copy b{font-size:12px!important}
+ .mo-sale-offers .mo-offer-copy small{font-size:10px!important}
+}
+
 </style>
 </head>
 <body>
