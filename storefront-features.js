@@ -36,7 +36,7 @@ function render(){
   }
  }
  const flash=ads.filter(a=>a.placement==="flash-sale"&&!!img(a));
- const flashBox=$('[data-ad-slot="flash-sale"]');
+ const flashBox=document.querySelector('[data-ad-slot="flash-sale"]');
  if(flashBox){
   if(!flash.length)flashBox.innerHTML="";
   else{
@@ -46,7 +46,7 @@ function render(){
   }
  }
  const daily=ads.filter(a=>a.placement==="daily-choice");
- const dailyBox=$('[data-ad-slot="daily-choice"]');
+ const dailyBox=document.querySelector('[data-ad-slot="daily-choice"]');
  if(dailyBox){
   dailyBox.innerHTML=daily.map(a=>'<button class="mo-wide-ad" type="button" data-daily-id="'+esc(a.id)+'">'+(img(a)?'<img src="'+esc(img(a))+'" alt="'+esc(a.title||"Offer")+'" loading="lazy">':'<span>'+esc(a.title||"Special offer")+'</span>')+'</button>').join("");
   dailyBox.querySelectorAll("[data-daily-id]").forEach(b=>b.onclick=()=>{const a=daily.find(x=>x.id===b.dataset.dailyId);if(a)target(a);});
