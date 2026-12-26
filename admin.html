@@ -601,21 +601,29 @@ button{min-height:52px!important;padding:12px 19px!important;font-size:16px!impo
 }
 
 
-/* Compact accounting summary and its four dashboard buttons only */
-#adminQuickNav{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important;padding:7px!important}
-#adminQuickNav a{min-height:40px!important;height:40px!important;padding:4px 5px!important;font-size:12px!important;font-weight:700!important;line-height:1.25!important;border-width:1px!important;border-radius:8px!important}
-#dashboard>.card:first-of-type h3{font-size:13px!important;font-weight:700!important;line-height:1.4!important}
-#dashboard>.card:first-of-type .stat{font-size:11px!important;font-weight:600!important;padding:8px!important;min-height:0!important}
-#dashboard>.card:first-of-type .stat strong{font-size:16px!important;font-weight:800!important;margin-top:3px!important}
-#dashboard>.card:first-of-type>p.muted{font-size:9px!important;font-weight:500!important;line-height:1.4!important}
-@media(max-width:520px){
- #adminQuickNav{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px!important;padding:6px!important}
- #adminQuickNav a{min-height:36px!important;height:36px!important;font-size:11px!important;padding:3px!important}
- #dashboard>.card:first-of-type h3{font-size:12px!important}
- #dashboard>.card:first-of-type .stat{font-size:10px!important;padding:6px!important}
- #dashboard>.card:first-of-type .stat strong{font-size:14px!important}
+/* Corrected: compact the four dashboard links and the accounting summary card */
+#dashboard > #adminQuickNav{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:5px!important;padding:6px!important;margin-bottom:8px!important
 }
-
+#dashboard > #adminQuickNav a{
+ min-height:34px!important;height:34px!important;padding:3px 4px!important;
+ font-size:11px!important;font-weight:600!important;line-height:1.2!important;
+ border-width:1px!important;border-radius:7px!important;
+ -webkit-text-stroke:0!important;text-shadow:none!important
+}
+#dashboard > .card h3{font-size:12px!important;font-weight:600!important;line-height:1.35!important;-webkit-text-stroke:0!important;text-shadow:none!important}
+#dashboard > .card .stats .stat{font-size:10px!important;font-weight:500!important;line-height:1.3!important;padding:6px!important;min-height:0!important;-webkit-text-stroke:0!important;text-shadow:none!important}
+#dashboard > .card .stats .stat strong{font-size:14px!important;font-weight:700!important;margin-top:2px!important;-webkit-text-stroke:0!important;text-shadow:none!important}
+#dashboard > .card > p.muted{font-size:8px!important;font-weight:400!important;line-height:1.35!important}
+@media(max-width:520px){
+ #dashboard > #adminQuickNav{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:4px!important;padding:5px!important}
+ #dashboard > #adminQuickNav a{height:32px!important;min-height:32px!important;font-size:10px!important;padding:2px!important}
+ #dashboard > .card h3{font-size:11px!important}
+ #dashboard > .card .stats .stat{font-size:9px!important;padding:5px!important}
+ #dashboard > .card .stats .stat strong{font-size:13px!important}
+ #dashboard > .card > p.muted{font-size:7.5px!important}
+}
 </style></head><body>
 <header><h2>M.Onais Admin Panel</h2><p>Online Autos & Mega Mart · Private Shop Management</p></header>
 <div class="container"><div class="card" id="loginBox"><h3>Admin Login</h3><input id="email" type="email" placeholder="Admin Email" autocomplete="username"><input id="password" type="password" placeholder="Password" autocomplete="current-password"><button onclick="login()">Login</button><p id="loginMessage"></p></div>
