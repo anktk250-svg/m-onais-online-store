@@ -728,22 +728,28 @@ if(banner){onSnapshot(doc(db,"siteSettings","brandBanner"),snapshot=>{
 </script>
 
 <script>
-/* Increase visible text by 5% without scaling images, banners, or layout. */
+/* Enlarge all website text by 10.25% and give small text an extra 10%. */
 (function(){
  const scaleText=root=>{
   const nodes=[];
   if(root.nodeType===1)nodes.push(root);
   if(root.querySelectorAll)nodes.push(...root.querySelectorAll("*"));
   nodes.forEach(el=>{
-   if(el.dataset.moTextScaled==="yes"||el.closest("svg,script,style"))return;
+   if(el.closest("svg,script,style"))return;
    const hasText=[...el.childNodes].some(n=>n.nodeType===3&&n.nodeValue.trim());
    const isControl=/^(INPUT|TEXTAREA|SELECT|BUTTON)$/i.test(el.tagName);
    if(!hasText&&!isControl)return;
    const size=parseFloat(getComputedStyle(el).fontSize);
-   if(Number.isFinite(size)&&size>0){
-    el.style.setProperty("font-size",(size*1.1025)+"px","important");
-    el.dataset.moTextScaled="yes";
+   if(!Number.isFinite(size)||size<=0)return;
+   if(el.dataset.moSmallTextBoosted==="yes")return;
+   if(el.dataset.moTextScaled==="yes"){
+    if(size<=15){el.style.setProperty("font-size",(size*1.10)+"px","important");el.dataset.moSmallTextBoosted="yes";}
+    return;
    }
+   const enlarged=size*1.1025;
+   el.style.setProperty("font-size",enlarged+"px","important");
+   el.dataset.moTextScaled="yes";
+   if(enlarged<=15){el.style.setProperty("font-size",(enlarged*1.10)+"px","important");el.dataset.moSmallTextBoosted="yes";}
   });
  };
  const start=()=>{scaleText(document.body);new MutationObserver(records=>records.forEach(r=>r.addedNodes.forEach(n=>{if(n.nodeType===1)scaleText(n);}))).observe(document.body,{childList:true,subtree:true});};
