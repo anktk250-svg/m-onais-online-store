@@ -1098,6 +1098,30 @@ body{padding-bottom:100px!important}
  }
 }
 
+
+
+/* Optional text layer for uploaded general advertisement banners. */
+#adCarousel .ad-slide-image{position:relative!important;isolation:isolate}
+#adCarousel .ad-slide-image .mo-hero-overlay{
+ position:absolute;z-index:2;left:5%;right:5%;bottom:7%;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+ padding:10px 14px;border-radius:12px;text-align:center;
+ color:var(--mo-hero-text-color,#fff);
+ background:linear-gradient(180deg,rgba(0,0,0,.08),rgba(0,0,0,.62));
+ text-shadow:0 2px 5px rgba(0,0,0,.85);
+ pointer-events:none;overflow-wrap:anywhere;
+}
+#adCarousel .mo-hero-overlay strong{font-weight:900;line-height:1.35;font-size:clamp(19px,4.8vw,34px)}
+#adCarousel .mo-hero-overlay span{font-weight:700;line-height:1.45;font-size:clamp(12px,3vw,20px)}
+#adCarousel .mo-hero-overlay.mo-font-urdu{font-family:"Noto Nastaliq Urdu","Noto Naskh Arabic",serif}
+#adCarousel .mo-hero-overlay.mo-font-naskh{font-family:"Noto Naskh Arabic",Tahoma,serif}
+#adCarousel .mo-hero-overlay.mo-font-english{font-family:"Georgia","Trebuchet MS",sans-serif;letter-spacing:.2px}
+#adCarousel .mo-hero-overlay.mo-font-serif{font-family:Georgia,"Times New Roman",serif}
+#adCarousel .mo-hero-overlay.mo-size-small strong{font-size:clamp(15px,3.5vw,24px)}
+#adCarousel .mo-hero-overlay.mo-size-small span{font-size:clamp(10px,2.5vw,15px)}
+#adCarousel .mo-hero-overlay.mo-size-large strong{font-size:clamp(24px,6.2vw,42px)}
+#adCarousel .mo-hero-overlay.mo-size-large span{font-size:clamp(14px,3.8vw,23px)}
+
 </style>
 </head>
 <body>
