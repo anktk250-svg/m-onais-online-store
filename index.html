@@ -1586,6 +1586,37 @@ body{padding-bottom:100px!important}
   }
 }
 
+
+/* Slightly reduce ONLY the offer LED inside the sale banner. */
+.mo-sale-promo #moOfferRail.mo-sale-offers{
+  width:clamp(165px,44%,220px)!important;
+  height:150px!important;
+  max-height:150px!important;
+}
+.mo-sale-promo #moOfferRail.mo-sale-offers .mo-offer-card{
+  flex:0 0 142px!important;
+  min-width:142px!important;
+  width:142px!important;
+  height:142px!important;
+  min-height:142px!important;
+}
+.mo-sale-promo #moOfferRail.mo-sale-offers .mo-offer-card img{
+  width:100%!important;height:100%!important;
+}
+@media(max-width:520px){
+  .mo-sale-promo #moOfferRail.mo-sale-offers{
+    width:clamp(155px,46%,195px)!important;
+    height:148px!important;
+    max-height:148px!important;
+  }
+  .mo-sale-promo #moOfferRail.mo-sale-offers .mo-offer-card{
+    flex:0 0 140px!important;
+    min-width:140px!important;
+    width:140px!important;
+    height:140px!important;
+    min-height:140px!important;
+  }
+}
 </style>
 </head>
 <body>
