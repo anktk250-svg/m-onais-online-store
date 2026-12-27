@@ -678,6 +678,42 @@ body{zoom:0.512!important}
   overflow:visible!important;
  }
 }
+
+/* Verified final mobile layout cleanup: restore the real viewport scale and keep every work area reachable. */
+html,body{width:100%!important;max-width:100%!important;overflow-x:hidden!important}
+body{zoom:1!important}
+.container{width:100%!important;max-width:none!important;margin:0 auto!important;padding:8px 5px 12px!important}
+#dashboard{display:flex!important;flex-direction:column!important;width:100%!important;max-width:none!important;height:auto!important;min-height:calc(100dvh - 90px)!important;gap:8px!important;padding:0 0 12px!important}
+#dashboard>*{width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;margin:0!important}
+#dashboard>#adminQuickNav{display:none!important}
+#dashboard>.card:first-of-type{padding:10px!important}
+#dashboard>.card:first-of-type h3{font-size:12px!important;line-height:1.4!important;margin:0 0 6px!important}
+#dashboard>.card:first-of-type .stats{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important}
+#dashboard>.card:first-of-type .stats .stat{min-height:0!important;padding:7px!important;font-size:10px!important;line-height:1.35!important}
+#dashboard>.card:first-of-type .stats .stat strong{font-size:13px!important;margin-top:2px!important}
+#dashboard>.card:first-of-type>p.muted{font-size:9px!important;line-height:1.4!important;margin:5px 0 0!important}
+#dashboard>details.admin-panel{display:block!important;flex:none!important;padding:8px!important}
+#dashboard>details.admin-panel>summary{display:flex!important;align-items:center!important;min-height:44px!important;height:auto!important;padding:8px 10px!important;font-size:13px!important;line-height:1.4!important}
+#dashboard>details.admin-panel[open]{height:auto!important;min-height:0!important;overflow:visible!important}
+#dashboard>details.admin-panel form{margin-top:8px!important}
+#dashboard label{font-size:11px!important;line-height:1.5!important;margin-top:4px!important}
+#dashboard input,#dashboard select,#dashboard textarea{min-height:34px!important;padding:6px 8px!important;margin:4px 0 7px!important;font-size:12px!important;line-height:1.35!important}
+#dashboard textarea{min-height:58px!important}
+#dashboard button{min-height:32px!important;padding:5px 9px!important;font-size:11px!important}
+#dashboard .actions button{min-height:29px!important;padding:4px 7px!important;font-size:10px!important}
+#dashboard>#moAdsAdminCard:not([hidden]){display:block!important;flex:none!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;padding:9px!important}
+#dashboard>#moAdsAdminCard h3,#dashboard>#moAdsAdminCard h4{font-size:13px!important;line-height:1.45!important;margin:4px 0 8px!important}
+#dashboard>#moAdsAdminCard p,#dashboard>#moAdsAdminCard label{font-size:11px!important;line-height:1.5!important}
+#dashboard>#moAdsAdminCard .admin-fold,#dashboard>#moAdsAdminCard .ad-form-fold{height:auto!important;max-height:none!important;overflow:visible!important;padding:7px!important}
+#dashboard>#moAdsAdminCard .admin-fold>summary,#dashboard>#moAdsAdminCard .ad-form-fold>summary{min-height:40px!important;height:auto!important;padding:7px 9px!important;font-size:12px!important;white-space:normal!important}
+#dashboard>#moAdsAdminCard .mo-admin-ad{gap:7px!important;padding:7px 0!important}
+#dashboard>#moAdsAdminCard .mo-admin-ad>img{width:58px!important;height:48px!important}
+#dashboard>button[onclick="logout()"]{position:static!important;top:auto!important;bottom:auto!important;left:auto!important;right:auto!important;transform:none!important;display:block!important;align-self:flex-end!important;width:auto!important;min-width:76px!important;max-width:none!important;height:34px!important;min-height:34px!important;max-height:none!important;margin:8px 0 0!important;padding:5px 12px!important;font-size:11px!important}
+@media(min-width:601px){
+ .container{max-width:1100px!important;margin:12px auto!important;padding:12px!important}
+ #dashboard{gap:10px!important}
+}
+
 </style></head><body>
 <header><h2>M.Onais Admin Panel</h2><p>Online Autos & Mega Mart · Private Shop Management</p></header>
 <div class="container"><div class="card" id="loginBox"><h3>Admin Login</h3><input id="email" type="email" placeholder="Admin Email" autocomplete="username"><input id="password" type="password" placeholder="Password" autocomplete="current-password"><button onclick="login()">Login</button><p id="loginMessage"></p></div>
