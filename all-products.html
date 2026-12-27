@@ -65,12 +65,13 @@ const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const money=n=>{const v=Number(n);return Number.isFinite(v)?"Rs. "+v.toLocaleString("en-PK"):"Price on request";};
 function image(p){let u=String(p.imageUrl||"").trim();if(/UNI-PEC|SDC-2500A/i.test(String(p.name||"")))return "./1797749116922.jpg";if(u.includes("github.com/")&&u.includes("/blob/")){const x=u.split("/");if(x.length>=8&&x[5]==="blob")u="https://raw.githubusercontent.com/"+x[3]+"/"+x[4]+"/"+x.slice(6).join("/");}return u;}
 function render(){
+ const allCategories=[...categories,...[...new Set(products.map(p=>String(p.category||"").trim()).filter(Boolean))].filter(n=>!categories.some(c=>c.name===n)).map(name=>({name,icon:"📦"}))];
  const q=$("productSearch").value.trim().toLowerCase();
  const matches=products.filter(p=>(active==="All"||p.category===active)&&(!q||[p.name,p.category,p.description].join(" ").toLowerCase().includes(q)));
  $("totalCount").textContent=matches.length+" item(s)";
- $("categoryFilters").innerHTML=[{name:"All",icon:"✦"},...categories].map(c=>'<button type="button" data-filter="'+esc(c.name)+'" class="'+(active===c.name?"active":"")+'">'+c.icon+" "+esc(c.name)+'</button>').join("");
+ $("categoryFilters").innerHTML=[{name:"All",icon:"✦"},...allCategories].map(c=>'<button type="button" data-filter="'+esc(c.name)+'" class="'+(active===c.name?"active":"")+'">'+c.icon+" "+esc(c.name)+'</button>').join("");
  $("categoryFilters").querySelectorAll("[data-filter]").forEach(b=>b.addEventListener("click",()=>{active=b.dataset.filter;render();}));
- const groups=active==="All"?categories:[categories.find(c=>c.name===active)||{name:active,icon:"📦"}];
+ const groups=active==="All"?allCategories:[allCategories.find(c=>c.name===active)||{name:active,icon:"📦"}];
  const sections=groups.map(c=>{
   const list=matches.filter(p=>p.category===c.name);
   if(active==="All"&&!q&&!list.length)return "";
