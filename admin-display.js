@@ -1,0 +1,32 @@
+import {getApp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import {getAuth,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+import {getFirestore,doc,getDoc,setDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+const ADMIN_EMAIL="anktk250@gmail.com",auth=getAuth(getApp()),db=getFirestore(getApp()),$=id=>document.getElementById(id),ref=doc(db,"siteSettings","ledDisplay"),msg=$("moLedMessage"),save=$("moLedSave"),files=$("moLedImages");let allowed=false;
+const status=t=>{if(msg)msg.textContent=t;};
+function preview(){const p=$("moLedPreview"),t=$("moLedPreviewText");if(!p||!t)return;t.textContent=$("moLedText").value||"M.Onais — اسکرین کا نمونہ";p.style.color=$("moLedTextColor").value;p.style.background=$("moLedBgColor").value;}
+["moLedText","moLedTextColor","moLedBgColor"].forEach(id=>$(id)?.addEventListener("input",preview));
+onAuthStateChanged(auth,async user=>{
+ allowed=!!user&&(user.email||"").toLowerCase()===ADMIN_EMAIL;const fold=$("moLedAdminFold");if(fold)fold.hidden=!allowed;if(!allowed)return;
+ try{const snap=await getDoc(ref);if(snap.exists()){const d=snap.data();$("moLedText").value=d.text||"";$("moLedSubtext").value=d.subtext||"";$("moLedTextColor").value=d.textColor||"#ffe77a";$("moLedBgColor").value=d.bgColor||"#07152f";$("moLedFont").value=d.font||"urdu";$("moLedSize").value=d.size||"medium";$("moLedEffect").value=d.effect||"3d";$("moLedMode").value=d.mode||"text";$("moLedActive").checked=d.active!==false;preview();}}
+ catch(e){status("پرانا ڈسپلے لوڈ نہیں ہوا: "+e.message);}
+});
+async function makeImage(file){
+ if(!file.type.startsWith("image/"))throw new Error("صرف تصویر منتخب کریں۔");
+ const bitmap=await createImageBitmap(file),scale=Math.min(1,800/Math.max(bitmap.width,bitmap.height)),canvas=document.createElement("canvas");
+ canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+ const ctx=canvas.getContext("2d");ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();
+ let q=.72,data=canvas.toDataURL("image/jpeg",q);while(data.length>150000&&q>.35){q-=.08;data=canvas.toDataURL("image/jpeg",q);}
+ if(data.length>180000)throw new Error("تصویر بہت بڑی ہے؛ چھوٹی تصویر منتخب کریں۔");return data;
+}
+save?.addEventListener("click",async()=>{
+ if(!allowed||!auth.currentUser||(auth.currentUser.email||"").toLowerCase()!==ADMIN_EMAIL){status("صرف مجاز ایڈمن یہ تبدیلی کر سکتا ہے۔");return;}
+ save.disabled=true;status("ڈسپلے محفوظ ہو رہا ہے...");
+ try{
+  const chosen=[...(files.files||[])];if(chosen.length>4)throw new Error("ایک وقت میں زیادہ سے زیادہ 4 تصاویر منتخب کریں۔");
+  let images=[];if(chosen.length){for(const f of chosen)images.push(await makeImage(f));}
+  else{const old=await getDoc(ref);images=old.exists()&&Array.isArray(old.data().images)?old.data().images:[];}
+  await setDoc(ref,{text:$("moLedText").value.trim(),subtext:$("moLedSubtext").value.trim(),textColor:$("moLedTextColor").value,bgColor:$("moLedBgColor").value,font:$("moLedFont").value,size:$("moLedSize").value,effect:$("moLedEffect").value,mode:$("moLedMode").value,images,active:$("moLedActive").checked,updatedAt:serverTimestamp(),updatedBy:auth.currentUser.email});
+  files.value="";status("محفوظ ہوگیا۔ ویب سائٹ کی LED اسکرین خود اپ ڈیٹ ہو جائے گی۔");
+ }catch(e){status("محفوظ نہیں ہوا: "+e.message);}finally{save.disabled=false;}
+});
+$("moLedClear")?.addEventListener("click",()=>{if(!allowed)return;$("moLedText").value="";$("moLedSubtext").value="";$("moLedMode").value="text";$("moLedActive").checked=true;preview();status("فارم صاف ہوگیا؛ ویب سائٹ پر تبدیلی لانے کے لیے محفوظ کریں۔");});
