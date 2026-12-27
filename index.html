@@ -1287,7 +1287,10 @@ const categories = [
 let products = [];
 let activeCategory="All";
 let allProductsExpanded=false;
+const SHARED_CART_KEY="mOnaisSharedCart";
 let cart=[];
+try{const saved=JSON.parse(localStorage.getItem(SHARED_CART_KEY)||"[]");if(Array.isArray(saved))cart=saved;}catch(e){cart=[];}
+
 
 function money(n){const value=Number(n);return Number.isFinite(value)?"Rs. "+value.toLocaleString("en-PK"):"Price on request";}
 function escapeHtml(value){
@@ -1454,7 +1457,8 @@ function filterCategory(name){
 }
 function addToCart(id){
  const p=products.find(x=>String(x.id)===String(id));
- const existing=cart.find(x=>x.id===id);
+ if(!p)return;
+ const existing=cart.find(x=>String(x.id)===String(id));
  if(existing)existing.qty++;
  else cart.push({...p,qty:1});
  updateCart();
@@ -1468,6 +1472,7 @@ function buyNow(id){
  openCart();
 }
 function updateCart(){
+ try{localStorage.setItem(SHARED_CART_KEY,JSON.stringify(cart));}catch(e){}
  document.getElementById("cartCount").textContent=cart.reduce((sum,item)=>sum+item.qty,0);
  document.getElementById("cartContents").innerHTML=cart.length?
   cart.map(item=>{
@@ -1499,7 +1504,8 @@ function updateCart(){
  const total=cart.reduce((sum,item)=>sum+(Number(item.price)||0)*item.qty,0);
  document.getElementById("cartTotal").textContent=hasUnknownPrice?"Price to be confirmed":money(total);
 }
-function removeItem(id){cart=cart.filter(x=>x.id!==id);updateCart();}
+function removeItem(id){cart=cart.filter(x=>String(x.id)!==String(id));updateCart();}
+window.addEventListener("storage",e=>{if(e.key===SHARED_CART_KEY){try{const v=JSON.parse(e.newValue||"[]");cart=Array.isArray(v)?v:[];}catch(err){cart=[];}updateCart();}});
 function openCart(){document.getElementById("cartOverlay").classList.add("show");updateCart();}
 function closeCart(){document.getElementById("cartOverlay").classList.remove("show");}
 function whatsappReady(){
