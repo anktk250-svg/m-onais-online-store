@@ -1303,6 +1303,21 @@ body{padding-bottom:100px!important}
  }
 }
 
+
+/* LED alignment and matching green edge: preserve its current size and width. */
+.mo-market-ribbon .mo-rainbow-led#moLedDisplay{
+  position:relative!important;
+  top:-3px!important;
+  border:2px solid #b8f1d0!important;
+  border-radius:6px!important;
+  box-sizing:border-box!important;
+}
+@media(max-width:700px){
+  .mo-market-ribbon .mo-rainbow-led#moLedDisplay{
+    transform:translateY(-3px) scaleX(2)!important;
+    top:0!important;
+  }
+}
 </style>
 </head>
 <body>
