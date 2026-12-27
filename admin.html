@@ -885,6 +885,72 @@ body{zoom:1!important}
   line-height:1.05!important;
  }
 }
+
+/* FINAL FIX: enforce a genuinely short expanded private-summary panel */
+#dashboard>details.private-summary{
+ box-sizing:border-box!important;
+ padding:4px!important;
+}
+#dashboard>details.private-summary[open]{
+ height:88px!important;
+ min-height:88px!important;
+ max-height:88px!important;
+ overflow:hidden!important;
+}
+#dashboard>details.private-summary>summary{
+ box-sizing:border-box!important;
+ height:34px!important;
+ min-height:34px!important;
+ max-height:34px!important;
+ padding:4px 8px!important;
+ line-height:1.2!important;
+ font-size:12px!important;
+}
+#dashboard>details.private-summary .private-summary-content{
+ box-sizing:border-box!important;
+ height:46px!important;
+ min-height:46px!important;
+ max-height:46px!important;
+ overflow:hidden!important;
+ padding:2px!important;
+}
+#dashboard>details.private-summary .stats{
+ display:grid!important;
+ grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ gap:2px!important;
+ height:42px!important;
+ min-height:42px!important;
+}
+#dashboard>details.private-summary .stats .stat{
+ display:flex!important;
+ flex-direction:column!important;
+ justify-content:center!important;
+ align-items:center!important;
+ box-sizing:border-box!important;
+ width:100%!important;
+ height:40px!important;
+ min-height:40px!important;
+ max-height:40px!important;
+ padding:2px 1px!important;
+ margin:0!important;
+ overflow:hidden!important;
+ white-space:nowrap!important;
+ text-align:center!important;
+ font-size:8px!important;
+ line-height:1.05!important;
+}
+#dashboard>details.private-summary .stats .stat strong{
+ display:block!important;
+ max-width:100%!important;
+ margin:1px 0 0!important;
+ overflow:hidden!important;
+ white-space:nowrap!important;
+ text-overflow:clip!important;
+ font-size:9px!important;
+ line-height:1.05!important;
+}
+#dashboard>details.private-summary .private-summary-content>p{display:none!important}
+
 </style></head><body>
 <header><h2>M.Onais Admin Panel</h2><p>Online Autos & Mega Mart · Private Shop Management</p></header>
 <div class="container"><div class="card" id="loginBox"><h3>Admin Login</h3><input id="email" type="email" placeholder="Admin Email" autocomplete="username"><input id="password" type="password" placeholder="Password" autocomplete="current-password"><button onclick="login()">Login</button><p id="loginMessage"></p></div>
