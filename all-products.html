@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071a35">
+<title>All Products | M.Onais</title>
+<style>
+:root{--navy:#071a35;--navy2:#173f70;--gold:#f4bd28;--ink:#17243a;--muted:#758196;--line:#e7eaf0;--bg:#f4f6fa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,"Noto Sans",sans-serif;padding-bottom:25px}
+header{background:linear-gradient(110deg,#071a35,#173f70);color:#fff;padding:18px 14px 20px}
+.top{max-width:1100px;margin:auto;display:flex;align-items:center;gap:12px}
+.back{width:40px;height:40px;flex:0 0 40px;border:1px solid #ffffff55;border-radius:12px;background:#ffffff16;color:#fff;font-size:23px}
+.brand{font:900 23px Georgia,serif;color:#ffe08a;letter-spacing:.4px}.sub{margin:4px 0 0;color:#e2eaf5;font-size:12px}
+main{max-width:1100px;margin:auto;padding:14px}
+.summary{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:2px 0 12px}
+.summary h1{margin:0;color:var(--navy);font:900 24px Georgia,serif}.count{background:#fff3cc;color:#755400;border:1px solid #f0d77f;padding:7px 11px;border-radius:20px;font-weight:900;font-size:12px;white-space:nowrap}
+.search{position:sticky;top:0;z-index:5;background:var(--bg);padding:5px 0 10px}
+.search input{width:100%;height:46px;border:1px solid #dce3ed;border-radius:12px;background:#fff;padding:0 14px;font-size:15px;outline:none}
+.search input:focus{border-color:#d3a51e;box-shadow:0 0 0 3px #f4bd2830}
+.filters{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:thin}
+.filters button{flex:0 0 auto;border:1px solid #dfe5ed;border-radius:22px;background:#fff;color:#40516a;padding:9px 13px;font-size:12px;font-weight:800}
+.filters button.active{background:var(--navy);border-color:var(--navy);color:#fff}
+.category{margin:12px 0 18px;background:#fff;border:1px solid var(--line);border-radius:15px;padding:12px;box-shadow:0 3px 12px #071a3508}
+.cat-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.cat-title{display:flex;align-items:center;gap:9px;min-width:0}.cat-icon{width:39px;height:39px;display:grid;place-items:center;border-radius:11px;background:#fff5d7;font-size:22px}
+.cat-title h2{margin:0;color:var(--navy);font:900 17px Georgia,serif}.cat-count{font-size:11px;color:var(--muted);white-space:nowrap}
+.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.product{min-width:0;border:1px solid #e8ecf2;border-radius:11px;overflow:hidden;background:#fff}
+.photo{height:clamp(120px,34vw,205px);display:grid;place-items:center;background:#f7f8fa;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:contain;padding:5px}
+.fallback{font-size:42px}
+.info{padding:9px}.category-name{font-size:9px;color:#8a94a3;font-weight:800}.name{margin:4px 0;color:#14243a;font-size:13px;line-height:1.35;font-weight:900;overflow-wrap:anywhere}
+.desc{margin:4px 0;color:#788496;font-size:10px;line-height:1.5;overflow-wrap:anywhere}
+.price{margin-top:7px;color:#987100;font-weight:900;font-size:13px}
+.empty{padding:28px 12px;text-align:center;color:#778397;background:#fff;border-radius:12px}
+@media(min-width:650px){.products{grid-template-columns:repeat(3,minmax(0,1fr))}.photo{height:190px}}
+@media(min-width:900px){.products{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header><div class="top"><button class="back" type="button" aria-label="Back to store" onclick="location.href='./index.html'">‹</button><div><div class="brand">M.ONAIS</div><p class="sub">Complete product catalogue · All shop categories</p></div></div></header>
+<main>
+ <div class="summary"><h1>All Products</h1><span class="count" id="totalCount">Loading…</span></div>
+ <div class="search"><input id="productSearch" type="search" placeholder="Search all products and categories…" autocomplete="off"></div>
+ <nav class="filters" id="categoryFilters" aria-label="Filter by category"></nav>
+ <div id="catalog"><div class="empty">Loading all products…</div></div>
+</main>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import {getFirestore,collection,getDocs} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+const firebaseConfig={apiKey:"AIzaSyBBKzsdOcR9PIod20CWfhoga1J-26eCqo",authDomain:"m-onais-store.firebaseapp.com",projectId:"m-onais-store",storageBucket:"m-onais-store.firebasestorage.app",messagingSenderId:"836592239993",appId:"1:836592239993:web:eb760627bd319500d75ba8",measurementId:"G-4FG680H3YZ"};
+const db=getFirestore(initializeApp(firebaseConfig));
+const categories=[
+{name:"Motorcycle Spare Parts",icon:"🏍️"},
+{name:"Bicycle Spare Parts",icon:"🚲"},
+{name:"Electrical Items",icon:"⚡"},
+{name:"Tools & Accessories",icon:"🛠️"},
+{name:"Kitchen Products",icon:"🍳"},
+{name:"General Products",icon:"🛍️"}
+];
+let products=[],active="All";
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=n=>{const v=Number(n);return Number.isFinite(v)?"Rs. "+v.toLocaleString("en-PK"):"Price on request";};
+function image(p){let u=String(p.imageUrl||"").trim();if(/UNI-PEC|SDC-2500A/i.test(String(p.name||"")))return "./1797749116922.jpg";if(u.includes("github.com/")&&u.includes("/blob/")){const x=u.split("/");if(x.length>=8&&x[5]==="blob")u="https://raw.githubusercontent.com/"+x[3]+"/"+x[4]+"/"+x.slice(6).join("/");}return u;}
+function render(){
+ const q=$("productSearch").value.trim().toLowerCase();
+ const matches=products.filter(p=>(active==="All"||p.category===active)&&(!q||[p.name,p.category,p.description].join(" ").toLowerCase().includes(q)));
+ $("totalCount").textContent=matches.length+" item(s)";
+ $("categoryFilters").innerHTML=[{name:"All",icon:"✦"},...categories].map(c=>'<button type="button" data-filter="'+esc(c.name)+'" class="'+(active===c.name?"active":"")+'">'+c.icon+" "+esc(c.name)+'</button>').join("");
+ $("categoryFilters").querySelectorAll("[data-filter]").forEach(b=>b.addEventListener("click",()=>{active=b.dataset.filter;render();}));
+ const groups=active==="All"?categories:[categories.find(c=>c.name===active)||{name:active,icon:"📦"}];
+ const sections=groups.map(c=>{
+  const list=matches.filter(p=>p.category===c.name);
+  if(active==="All"&&!q&&!list.length)return "";
+  if(!list.length)return "";
+  return '<section class="category"><div class="cat-head"><div class="cat-title"><span class="cat-icon">'+c.icon+'</span><h2>'+esc(c.name)+'</h2></div><span class="cat-count">'+list.length+' item(s)</span></div><div class="products">'+list.map(p=>{
+   const src=image(p);return '<article class="product"><div class="photo">'+(src?'<img src="'+esc(src)+'" alt="'+esc(p.name||"Product")+'" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\'">':'')+'<span class="fallback" '+(src?'style="display:none"':'')+'>'+(esc(p.icon||"📦"))+'</span></div><div class="info"><div class="category-name">'+esc(p.category||"Other")+'</div><div class="name">'+esc(p.name||"Unnamed item")+'</div>'+(p.description?'<p class="desc">'+esc(p.description)+'</p>':'')+'<div class="price">'+(p.price===null||p.price===undefined||p.price===""?"Price on request":money(p.price))+'</div></div></article>';
+  }).join("")+'</div></section>';
+ }).join("");
+ $("catalog").innerHTML=sections||'<div class="empty">No products found. Try another search or category.</div>';
+}
+$("productSearch").addEventListener("input",render);
+try{
+ const cached=localStorage.getItem("mOnaisPublicProductsCache");
+ if(cached){const parsed=JSON.parse(cached);if(Array.isArray(parsed)){products=parsed;render();}}
+}catch(e){console.warn("Product cache unavailable",e);}
+try{const snap=await getDocs(collection(db,"products"));products=snap.docs.map(d=>({id:d.id,...d.data()}));try{localStorage.setItem("mOnaisPublicProductsCache",JSON.stringify(products));}catch(e){}render();}
+catch(e){console.error(e);if(!products.length)$("catalog").innerHTML='<div class="empty">Products could not be loaded. Please check your internet connection and try again.</div>';}
+</script>
+</body>
+</html>
