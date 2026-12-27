@@ -1647,6 +1647,53 @@ body{padding-bottom:100px!important}
   width:100%!important;max-width:100%!important;min-width:0!important;
   transform:none!important;box-sizing:border-box!important;
 }
+
+/* SALE BANNER ONLY: preserve every uploaded image's complete natural proportions.
+   The image itself determines the banner height, whatever its dimensions or orientation. */
+.mo-sale-promo{
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow:hidden!important;
+}
+.mo-sale-banner{
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  line-height:0!important;
+  background:transparent!important;
+}
+.mo-sale-banner .mo-wide-ad{
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  line-height:0!important;
+  background:transparent!important;
+  overflow:visible!important;
+}
+.mo-sale-banner .mo-wide-ad img{
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  min-width:0!important;
+  min-height:0!important;
+  max-width:100%!important;
+  max-height:none!important;
+  margin:0 auto!important;
+  padding:0!important;
+  object-fit:contain!important;
+  object-position:center center!important;
+  background:transparent!important;
+}
+
 </style>
 </head>
 <body>
