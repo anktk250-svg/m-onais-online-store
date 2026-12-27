@@ -1177,7 +1177,12 @@ body{padding-bottom:100px!important}
 }
 @media(prefers-reduced-motion:reduce){.mo-bottom-nav .brand-center .os-letter{animation:none}}
 
-\n/* Selected-item count badge above the home-page bottom Cart icon. */\n.mo-bottom-nav button[data-mo-nav="cart"]{position:relative!important;overflow:visible!important}\n.mo-bottom-nav button[data-mo-nav="cart"]>span.mo-cart-badge:not(:first-child){position:absolute!important;top:1px!important;right:calc(50% - 25px)!important;z-index:8!important;display:grid!important;place-items:center!important;min-width:21px!important;height:21px!important;padding:0 5px!important;border:2px solid #fff!important;border-radius:20px!important;background:#e52d45!important;color:#fff!important;font-size:11px!important;font-weight:900!important;line-height:1!important;box-shadow:0 2px 6px #0003!important}\n.mo-bottom-nav button[data-mo-nav="cart"]>span.mo-cart-badge[hidden]{display:none!important}\n</style>
+
+/* Selected-item count badge above the home-page bottom Cart icon. */
+.mo-bottom-nav button[data-mo-nav="cart"]{position:relative!important;overflow:visible!important}
+.mo-bottom-nav button[data-mo-nav="cart"]>span.mo-cart-badge:not(:first-child){position:absolute!important;top:1px!important;right:calc(50% - 25px)!important;z-index:8!important;display:grid!important;place-items:center!important;min-width:21px!important;height:21px!important;padding:0 5px!important;border:2px solid #fff!important;border-radius:20px!important;background:#e52d45!important;color:#fff!important;font-size:11px!important;font-weight:900!important;line-height:1!important;box-shadow:0 2px 6px #0003!important}
+.mo-bottom-nav button[data-mo-nav="cart"]>span.mo-cart-badge[hidden]{display:none!important}
+</style>
 </head>
 <body>
 <main id="home"><span id="cartCount" hidden>0</span>
@@ -1473,7 +1478,10 @@ function buyNow(id){
 }
 function updateCart(){
  try{localStorage.setItem(SHARED_CART_KEY,JSON.stringify(cart));}catch(e){}
- const selectedQty=cart.reduce((sum,item)=>sum+(Number(item.qty)||0),0);\n document.getElementById("cartCount").textContent=selectedQty;\n const bottomBadge=document.getElementById("moBottomCartBadge");\n if(bottomBadge){bottomBadge.textContent=selectedQty;bottomBadge.hidden=selectedQty===0;}
+ const selectedQty=cart.reduce((sum,item)=>sum+(Number(item.qty)||0),0);
+ document.getElementById("cartCount").textContent=selectedQty;
+ const bottomBadge=document.getElementById("moBottomCartBadge");
+ if(bottomBadge){bottomBadge.textContent=selectedQty;bottomBadge.hidden=selectedQty===0;}
  document.getElementById("cartContents").innerHTML=cart.length?
   cart.map(item=>{
    const imageUrl=productImageUrl(item);
