@@ -63,7 +63,9 @@ const categories=[
 ];
 let products=[],active="All";
 const SHARED_CART_KEY="mOnaisSharedCart";let cart=[];
-try{const saved=JSON.parse(localStorage.getItem(SHARED_CART_KEY)||"[]");if(Array.isArray(saved))cart=saved;}catch(e){cart=[];}
+try{const saved=JSON.parse(localStorage.getItem(SHARED_CART_KEY)||"[]");if(Array.isArray(saved))cart=saved;
+ if(!cart.length){const previous=JSON.parse(localStorage.getItem("mOnaisCatalogueCart")||"{}");if(previous&&!Array.isArray(previous)&&typeof previous==="object"){cart=Object.values(previous).map(x=>({id:String(x.id),name:x.name,category:x.category||"",price:x.price??null,imageUrl:x.imageUrl||"",icon:x.icon||"📦",qty:Number(x.qty)||1}));if(cart.length)localStorage.setItem(SHARED_CART_KEY,JSON.stringify(cart));}}
+}catch(e){cart=[];}
 function saveCart(){try{localStorage.setItem(SHARED_CART_KEY,JSON.stringify(cart));}catch(e){}}
 function cartQty(){return cart.reduce((n,x)=>n+Number(x.qty||0),0);}
 function addToCart(id){const p=products.find(x=>String(x.id)===String(id));if(!p)return;const k=String(p.id);const existing=cart.find(x=>String(x.id)===k);if(existing)existing.qty++;else cart.push({...p,qty:1});saveCart();renderCart();const b=document.querySelector('[data-add-cart="'+CSS.escape(k)+'"]');if(b){b.textContent="✓ Added";setTimeout(()=>{if(b.isConnected)b.textContent="＋ Add to Cart";},1200);}}
