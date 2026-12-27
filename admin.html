@@ -721,24 +721,47 @@ body{zoom:1!important}
 }
 
 
-/* Private shop summary: half-width panel as requested */
+/* Private shop summary: restore full width and reduce its height */
 #dashboard>details.private-summary{
- width:50%!important;
- max-width:50%!important;
+ width:100%!important;
+ max-width:100%!important;
  min-width:0!important;
- align-self:flex-start!important;
+ align-self:stretch!important;
  box-sizing:border-box!important;
 }
 #dashboard>details.private-summary .stats{
- grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ gap:6px!important;
+}
+#dashboard>details.private-summary .stats .stat{
+ min-height:0!important;
+ padding:5px!important;
+ line-height:1.2!important;
+}
+#dashboard>details.private-summary>summary{
+ min-height:34px!important;
+ height:auto!important;
+ padding:5px 9px!important;
+ line-height:1.25!important;
+}
+#dashboard>details.private-summary .private-summary-content{
+ padding:5px!important;
+}
+#dashboard>details.private-summary .private-summary-content>p{
+ margin:4px 0 0!important;
 }
 @media(max-width:520px){
- #dashboard>details.private-summary{
-  width:50%!important;
-  max-width:50%!important;
- }
  #dashboard>details.private-summary .stats{
-  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:3px!important;
+ }
+ #dashboard>details.private-summary .stats .stat{
+  padding:3px!important;
+  font-size:8px!important;
+  overflow-wrap:anywhere!important;
+ }
+ #dashboard>details.private-summary .stats .stat strong{
+  font-size:10px!important;
  }
 }
 </style></head><body>
