@@ -982,6 +982,17 @@ body{zoom:1!important}
  }
 }
 
+
+
+/* Prevent the private summary accordion from shifting the page or nearby admin panels. */
+html,body,#dashboard,#dashboard>details.private-summary{
+ overflow-anchor:none!important;
+}
+#dashboard>details.private-summary{
+ position:relative!important;
+ scroll-margin-top:0!important;
+}
+
 </style></head><body>
 <header><h2>M.Onais Admin Panel</h2><p>Online Autos & Mega Mart · Private Shop Management</p></header>
 <div class="container"><div class="card" id="loginBox"><h3>Admin Login</h3><input id="email" type="email" placeholder="Admin Email" autocomplete="username"><input id="password" type="password" placeholder="Password" autocomplete="current-password"><button onclick="login()">Login</button><p id="loginMessage"></p></div>
@@ -1173,4 +1184,22 @@ remove?.addEventListener("click",async()=>{
  }catch(error){message.textContent="بینر حذف نہیں ہوا: "+(error?.message||"Firestore Rules چیک کریں۔");}
  finally{busy(false);}
 });</script>
+
+
+<script>
+/* Keep the private summary in place when it opens or closes on mobile. */
+(()=>{
+ const panel=document.querySelector("#dashboard>details.private-summary");
+ const summary=panel?.querySelector(":scope > summary");
+ if(!panel||!summary) return;
+ summary.addEventListener("click",()=>{
+  const savedY=window.scrollY||window.pageYOffset||0;
+  requestAnimationFrame(()=>{
+   window.scrollTo(0,savedY);
+   requestAnimationFrame(()=>window.scrollTo(0,savedY));
+  });
+ },{passive:true});
+})();
+</script>
+
 </body></html>
