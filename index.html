@@ -1349,13 +1349,15 @@ body{padding-bottom:100px!important}
    Keep the sale image and offer screen dimensions unchanged. */
 .mo-sale-promo{margin-top:-8px!important;}
 
-/* LED / font screen: remove every frame edge; preserve the actual display content and background. */
+/* FONT SCREEN: completely frameless display; retain its content and background. */
 .mo-market-ribbon #moLedDisplay,
+.mo-market-ribbon #moLedDisplay *,
+.mo-market-ribbon #moLedDisplay *::before,
+.mo-market-ribbon #moLedDisplay *::after,
 .mo-market-ribbon #moLedDisplay::before,
-.mo-market-ribbon #moLedDisplay::after,
-.mo-market-ribbon #moLedDisplay .mo-led-ads,
-.mo-market-ribbon #moLedDisplay .mo-led-ads img{
+.mo-market-ribbon #moLedDisplay::after{
   border:0!important;
+  border-width:0!important;
   border-style:none!important;
   outline:0!important;
   box-shadow:none!important;
