@@ -1758,3 +1758,16 @@ if(banner){onSnapshot(doc(db,"siteSettings","brandBanner"),snapshot=>{
 
 </body>
 </html>
+
+/* Final LED height correction: 45px on mobile and desktop; leave both buttons unchanged. */
+@media(max-width:700px){
+ .mo-market-ribbon .mo-rainbow-led#moLedDisplay{
+   height:45px!important;min-height:45px!important;max-height:45px!important;
+   align-self:center!important;box-sizing:border-box!important;
+ }
+}
+@media(min-width:701px){
+ .mo-market-ribbon .mo-rainbow-led#moLedDisplay{
+   height:45px!important;min-height:45px!important;max-height:45px!important;
+ }
+}
