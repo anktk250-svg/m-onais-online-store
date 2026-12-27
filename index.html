@@ -1388,6 +1388,32 @@ body{padding-bottom:100px!important}
   transform:none!important;
   box-sizing:border-box!important;
 }
+
+/* Requested: widen only the center LED screen; preserve both buttons and screen height. */
+.mo-market-ribbon .mo-action-row{
+  position:relative!important;
+  gap:0!important;
+  overflow:visible!important;
+}
+.mo-market-ribbon #moWhatsappRibbon,
+.mo-market-ribbon #moCollectAll{
+  flex:0 0 33%!important;
+  width:33%!important;
+  max-width:33%!important;
+  position:relative!important;
+  z-index:2!important;
+}
+.mo-market-ribbon .mo-rainbow-led#moLedDisplay{
+  flex:0 0 calc(34% + 20px)!important;
+  width:calc(34% + 20px)!important;
+  max-width:none!important;
+  min-width:0!important;
+  margin-left:-10px!important;
+  margin-right:-10px!important;
+  transform:none!important;
+  z-index:1!important;
+  box-sizing:border-box!important;
+}
 </style>
 </head>
 <body>
