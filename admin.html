@@ -966,11 +966,27 @@ body{zoom:1!important}
 #dashboard>details.private-summary .private-summary-content>p{display:block!important;margin:7px 2px 2px!important;font-size:10px!important;line-height:1.4!important}
 @media(max-width:520px){#dashboard>details.private-summary .stats{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important}#dashboard>details.private-summary .stats .stat{min-height:60px!important;padding:8px 6px!important;font-size:11px!important}#dashboard>details.private-summary .stats .stat strong{font-size:12px!important}#dashboard>details.private-summary>summary{min-height:48px!important;padding:11px 12px!important;font-size:14px!important}}
 
+
+/* Large professional icon for the private shop summary toggle */
+#dashboard>details.private-summary>summary{gap:12px!important}
+#dashboard>details.private-summary>summary .private-summary-icon{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ flex:0 0 48px!important;width:48px!important;height:48px!important;
+ border-radius:13px!important;background:linear-gradient(145deg,#ffe7a0,#f4bd28)!important;
+ border:2px solid #fff1c2!important;box-shadow:0 3px 9px rgba(0,0,0,.18)!important;
+ color:#071a35!important;font-size:30px!important;line-height:1!important;
+}
+@media(max-width:520px){
+ #dashboard>details.private-summary>summary .private-summary-icon{
+  flex-basis:44px!important;width:44px!important;height:44px!important;font-size:28px!important;
+ }
+}
+
 </style></head><body>
 <header><h2>M.Onais Admin Panel</h2><p>Online Autos & Mega Mart · Private Shop Management</p></header>
 <div class="container"><div class="card" id="loginBox"><h3>Admin Login</h3><input id="email" type="email" placeholder="Admin Email" autocomplete="username"><input id="password" type="password" placeholder="Password" autocomplete="current-password"><button onclick="login()">Login</button><p id="loginMessage"></p></div>
 <div id="dashboard" class="hidden"><div id="adminQuickNav" class="admin-quick-nav" aria-label="ایڈمن کے اہم حصے"><a href="#moAdsAdminCard" class="admin-nav-ad" onclick="event.preventDefault();window.toggleAdminSection('ads');">📢 اشتہارات</a><a href="#productForm" onclick="event.preventDefault();window.toggleAdminSection('product');">＋ نیا سامان</a><a href="#productList" onclick="event.preventDefault();window.toggleAdminSection('stock');">📦 اسٹاک</a><a href="#salesList" onclick="event.preventDefault();window.toggleAdminSection('sales');">🧾 فروخت</a></div>
-<details class="card admin-panel private-summary"><summary>🏪 دکان کا نجی خلاصہ</summary><div class="private-summary-content"><div class="stats"><div class="stat">خریداری لاگت<strong id="stockCost">Rs. 0</strong></div><div class="stat">فروخت مالیت<strong id="stockSaleValue">Rs. 0</strong></div><div class="stat">باقی تعداد<strong id="stockUnits">0</strong></div><div class="stat">فروخت<strong id="salesTotal">Rs. 0</strong></div></div><p class="muted">یہ مالی معلومات صرف ایڈمن اکاؤنٹ کے نجی inventory اور sales ریکارڈ سے آتی ہیں۔</p></div></details>
+<details class="card admin-panel private-summary"><summary><span class="private-summary-icon" aria-hidden="true">🏬</span><span>دکان کا نجی خلاصہ</span></summary><div class="private-summary-content"><div class="stats"><div class="stat">خریداری لاگت<strong id="stockCost">Rs. 0</strong></div><div class="stat">فروخت مالیت<strong id="stockSaleValue">Rs. 0</strong></div><div class="stat">باقی تعداد<strong id="stockUnits">0</strong></div><div class="stat">فروخت<strong id="salesTotal">Rs. 0</strong></div></div><p class="muted">یہ مالی معلومات صرف ایڈمن اکاؤنٹ کے نجی inventory اور sales ریکارڈ سے آتی ہیں۔</p></div></details>
 <details class="card admin-panel product-entry"><summary id="formTitle">＋ نیا سامان شامل کریں</summary><form id="productForm">
 <label>سامان کا نام</label><input id="productName" required placeholder="Product Name">
 <label>کیٹیگری</label><select id="category" required><option value="">Select Category</option><option>Motorcycle Spare Parts</option><option>Bicycle Spare Parts</option><option>Electrical Items</option><option>Tools & Accessories</option><option>Kitchen Products</option><option>Home & Living</option><option>General Products</option><option>More Products</option></select>
