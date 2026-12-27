@@ -16,10 +16,11 @@ function setWideAdMode(){
  const wide=$("moAdPlacement").value==="wide-banner";
  const fields=["moAdTitle","moAdSubtitle","moAdTargetType","moAdTargetId","moAdTargetUrl","moAdSort","moAdActive"];
  fields.forEach(id=>{
-  const el=$(id),label=el?.previousElementSibling;
-  if(el)el.closest("label")?.style.setProperty("display",wide?"none":"");
-  if(label?.tagName==="LABEL")label.style.display=wide?"none":"";
-  if(el)el.style.display=wide?"none":"";
+  const el=$(id);
+  if(!el)return;
+  const label=el.closest("label")|| (el.previousElementSibling?.tagName==="LABEL"?el.previousElementSibling:null);
+  if(label)label.style.display=wide?"none":"";
+  el.style.display=wide?"none":"";
  });
  $("moAdFormTitle").textContent=wide?"صرف تصویر اپلوڈ کریں":"نیا اشتہار شامل کریں";
  $("moAdSave").textContent=wide?"عام بڑا اشتہار اپلوڈ کریں":(editing?"تبدیلی محفوظ کریں":"اشتہار محفوظ کریں");
