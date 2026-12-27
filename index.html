@@ -1613,6 +1613,40 @@ body{padding-bottom:100px!important}
   width:100%!important;height:100%!important;object-fit:cover!important;
 }
 .mo-sale-promo #moOfferRail.mo-sale-offers .mo-offer-copy{display:none!important;}
+
+/* User-requested sizing: two action buttons 20% each, center LED gets 60%. */
+.mo-market-ribbon .mo-action-row{
+  grid-template-columns:minmax(0,20%) minmax(0,60%) minmax(0,20%)!important;
+}
+.mo-market-ribbon #moWhatsappRibbon,
+.mo-market-ribbon #moCollectAll{
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  height:30px!important;
+  min-height:30px!important;
+  max-height:30px!important;
+  box-sizing:border-box!important;
+}
+@media(max-width:420px){
+  .mo-market-ribbon .mo-action-row{grid-template-rows:30px!important}
+  .mo-market-ribbon #moWhatsappRibbon,
+  .mo-market-ribbon #moCollectAll{
+    height:30px!important;min-height:30px!important;max-height:30px!important;
+    padding:1px!important;gap:1px!important;
+  }
+  .mo-market-ribbon #moWhatsappRibbon .wa-icon{
+    width:15px!important;height:15px!important;flex-basis:15px!important;
+  }
+  .mo-market-ribbon #moCollectAll .gift{font-size:14px!important}
+  .mo-market-ribbon #moWhatsappRibbon b,
+  .mo-market-ribbon #moCollectAll b{font-size:7px!important;line-height:1!important}
+}
+/* Keep the center LED within its 60% grid column. */
+.mo-market-ribbon .mo-rainbow-led#moLedDisplay{
+  width:100%!important;max-width:100%!important;min-width:0!important;
+  transform:none!important;box-sizing:border-box!important;
+}
 </style>
 </head>
 <body>
