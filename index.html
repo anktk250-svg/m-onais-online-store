@@ -1318,6 +1318,32 @@ body{padding-bottom:100px!important}
     top:0!important;
   }
 }
+
+/* Reduce the sale banner height and its overlaid offer screen together; keep widths unchanged. */
+.mo-sale-promo,
+.mo-sale-banner,
+.mo-sale-banner .mo-wide-ad img{
+  height:clamp(150px,37vw,230px)!important;
+  min-height:clamp(150px,37vw,230px)!important;
+  max-height:230px!important;
+}
+.mo-sale-offers{
+  transform:translateY(-50%) scaleY(.55)!important;
+  transform-origin:center center!important;
+}
+@media(max-width:520px){
+  .mo-sale-promo,
+  .mo-sale-banner,
+  .mo-sale-banner .mo-wide-ad img{
+    height:clamp(138px,38.5vw,176px)!important;
+    min-height:clamp(138px,38.5vw,176px)!important;
+    max-height:176px!important;
+  }
+  .mo-sale-offers{
+    transform:translateY(-50%) scaleY(.55)!important;
+    transform-origin:center center!important;
+  }
+}
 </style>
 </head>
 <body>
