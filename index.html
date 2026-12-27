@@ -1771,3 +1771,21 @@ if(banner){onSnapshot(doc(db,"siteSettings","brandBanner"),snapshot=>{
    height:45px!important;min-height:45px!important;max-height:45px!important;
  }
 }
+
+
+/* Final clean LED: keep it inside its own ribbon column and remove all white edging. */
+.mo-market-ribbon .mo-rainbow-led#moLedDisplay{
+  width:100%!important;max-width:100%!important;min-width:0!important;
+  margin:0!important;transform:none!important;transform-origin:center!important;
+  height:45px!important;min-height:45px!important;max-height:45px!important;
+  border:0!important;outline:0!important;border-radius:0!important;
+  box-shadow:none!important;box-sizing:border-box!important;
+}
+.mo-market-ribbon .mo-rainbow-led#moLedDisplay:before,
+.mo-market-ribbon .mo-rainbow-led#moLedDisplay:after{
+  border:0!important;outline:0!important;box-shadow:none!important;
+}
+@media(max-width:700px){
+ .mo-market-ribbon .mo-action-row{overflow:hidden!important;}
+ .mo-market-ribbon .mo-rainbow-led#moLedDisplay{grid-column:2!important;grid-row:1!important;justify-self:stretch!important;align-self:center!important;pointer-events:none!important;}
+}
