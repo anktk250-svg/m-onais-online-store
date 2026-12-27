@@ -839,6 +839,47 @@ body{zoom:1!important}
   font-size:10px!important;
  }
 }
+
+/* Private summary: halve the expanded panel height by keeping all four figures on one compact row */
+#dashboard>details.private-summary .private-summary-content{
+ padding:2px!important;
+}
+#dashboard>details.private-summary .stats{
+ display:grid!important;
+ grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ gap:3px!important;
+}
+#dashboard>details.private-summary .stats .stat{
+ min-height:0!important;
+ height:auto!important;
+ padding:3px 2px!important;
+ font-size:8px!important;
+ line-height:1.05!important;
+}
+#dashboard>details.private-summary .stats .stat strong{
+ font-size:10px!important;
+ line-height:1.05!important;
+ margin-top:1px!important;
+}
+#dashboard>details.private-summary .private-summary-content>p{
+ display:none!important;
+}
+@media(max-width:520px){
+ #dashboard>details.private-summary .stats{
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:2px!important;
+ }
+ #dashboard>details.private-summary .stats .stat{
+  padding:2px 1px!important;
+  font-size:7px!important;
+  line-height:1.05!important;
+  overflow-wrap:anywhere!important;
+ }
+ #dashboard>details.private-summary .stats .stat strong{
+  font-size:9px!important;
+  line-height:1.05!important;
+ }
+}
 </style></head><body>
 <header><h2>M.Onais Admin Panel</h2><p>Online Autos & Mega Mart · Private Shop Management</p></header>
 <div class="container"><div class="card" id="loginBox"><h3>Admin Login</h3><input id="email" type="email" placeholder="Admin Email" autocomplete="username"><input id="password" type="password" placeholder="Password" autocomplete="current-password"><button onclick="login()">Login</button><p id="loginMessage"></p></div>
