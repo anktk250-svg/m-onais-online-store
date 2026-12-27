@@ -764,6 +764,81 @@ body{zoom:1!important}
   font-size:10px!important;
  }
 }
+
+/* Consistent dashboard box sizing; compact private summary */
+#dashboard>details.admin-panel>summary,
+#dashboard>details.brand-banner-panel>summary{
+ min-height:52px!important;
+ height:52px!important;
+ box-sizing:border-box!important;
+ padding:7px 10px!important;
+ display:flex!important;
+ align-items:center!important;
+ line-height:1.25!important;
+ font-size:13px!important;
+}
+#dashboard>details.admin-panel:not([open]),
+#dashboard>details.brand-banner-panel:not([open]){
+ min-height:52px!important;
+ height:52px!important;
+ box-sizing:border-box!important;
+ padding:0 8px!important;
+}
+#dashboard>details.admin-panel[open],
+#dashboard>details.brand-banner-panel[open]{
+ height:auto!important;
+ min-height:52px!important;
+}
+#dashboard>details.private-summary .private-summary-content{
+ padding:3px!important;
+}
+#dashboard>details.private-summary .stats{
+ display:grid!important;
+ grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ gap:4px!important;
+}
+#dashboard>details.private-summary .stats .stat{
+ min-height:0!important;
+ height:auto!important;
+ padding:4px!important;
+ font-size:9px!important;
+ line-height:1.15!important;
+ justify-content:center!important;
+}
+#dashboard>details.private-summary .stats .stat strong{
+ font-size:11px!important;
+ line-height:1.15!important;
+ margin-top:2px!important;
+}
+#dashboard>details.private-summary .private-summary-content>p{
+ font-size:8px!important;
+ line-height:1.2!important;
+ margin:3px 0 0!important;
+}
+@media(max-width:520px){
+ #dashboard>details.admin-panel>summary,
+ #dashboard>details.brand-banner-panel>summary{
+  min-height:48px!important;
+  height:48px!important;
+  font-size:12px!important;
+ }
+ #dashboard>details.admin-panel:not([open]),
+ #dashboard>details.brand-banner-panel:not([open]){
+  min-height:48px!important;
+  height:48px!important;
+ }
+ #dashboard>details.private-summary .stats{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:3px!important;
+ }
+ #dashboard>details.private-summary .stats .stat{
+  padding:3px!important;
+  font-size:8px!important;
+ }
+ #dashboard>details.private-summary .stats .stat strong{
+  font-size:10px!important;
+ }
+}
 </style></head><body>
 <header><h2>M.Onais Admin Panel</h2><p>Online Autos & Mega Mart · Private Shop Management</p></header>
 <div class="container"><div class="card" id="loginBox"><h3>Admin Login</h3><input id="email" type="email" placeholder="Admin Email" autocomplete="username"><input id="password" type="password" placeholder="Password" autocomplete="current-password"><button onclick="login()">Login</button><p id="loginMessage"></p></div>
