@@ -984,13 +984,84 @@ body{zoom:1!important}
 
 
 
-/* Prevent the private summary accordion from shifting the page or nearby admin panels. */
-html,body,#dashboard,#dashboard>details.private-summary{
- overflow-anchor:none!important;
+
+
+/* FINAL STRUCTURAL FIX: keep every dashboard panel in normal document flow.
+   Opening the private summary must push following panels down, never overlap them. */
+#dashboard{
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:stretch!important;
+ justify-content:flex-start!important;
+ height:auto!important;
+ min-height:0!important;
+ max-height:none!important;
+ grid-template-columns:none!important;
+ grid-template-rows:none!important;
+ grid-auto-rows:auto!important;
+ gap:10px!important;
+ overflow:visible!important;
 }
-#dashboard>details.private-summary{
- position:relative!important;
- scroll-margin-top:0!important;
+#dashboard>*{
+ position:static!important;
+ inset:auto!important;
+ float:none!important;
+ transform:none!important;
+ grid-area:auto!important;
+ align-self:stretch!important;
+ flex:0 0 auto!important;
+ width:100%!important;
+ height:auto!important;
+ min-height:0!important;
+ max-height:none!important;
+ margin:0!important;
+ box-sizing:border-box!important;
+}
+#dashboard>details.admin-panel,
+#dashboard>details.private-summary,
+#dashboard>details.brand-banner-panel{
+ display:block!important;
+ position:static!important;
+ height:auto!important;
+ min-height:0!important;
+ max-height:none!important;
+ overflow:visible!important;
+}
+#dashboard>details.admin-panel[open],
+#dashboard>details.private-summary[open],
+#dashboard>details.brand-banner-panel[open]{
+ display:block!important;
+ position:static!important;
+ height:auto!important;
+ min-height:0!important;
+ max-height:none!important;
+ overflow:visible!important;
+}
+#dashboard>details.admin-panel:not([open]),
+#dashboard>details.private-summary:not([open]),
+#dashboard>details.brand-banner-panel:not([open]){
+ height:auto!important;
+ min-height:0!important;
+ max-height:none!important;
+}
+#dashboard>#moAdsAdminCard:not([hidden]),
+#dashboard>#moBrandBannerPanel:not([hidden]){
+ display:block!important;
+ position:static!important;
+ flex:0 0 auto!important;
+ height:auto!important;
+ min-height:0!important;
+ max-height:none!important;
+ overflow:visible!important;
+ transform:none!important;
+}
+@media(max-width:600px){
+ #dashboard{gap:9px!important;padding-bottom:58px!important}
+ #dashboard>details.admin-panel>summary,
+ #dashboard>details.private-summary>summary,
+ #dashboard>details.brand-banner-panel>summary{
+  flex:none!important;
+ }
 }
 
 </style></head><body>
@@ -1186,20 +1257,5 @@ remove?.addEventListener("click",async()=>{
 });</script>
 
 
-<script>
-/* Keep the private summary in place when it opens or closes on mobile. */
-(()=>{
- const panel=document.querySelector("#dashboard>details.private-summary");
- const summary=panel?.querySelector(":scope > summary");
- if(!panel||!summary) return;
- summary.addEventListener("click",()=>{
-  const savedY=window.scrollY||window.pageYOffset||0;
-  requestAnimationFrame(()=>{
-   window.scrollTo(0,savedY);
-   requestAnimationFrame(()=>window.scrollTo(0,savedY));
-  });
- },{passive:true});
-})();
-</script>
 
 </body></html>
