@@ -1414,6 +1414,178 @@ body{padding-bottom:100px!important}
   z-index:1!important;
   box-sizing:border-box!important;
 }
+
+/* Stable three-part layout: WhatsApp | center LED | Collect All.
+   Overrides conflicting legacy ribbon rules without touching the main M.Onais banner. */
+.mo-market-ribbon{
+  display:block!important;
+  width:100%!important;
+  box-sizing:border-box!important;
+  margin:8px 0!important;
+  padding:0!important;
+  overflow:visible!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+.mo-market-ribbon .mo-action-row{
+  display:grid!important;
+  grid-template-columns:minmax(0,35%) minmax(0,30%) minmax(0,35%)!important;
+  grid-template-rows:64px!important;
+  align-items:center!important;
+  justify-content:stretch!important;
+  gap:0!important;
+  width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+  overflow:visible!important;
+}
+.mo-market-ribbon #moWhatsappRibbon,
+.mo-market-ribbon #moCollectAll{
+  display:flex!important;
+  position:relative!important;
+  z-index:2!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  height:64px!important;
+  min-height:64px!important;
+  max-height:64px!important;
+  box-sizing:border-box!important;
+  margin:0!important;
+  padding:7px 5px!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:6px!important;
+  border:1px solid!important;
+  border-radius:7px!important;
+  box-shadow:none!important;
+  white-space:normal!important;
+  text-align:center!important;
+  font-weight:800!important;
+}
+.mo-market-ribbon #moWhatsappRibbon{
+  border-color:#b8f1d0!important;
+  background:linear-gradient(135deg,#fff,#e3fff0)!important;
+  color:#087b48!important;
+}
+.mo-market-ribbon #moCollectAll{
+  border-color:#ffe7a0!important;
+  background:linear-gradient(135deg,#fff7d6,#ffd45b)!important;
+  color:#573900!important;
+}
+.mo-market-ribbon #moWhatsappRibbon b,
+.mo-market-ribbon #moCollectAll b{
+  display:block!important;
+  min-width:0!important;
+  font-size:clamp(11px,3vw,15px)!important;
+  line-height:1.15!important;
+  font-weight:800!important;
+  overflow-wrap:anywhere!important;
+}
+.mo-market-ribbon #moWhatsappRibbon .wa-icon{
+  display:block!important;
+  flex:0 0 28px!important;
+  width:28px!important;
+  height:28px!important;
+}
+.mo-market-ribbon #moCollectAll .gift{
+  flex:0 0 auto!important;
+  font-size:24px!important;
+  line-height:1!important;
+}
+.mo-market-ribbon .mo-rainbow-led#moLedDisplay{
+  display:flex!important;
+  position:relative!important;
+  z-index:1!important;
+  grid-column:2!important;
+  grid-row:1!important;
+  align-self:center!important;
+  justify-self:stretch!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  height:45px!important;
+  min-height:45px!important;
+  max-height:45px!important;
+  box-sizing:border-box!important;
+  margin:0!important;
+  padding:2px 3px!important;
+  transform:none!important;
+  top:auto!important;
+  overflow:hidden!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:1px!important;
+  border:1px solid #b8f1d0!important;
+  border-radius:0!important;
+  outline:0!important;
+  background:linear-gradient(135deg,#07152f,#153b68 48%,#07152f)!important;
+  box-shadow:inset 0 0 7px #0ea5e955!important;
+  color:#fff!important;
+  text-align:center!important;
+}
+.mo-market-ribbon #moLedDisplay .mo-led-copy{
+  display:flex!important;
+  position:relative!important;
+  z-index:2!important;
+  max-width:100%!important;
+  min-width:0!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+}
+.mo-market-ribbon #moLedDisplay strong{
+  max-width:100%!important;
+  font-size:clamp(8px,2.2vw,13px)!important;
+  line-height:1.1!important;
+}
+.mo-market-ribbon #moLedDisplay small{
+  max-width:100%!important;
+  font-size:clamp(5px,1.35vw,8px)!important;
+  line-height:1.05!important;
+}
+.mo-market-ribbon #moLedDisplay.has-image{padding:0!important}
+.mo-market-ribbon #moLedDisplay .mo-led-ads{
+  display:none;
+  position:absolute;
+  inset:0;
+  z-index:1;
+  align-items:center;
+  justify-content:center;
+  background:#07152f;
+}
+.mo-market-ribbon #moLedDisplay.has-image .mo-led-copy{display:none!important}
+.mo-market-ribbon #moLedDisplay.has-image .mo-led-ads{display:flex!important}
+.mo-market-ribbon #moLedDisplay .mo-led-ads img{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:contain!important;
+}
+@media(max-width:420px){
+  .mo-market-ribbon .mo-action-row{grid-template-rows:60px!important}
+  .mo-market-ribbon #moWhatsappRibbon,
+  .mo-market-ribbon #moCollectAll{
+    height:60px!important;
+    min-height:60px!important;
+    max-height:60px!important;
+    padding:5px 2px!important;
+    gap:3px!important;
+  }
+  .mo-market-ribbon #moWhatsappRibbon b,
+  .mo-market-ribbon #moCollectAll b{font-size:clamp(9px,2.8vw,12px)!important}
+  .mo-market-ribbon #moWhatsappRibbon .wa-icon{width:24px!important;height:24px!important;flex-basis:24px!important}
+  .mo-market-ribbon #moCollectAll .gift{font-size:20px!important}
+  .mo-market-ribbon .mo-rainbow-led#moLedDisplay{
+    height:45px!important;
+    min-height:45px!important;
+    max-height:45px!important;
+  }
+}
+
 </style>
 </head>
 <body>
