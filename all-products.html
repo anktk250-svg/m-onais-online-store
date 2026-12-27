@@ -62,13 +62,13 @@ const categories=[
 {name:"General Products",icon:"🛍️"}
 ];
 let products=[],active="All";
-const CART_KEY="mOnaisCatalogueCart";let cart={};
-try{cart=JSON.parse(localStorage.getItem(CART_KEY)||"{}")||{};}catch(e){cart={};}
-function saveCart(){try{localStorage.setItem(CART_KEY,JSON.stringify(cart));}catch(e){}}
-function cartQty(){return Object.values(cart).reduce((n,x)=>n+Number(x.qty||0),0);}
-function addToCart(id){const p=products.find(x=>String(x.id)===String(id));if(!p)return;const k=String(p.id);if(cart[k])cart[k].qty++;else cart[k]={id:k,name:p.name||"Unnamed item",price:p.price??null,qty:1};saveCart();renderCart();const b=document.querySelector('[data-add-cart="'+CSS.escape(k)+'"]');if(b){b.textContent="✓ Added";setTimeout(()=>{if(b.isConnected)b.textContent="＋ Add to Cart";},1200);}}
-function changeQty(id,d){if(!cart[id])return;cart[id].qty+=d;if(cart[id].qty<=0)delete cart[id];saveCart();renderCart();}
-function renderCart(){$("catalogueCartCount").textContent=cartQty();const a=Object.values(cart);$("catalogueCartItems").innerHTML=a.length?a.map(x=>'<div class="cart-line"><div class="cart-line-name">'+esc(x.name)+'</div><div class="cart-line-price">'+(x.price===null||x.price===""?"Price to be confirmed":money(Number(x.price)*x.qty))+'</div><div class="qty-controls"><button type="button" data-cart-qty="'+esc(x.id)+'" data-delta="-1">−</button><strong>'+x.qty+'</strong><button type="button" data-cart-qty="'+esc(x.id)+'" data-delta="1">＋</button></div></div>').join(""):'<div class="empty">Your cart is empty. Add products to collect them here.</div>';const u=a.some(x=>x.price===null||x.price==="");const t=a.reduce((n,x)=>n+(Number(x.price)||0)*x.qty,0);$("catalogueCartTotal").textContent=u?"Price to be confirmed":money(t);$("catalogueCartItems").querySelectorAll("[data-cart-qty]").forEach(b=>b.addEventListener("click",()=>changeQty(b.dataset.cartQty,Number(b.dataset.delta))));}
+const SHARED_CART_KEY="mOnaisSharedCart";let cart=[];
+try{const saved=JSON.parse(localStorage.getItem(SHARED_CART_KEY)||"[]");if(Array.isArray(saved))cart=saved;}catch(e){cart=[];}
+function saveCart(){try{localStorage.setItem(SHARED_CART_KEY,JSON.stringify(cart));}catch(e){}}
+function cartQty(){return cart.reduce((n,x)=>n+Number(x.qty||0),0);}
+function addToCart(id){const p=products.find(x=>String(x.id)===String(id));if(!p)return;const k=String(p.id);const existing=cart.find(x=>String(x.id)===k);if(existing)existing.qty++;else cart.push({...p,qty:1});saveCart();renderCart();const b=document.querySelector('[data-add-cart="'+CSS.escape(k)+'"]');if(b){b.textContent="✓ Added";setTimeout(()=>{if(b.isConnected)b.textContent="＋ Add to Cart";},1200);}}
+function changeQty(id,d){const item=cart.find(x=>String(x.id)===String(id));if(!item)return;item.qty+=d;if(item.qty<=0)cart=cart.filter(x=>String(x.id)!==String(id));saveCart();renderCart();}
+function renderCart(){$("catalogueCartCount").textContent=cartQty();$("catalogueCartItems").innerHTML=cart.length?cart.map(x=>'<div class="cart-line"><div class="cart-line-name">'+esc(x.name)+'</div><div class="cart-line-price">'+(x.price===null||x.price===""||x.price===undefined?"Price to be confirmed":money(Number(x.price)*x.qty))+'</div><div class="qty-controls"><button type="button" data-cart-qty="'+esc(x.id)+'" data-delta="-1">−</button><strong>'+x.qty+'</strong><button type="button" data-cart-qty="'+esc(x.id)+'" data-delta="1">＋</button></div></div>').join(""):'<div class="empty">Your cart is empty. Add products to collect them here.</div>';const u=cart.some(x=>x.price===null||x.price===""||x.price===undefined);const t=cart.reduce((n,x)=>n+(Number(x.price)||0)*x.qty,0);$("catalogueCartTotal").textContent=u?"Price to be confirmed":money(t);$("catalogueCartItems").querySelectorAll("[data-cart-qty]").forEach(b=>b.addEventListener("click",()=>changeQty(b.dataset.cartQty,Number(b.dataset.delta))));}
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const money=n=>{const v=Number(n);return Number.isFinite(v)?"Rs. "+v.toLocaleString("en-PK"):"Price on request";};
@@ -92,6 +92,7 @@ function render(){
  $("catalog").innerHTML=sections||'<div class="empty">No products found. Try another search or category.</div>';
  $("catalog").querySelectorAll("[data-add-cart]").forEach(b=>b.addEventListener("click",()=>addToCart(b.dataset.addCart)));
 }
+window.addEventListener("storage",e=>{if(e.key===SHARED_CART_KEY){try{const v=JSON.parse(e.newValue||"[]");cart=Array.isArray(v)?v:[];}catch(err){cart=[];}renderCart();}});
 $("productSearch").addEventListener("input",render);
 $("openCatalogueCart").addEventListener("click",()=>{$("moCatalogueCart").classList.add("show");renderCart();});
 $("closeCatalogueCart").addEventListener("click",()=> $("moCatalogueCart").classList.remove("show"));
