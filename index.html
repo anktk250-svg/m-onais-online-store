@@ -1860,8 +1860,8 @@ if(banner){onSnapshot(doc(db,"siteSettings","brandBanner"),snapshot=>{
 
 /* Final clean LED: keep it inside its own ribbon column and remove all white edging. */
 .mo-market-ribbon .mo-rainbow-led#moLedDisplay{
-  width:100%!important;max-width:100%!important;min-width:0!important;
-  margin:0!important;transform:none!important;transform-origin:center!important;
+  width:calc(100% + 4px)!important;max-width:none!important;min-width:0!important;
+  margin-left:-2px!important;margin-right:-2px!important;transform:none!important;transform-origin:center!important;
   height:40px!important;min-height:40px!important;max-height:40px!important;
   border:0!important;outline:0!important;border-radius:0!important;
   box-shadow:none!important;box-sizing:border-box!important;
