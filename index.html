@@ -1648,11 +1648,11 @@ body{padding-bottom:100px!important}
   transform:none!important;box-sizing:border-box!important;
 }
 
-/* SALE BANNER ONLY: preserve every uploaded image's complete natural proportions.
-   The image itself determines the banner height, whatever its dimensions or orientation. */
+/* SALE BANNER ONLY: keep the slot visible even when no active image is returned.
+   Uploaded images retain their full natural proportions and are never cropped. */
 .mo-sale-promo{
   height:auto!important;
-  min-height:0!important;
+  min-height:clamp(150px,37vw,230px)!important;
   max-height:none!important;
   overflow:hidden!important;
 }
@@ -1660,10 +1660,10 @@ body{padding-bottom:100px!important}
   display:block!important;
   width:100%!important;
   height:auto!important;
-  min-height:0!important;
+  min-height:clamp(150px,37vw,230px)!important;
   max-height:none!important;
-  line-height:0!important;
-  background:transparent!important;
+  line-height:normal!important;
+  background:linear-gradient(120deg,#092f27,#155b40)!important;
 }
 .mo-sale-banner .mo-wide-ad{
   display:block!important;
@@ -1675,7 +1675,7 @@ body{padding-bottom:100px!important}
   padding:0!important;
   border:0!important;
   border-radius:0!important;
-  line-height:0!important;
+  line-height:normal!important;
   background:transparent!important;
   overflow:visible!important;
 }
@@ -1692,6 +1692,19 @@ body{padding-bottom:100px!important}
   object-fit:contain!important;
   object-position:center center!important;
   background:transparent!important;
+}
+.mo-sale-banner>.mo-led-empty{
+  display:flex!important;
+  min-height:clamp(150px,37vw,230px)!important;
+  align-items:center!important;
+  justify-content:center!important;
+  padding:16px!important;
+  box-sizing:border-box!important;
+  color:#fff!important;
+  font-size:14px!important;
+  font-weight:800!important;
+  line-height:1.5!important;
+  text-align:center!important;
 }
 
 </style>
