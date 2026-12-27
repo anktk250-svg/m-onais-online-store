@@ -1064,6 +1064,20 @@ body{zoom:1!important}
  }
 }
 
+
+
+/* Keep the private summary and website banner settings as separate, stable rows. */
+#dashboard{display:flex!important;flex-direction:column!important;align-items:stretch!important}
+#dashboard>.private-summary{order:1!important;position:relative!important;inset:auto!important;transform:none!important}
+#dashboard>.product-entry{order:2!important}
+#dashboard>.inventory-panel{order:3!important}
+#dashboard>.sales-panel{order:4!important}
+#dashboard>#moAdsAdminCard{order:5!important;position:relative!important;inset:auto!important;transform:none!important}
+#dashboard>.brand-banner-panel{order:6!important;position:relative!important;inset:auto!important;transform:none!important}
+#dashboard>.private-summary,
+#dashboard>#moAdsAdminCard,
+#dashboard>.brand-banner-panel{flex:0 0 auto!important;height:auto!important;min-height:0!important;max-height:none!important}
+
 </style></head><body>
 <header><h2>M.Onais Admin Panel</h2><p>Online Autos & Mega Mart · Private Shop Management</p></header>
 <div class="container"><div class="card" id="loginBox"><h3>Admin Login</h3><input id="email" type="email" placeholder="Admin Email" autocomplete="username"><input id="password" type="password" placeholder="Password" autocomplete="current-password"><button onclick="login()">Login</button><p id="loginMessage"></p></div>
@@ -1185,11 +1199,12 @@ window.toggleAdminSection = function(which) {
   target.scrollIntoView({behavior:"smooth",block:"start"});
  }
 };
-/* Also keep the three native detail panels mutually exclusive. */
-document.querySelectorAll("#dashboard > details.admin-panel").forEach(panel => {
+/* Keep inventory accordions exclusive without touching the private summary
+   or the separate website-banner settings panel. */
+document.querySelectorAll("#dashboard > details.admin-panel:not(.private-summary):not(.brand-banner-panel)").forEach(panel => {
  panel.addEventListener("toggle", () => {
   if (!panel.open) return;
-  document.querySelectorAll("#dashboard > details.admin-panel").forEach(other => {
+  document.querySelectorAll("#dashboard > details.admin-panel:not(.private-summary):not(.brand-banner-panel)").forEach(other => {
    if (other !== panel) other.open = false;
   });
   const ads = document.getElementById("moAdsAdminCard");
