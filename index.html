@@ -1858,10 +1858,10 @@ if(banner){onSnapshot(doc(db,"siteSettings","brandBanner"),snapshot=>{
 }
 
 
-/* Final clean LED: keep it inside its own ribbon column and remove all white edging. */
+/* Final LED sizing: restore the clearly wider central screen while keeping both buttons unchanged. */
 .mo-market-ribbon .mo-rainbow-led#moLedDisplay{
-  width:calc(100% + 4px)!important;max-width:none!important;min-width:0!important;
-  margin-left:-2px!important;margin-right:-2px!important;transform:none!important;transform-origin:center!important;
+  width:100%!important;max-width:none!important;min-width:0!important;
+  margin:0!important;transform:none!important;transform-origin:center center!important;
   height:40px!important;min-height:40px!important;max-height:40px!important;
   border:0!important;outline:0!important;border-radius:0!important;
   box-shadow:none!important;box-sizing:border-box!important;
@@ -1871,6 +1871,9 @@ if(banner){onSnapshot(doc(db,"siteSettings","brandBanner"),snapshot=>{
   border:0!important;outline:0!important;box-shadow:none!important;
 }
 @media(max-width:700px){
- .mo-market-ribbon .mo-action-row{overflow:hidden!important;}
- .mo-market-ribbon .mo-rainbow-led#moLedDisplay{grid-column:2!important;grid-row:1!important;justify-self:stretch!important;align-self:center!important;pointer-events:none!important;}
+ .mo-market-ribbon .mo-action-row{overflow:visible!important;}
+ .mo-market-ribbon .mo-rainbow-led#moLedDisplay{
+   transform:scaleX(2)!important;transform-origin:center center!important;
+   align-self:center!important;pointer-events:none!important;z-index:5!important;
+ }
 }
