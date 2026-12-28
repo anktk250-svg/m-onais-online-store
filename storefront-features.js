@@ -13,9 +13,11 @@ function target(a){
   return;
  }
  if(a.targetType==="product"&&id){
-  const x=[...document.querySelectorAll("#productGrid [data-product-id]")].find(n=>String(n.dataset.productId)===id);
+  const all=[...document.querySelectorAll(".navinner a[data-cat]")].find(n=>n.dataset.cat==="All");
+  if(all)all.click();
   $("products")?.scrollIntoView({behavior:"smooth",block:"start"});
-  if(x)x.click();
+  const open=()=>{const x=[...document.querySelectorAll("#productGrid [data-product-id]")].find(n=>String(n.dataset.productId)===id);if(x)x.click();};
+  requestAnimationFrame(open);
   return;
  }
  const u=String(a.targetUrl||"").trim();
