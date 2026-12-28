@@ -1976,6 +1976,62 @@ body{padding-bottom:100px!important}
  }
 }
 
+
+
+/* SALE LED FIX: apply the existing sale-only transparent-image styling inside the document stylesheet. */
+/* SALE LED ONLY: remove the outer television frame; preserve screen size and contents. */
+.mo-sale-promo #moOfferRail.mo-sale-offers{
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  border-radius:0!important;
+  padding:0!important;
+}
+.mo-sale-promo #moOfferRail.mo-sale-offers::before{
+  display:none!important;
+  content:none!important;
+}
+
+
+/* SALE LED ONLY: remove remaining inner card and image borders so only the screen remains. */
+.mo-sale-promo #moOfferRail.mo-sale-offers .mo-offer-card{
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  border-radius:0!important;
+}
+.mo-sale-promo #moOfferRail.mo-sale-offers .mo-offer-card img{
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  border-radius:0!important;
+}
+
+
+/* SALE OFFER SCREEN ONLY: remove any remaining decorative edge from the screen and its contents.
+   Keep the 50x50 size, position, screen background, and product image unchanged. */
+.mo-sale-promo #moOfferRail.mo-sale-offers,
+.mo-sale-promo #moOfferRail.mo-sale-offers *,
+.mo-sale-promo #moOfferRail.mo-sale-offers *::before,
+.mo-sale-promo #moOfferRail.mo-sale-offers *::after{
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+}
+.mo-sale-promo #moOfferRail.mo-sale-offers::before,
+.mo-sale-promo #moOfferRail.mo-sale-offers::after,
+.mo-sale-promo #moOfferRail.mo-sale-offers *::before,
+.mo-sale-promo #moOfferRail.mo-sale-offers *::after{
+  content:none!important;
+  display:none!important;
+}
+.mo-sale-promo #moOfferRail.mo-sale-offers .mo-offer-card{
+  border-radius:0!important;
+}
+.mo-sale-promo #moOfferRail.mo-sale-offers .mo-offer-card img{
+  border-radius:0!important;
+}
+
 </style>
 </head>
 <body>
@@ -2431,91 +2487,3 @@ if(banner){onSnapshot(doc(db,"siteSettings","brandBanner"),snapshot=>{
 
 </body>
 </html>
-
-/* Final LED height correction: 45px on mobile and desktop; leave both buttons unchanged. */
-@media(max-width:700px){
- .mo-market-ribbon .mo-rainbow-led#moLedDisplay{
-   height:40px!important;min-height:40px!important;max-height:40px!important;
-   align-self:center!important;box-sizing:border-box!important;
- }
-}
-@media(min-width:701px){
- .mo-market-ribbon .mo-rainbow-led#moLedDisplay{
-   height:40px!important;min-height:40px!important;max-height:40px!important;
- }
-}
-
-
-/* Final LED sizing: restore the clearly wider central screen while keeping both buttons unchanged. */
-.mo-market-ribbon .mo-rainbow-led#moLedDisplay{
-  width:100%!important;max-width:none!important;min-width:0!important;
-  margin:0!important;transform:none!important;transform-origin:center center!important;
-  height:40px!important;min-height:40px!important;max-height:40px!important;
-  border:0!important;outline:0!important;border-radius:0!important;
-  box-shadow:none!important;box-sizing:border-box!important;
-}
-.mo-market-ribbon .mo-rainbow-led#moLedDisplay:before,
-.mo-market-ribbon .mo-rainbow-led#moLedDisplay:after{
-  border:0!important;outline:0!important;box-shadow:none!important;
-}
-@media(max-width:700px){
- .mo-market-ribbon .mo-action-row{overflow:visible!important;}
- .mo-market-ribbon .mo-rainbow-led#moLedDisplay{
-   transform:scaleX(2)!important;transform-origin:center center!important;
-   align-self:center!important;pointer-events:none!important;z-index:5!important;
- }
-}
-
-
-/* SALE LED ONLY: remove the outer television frame; preserve screen size and contents. */
-.mo-sale-promo #moOfferRail.mo-sale-offers{
-  border:0!important;
-  outline:0!important;
-  box-shadow:none!important;
-  border-radius:0!important;
-  padding:0!important;
-}
-.mo-sale-promo #moOfferRail.mo-sale-offers::before{
-  display:none!important;
-  content:none!important;
-}
-
-
-/* SALE LED ONLY: remove remaining inner card and image borders so only the screen remains. */
-.mo-sale-promo #moOfferRail.mo-sale-offers .mo-offer-card{
-  border:0!important;
-  outline:0!important;
-  box-shadow:none!important;
-  border-radius:0!important;
-}
-.mo-sale-promo #moOfferRail.mo-sale-offers .mo-offer-card img{
-  border:0!important;
-  outline:0!important;
-  box-shadow:none!important;
-  border-radius:0!important;
-}
-
-
-/* SALE OFFER SCREEN ONLY: remove any remaining decorative edge from the screen and its contents.
-   Keep the 50x50 size, position, screen background, and product image unchanged. */
-.mo-sale-promo #moOfferRail.mo-sale-offers,
-.mo-sale-promo #moOfferRail.mo-sale-offers *,
-.mo-sale-promo #moOfferRail.mo-sale-offers *::before,
-.mo-sale-promo #moOfferRail.mo-sale-offers *::after{
-  border:0!important;
-  outline:0!important;
-  box-shadow:none!important;
-}
-.mo-sale-promo #moOfferRail.mo-sale-offers::before,
-.mo-sale-promo #moOfferRail.mo-sale-offers::after,
-.mo-sale-promo #moOfferRail.mo-sale-offers *::before,
-.mo-sale-promo #moOfferRail.mo-sale-offers *::after{
-  content:none!important;
-  display:none!important;
-}
-.mo-sale-promo #moOfferRail.mo-sale-offers .mo-offer-card{
-  border-radius:0!important;
-}
-.mo-sale-promo #moOfferRail.mo-sale-offers .mo-offer-card img{
-  border-radius:0!important;
-}
