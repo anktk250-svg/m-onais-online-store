@@ -12,7 +12,7 @@ if(screen){
   screen.classList.remove("has-image","is-marquee","is-glow","is-3d");
   if(dataNow.active===false){headline.textContent="M.Onais";subline.textContent="ONLINE AUTOS & MEGA MART";return;}
   headline.textContent=String(dataNow.text||"M.Onais").slice(0,70);subline.textContent=String(dataNow.subtext||"ONLINE AUTOS & MEGA MART").slice(0,100);
-  screen.style.background=dataNow.bgColor||"#07152f";headline.style.color=dataNow.textColor||"#ffe77a";
+  screen.style.setProperty("--mo-led-bg",dataNow.bgColor||"#07152f");const c1=dataNow.textColor||"#ffe77a",c2=dataNow.textColor2||"#22d3ee";headline.style.setProperty("--mo-led-text-color",c1);headline.style.setProperty("--mo-led-text-color-2",c2);headline.classList.toggle("mo-led-two-colors",dataNow.textColorMode==="double");
   const fonts={urdu:'"Noto Nastaliq Urdu","Noto Naskh Arabic",serif',naskh:'"Noto Naskh Arabic",Tahoma,serif',english:'Arial,sans-serif',serif:'Georgia,serif'};
   headline.style.fontFamily=fonts[dataNow.font]||fonts.urdu;
   headline.style.fontSize=({small:"9px",medium:"12px",large:"15px"})[dataNow.size]||"12px";
