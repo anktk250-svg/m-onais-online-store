@@ -2521,3 +2521,56 @@ if(banner){onSnapshot(doc(db,"siteSettings","brandBanner"),snapshot=>{
 
 </body>
 </html>
+
+ 
+/* APPROVED FIX: general homepage ad uses the image's natural ratio; no crop or blank frame. */
+#adCarousel{
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  aspect-ratio:auto!important;
+  overflow:hidden!important;
+}
+#adCarouselTrack{
+  position:static!important;
+  inset:auto!important;
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+}
+#adCarousel .ad-slide,
+#adCarousel .ad-slide.is-active{
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  margin:0!important;
+  padding:0!important;
+  overflow:hidden!important;
+}
+#adCarousel .ad-slide-image{
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  margin:0!important;
+  padding:0!important;
+  overflow:hidden!important;
+  background:#fff!important;
+}
+#adCarousel .ad-slide-image img{
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  min-width:0!important;
+  min-height:0!important;
+  max-width:100%!important;
+  max-height:none!important;
+  margin:0!important;
+  padding:0!important;
+  object-fit:contain!important;
+  object-position:center center!important;
+}
