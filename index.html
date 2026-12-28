@@ -2196,3 +2196,17 @@ if(banner){onSnapshot(doc(db,"siteSettings","brandBanner"),snapshot=>{
    align-self:center!important;pointer-events:none!important;z-index:5!important;
  }
 }
+
+
+/* SALE LED ONLY: remove the outer television frame; preserve screen size and contents. */
+.mo-sale-promo #moOfferRail.mo-sale-offers{
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  border-radius:0!important;
+  padding:0!important;
+}
+.mo-sale-promo #moOfferRail.mo-sale-offers::before{
+  display:none!important;
+  content:none!important;
+}
