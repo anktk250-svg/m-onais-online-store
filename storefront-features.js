@@ -5,13 +5,27 @@ let ads=[],offerIndex=0,wideIndex=0,flashIndex=0,wideTimer=null,flashTimer=null,
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const img=a=>a.imageData||a.imageUrl||"";
 function target(a){
- if(a.targetType==="category"&&a.targetId){const x=[...document.querySelectorAll(".navinner a[data-cat]")].find(n=>n.dataset.cat===a.targetId);if(x)x.click();return;}
- if(a.targetType==="product"&&a.targetId){const x=document.querySelector('#productGrid [data-product-id="'+CSS.escape(String(a.targetId))+'"]');if(x)x.click();else $("products")?.scrollIntoView({behavior:"smooth"});return;}
- const u=String(a.targetUrl||"");if(u.startsWith("#"))document.querySelector(u)?.scrollIntoView({behavior:"smooth"});else if(/^https?:\/\//i.test(u))window.open(u,"_blank","noopener,noreferrer");
+ const id=String(a.targetId||"").trim();
+ if(a.targetType==="category"&&id){
+  const x=[...document.querySelectorAll(".navinner a[data-cat]")].find(n=>String(n.dataset.cat||"").trim().toLowerCase()===id.toLowerCase());
+  if(x){x.click();$("products")?.scrollIntoView({behavior:"smooth",block:"start"});}
+  else $("categories")?.scrollIntoView({behavior:"smooth",block:"start"});
+  return;
+ }
+ if(a.targetType==="product"&&id){
+  const x=[...document.querySelectorAll("#productGrid [data-product-id]")].find(n=>String(n.dataset.productId)===id);
+  $("products")?.scrollIntoView({behavior:"smooth",block:"start"});
+  if(x)x.click();
+  return;
+ }
+ const u=String(a.targetUrl||"").trim();
+ if(u.startsWith("#"))document.querySelector(u)?.scrollIntoView({behavior:"smooth",block:"start"});
+ else if(/^https?:\/\//i.test(u))window.location.assign(u);
+ else $("products")?.scrollIntoView({behavior:"smooth",block:"start"});
 }
 function card(a,light){return '<button class="mo-offer-card" type="button" data-ad-id="'+esc(a.id)+'">'+(img(a)?'<img src="'+esc(img(a))+'" alt="" loading="lazy">':'<span class="mo-offer-gift">🎁</span>')+'<span class="mo-offer-copy"><b>'+esc(a.title||"Special offer")+'</b><small>'+esc(a.subtitle||"Tap to explore")+'</small></span>'+(light?'<span class="mo-offer-arrow">›</span>':'')+'</button>';}
 function detail(a){const l=$("moOfferDetail");l.innerHTML='<div class="mo-offer-dialog" role="dialog" aria-modal="true"><button class="mo-offer-close" type="button">×</button>'+(img(a)?'<img class="mo-offer-detail-image" src="'+esc(img(a))+'" alt="">':'')+'<span class="mo-offer-label">M.ONAIS SPECIAL OFFER</span><h2>'+esc(a.title||"Special offer")+'</h2><p>'+esc(a.subtitle||"")+'</p><button class="mo-offer-action" type="button">View Offer ➜</button></div>';l.classList.add("show");l.querySelector(".mo-offer-close").onclick=()=>l.classList.remove("show");l.querySelector(".mo-offer-action").onclick=()=>{l.classList.remove("show");target(a);};}
-function allOffers(){const l=$("moOffersList"),list=ads.filter(a=>["top-offer","flash-sale","daily-choice"].includes(a.placement));l.innerHTML='<div class="mo-offers-dialog" role="dialog" aria-modal="true"><button class="mo-offer-close" type="button">×</button><span class="mo-offer-label">M.ONAIS</span><h2>Special Offers & Deals</h2><p>Browse current offers from our shop.</p>'+(list.length?'<div class="mo-offers-grid">'+list.map(a=>card(a,false)).join("")+'</div>':'<p class="mo-offers-empty">No special offers have been added yet.</p>')+'</div>';l.classList.add("show");l.querySelector(".mo-offer-close").onclick=()=>l.classList.remove("show");l.querySelectorAll("[data-ad-id]").forEach(b=>b.onclick=()=>{const a=list.find(x=>x.id===b.dataset.adId);l.classList.remove("show");if(a)detail(a);});}
+function allOffers(){const l=$("moOffersList"),list=ads.filter(a=>["top-offer","flash-sale","daily-choice"].includes(a.placement));l.innerHTML='<div class="mo-offers-dialog" role="dialog" aria-modal="true"><button class="mo-offer-close" type="button">×</button><span class="mo-offer-label">M.ONAIS</span><h2>Special Offers & Deals</h2><p>Browse current offers from our shop.</p>'+(list.length?'<div class="mo-offers-grid">'+list.map(a=>card(a,false)).join("")+'</div>':'<p class="mo-offers-empty">No special offers have been added yet.</p>')+'</div>';l.classList.add("show");l.querySelector(".mo-offer-close").onclick=()=>l.classList.remove("show");l.querySelectorAll("[data-ad-id]").forEach(b=>b.onclick=()=>{const a=list.find(x=>x.id===b.dataset.adId);l.classList.remove("show");if(a)target(a);});}
 function topOfferImages(){
  return ads.filter(a=>["top-offer","daily-choice"].includes(a.placement)&&!!img(a));
 }
@@ -27,7 +41,7 @@ function showTopOffer(){
  const a=top[offerIndex];
  rail.innerHTML='<button class="mo-offer-card mo-offer-image-only" type="button" data-ad-id="'+esc(a.id)+'"><img src="'+esc(img(a))+'" alt="'+esc(a.title||"Special offer")+'" loading="eager" decoding="async"></button>';
  const button=rail.querySelector("[data-ad-id]");
- if(button)button.onclick=()=>detail(a);
+ if(button)button.onclick=()=>target(a);
 }
 function render(){
  const top=ads.filter(a=>["top-offer","daily-choice"].includes(a.placement));
