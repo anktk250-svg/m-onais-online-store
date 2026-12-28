@@ -11,7 +11,8 @@ async function getBackgroundRemover(){
  $("moAdMessage").textContent="AI بیک گراؤنڈ ریموول ماڈل پہلی مرتبہ ڈاؤن لوڈ ہو رہا ہے؛ براہِ کرم صفحہ بند نہ کریں...";
  const lib=await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2");
  backgroundRemover=await lib.pipeline("background-removal","onnx-community/ormbg-ONNX",{
-  dtype:"q8",
+  device:"wasm",
+  dtype:"uint8",
   progress_callback:p=>{
    if(p&&p.status==="progress"&&Number.isFinite(p.progress)){
     $("moAdMessage").textContent="AI ماڈل ڈاؤن لوڈ ہو رہا ہے: "+Math.round(p.progress)+"%";
