@@ -2609,3 +2609,26 @@ if(banner){onSnapshot(doc(db,"siteSettings","brandBanner"),snapshot=>{
   background-clip:text!important;
   color:transparent!important;
 }
+
+
+/* FINAL FIX: apply admin-selected colors to the center LED only. */
+.mo-market-ribbon .mo-rainbow-led#moLedDisplay{
+  background:var(--mo-led-bg,#07152f)!important;
+}
+.mo-market-ribbon .mo-rainbow-led#moLedDisplay #moLedHeadline{
+  font-size:16px!important;
+  position:relative!important;
+  top:-2px!important;
+  background-image:none!important;
+  -webkit-background-clip:border-box!important;
+  background-clip:border-box!important;
+  color:var(--mo-led-text-color,#ffe77a)!important;
+  -webkit-text-fill-color:var(--mo-led-text-color,#ffe77a)!important;
+}
+.mo-market-ribbon .mo-rainbow-led#moLedDisplay #moLedHeadline.mo-led-two-colors{
+  background-image:linear-gradient(90deg,var(--mo-led-text-color,#ffe77a),var(--mo-led-text-color-2,#22d3ee))!important;
+  -webkit-background-clip:text!important;
+  background-clip:text!important;
+  color:transparent!important;
+  -webkit-text-fill-color:transparent!important;
+}
