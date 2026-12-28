@@ -12,17 +12,20 @@ function target(a){
 function card(a,light){return '<button class="mo-offer-card" type="button" data-ad-id="'+esc(a.id)+'">'+(img(a)?'<img src="'+esc(img(a))+'" alt="" loading="lazy">':'<span class="mo-offer-gift">🎁</span>')+'<span class="mo-offer-copy"><b>'+esc(a.title||"Special offer")+'</b><small>'+esc(a.subtitle||"Tap to explore")+'</small></span>'+(light?'<span class="mo-offer-arrow">›</span>':'')+'</button>';}
 function detail(a){const l=$("moOfferDetail");l.innerHTML='<div class="mo-offer-dialog" role="dialog" aria-modal="true"><button class="mo-offer-close" type="button">×</button>'+(img(a)?'<img class="mo-offer-detail-image" src="'+esc(img(a))+'" alt="">':'')+'<span class="mo-offer-label">M.ONAIS SPECIAL OFFER</span><h2>'+esc(a.title||"Special offer")+'</h2><p>'+esc(a.subtitle||"")+'</p><button class="mo-offer-action" type="button">View Offer ➜</button></div>';l.classList.add("show");l.querySelector(".mo-offer-close").onclick=()=>l.classList.remove("show");l.querySelector(".mo-offer-action").onclick=()=>{l.classList.remove("show");target(a);};}
 function allOffers(){const l=$("moOffersList"),list=ads.filter(a=>["top-offer","flash-sale","daily-choice"].includes(a.placement));l.innerHTML='<div class="mo-offers-dialog" role="dialog" aria-modal="true"><button class="mo-offer-close" type="button">×</button><span class="mo-offer-label">M.ONAIS</span><h2>Special Offers & Deals</h2><p>Browse current offers from our shop.</p>'+(list.length?'<div class="mo-offers-grid">'+list.map(a=>card(a,false)).join("")+'</div>':'<p class="mo-offers-empty">No special offers have been added yet.</p>')+'</div>';l.classList.add("show");l.querySelector(".mo-offer-close").onclick=()=>l.classList.remove("show");l.querySelectorAll("[data-ad-id]").forEach(b=>b.onclick=()=>{const a=list.find(x=>x.id===b.dataset.adId);l.classList.remove("show");if(a)detail(a);});}
+function topOfferImages(){
+ return ads.filter(a=>["top-offer","daily-choice"].includes(a.placement)&&!!img(a));
+}
 function showTopOffer(){
- const top=ads.filter(a=>["top-offer","daily-choice"].includes(a.placement));
+ const top=topOfferImages();
  const rail=$("moOfferRail");
  if(!rail)return;
  if(!top.length){
-  rail.innerHTML='<div class="mo-led-empty">M.ONAIS SPECIAL OFFERS<small>آفرز یہاں دکھائی دیں گی</small></div>';
+  rail.innerHTML="";
   return;
  }
  offerIndex=((offerIndex%top.length)+top.length)%top.length;
  const a=top[offerIndex];
- rail.innerHTML=card(a,true);
+ rail.innerHTML='<button class="mo-offer-card mo-offer-image-only" type="button" data-ad-id="'+esc(a.id)+'"><img src="'+esc(img(a))+'" alt="'+esc(a.title||"Special offer")+'" loading="eager" decoding="async"></button>';
  const button=rail.querySelector("[data-ad-id]");
  if(button)button.onclick=()=>detail(a);
 }
@@ -82,7 +85,7 @@ document.addEventListener("DOMContentLoaded",async()=>{
  document.querySelectorAll("[data-mo-nav]").forEach(b=>b.addEventListener("click",()=>{const a=b.dataset.moNav;if(a==="home")window.scrollTo({top:0,behavior:"smooth"});if(a==="catalogue")window.location.href="./all-products.html";if(a==="messages")window.contactWhatsApp?.();if(a==="categories")$("categories")?.scrollIntoView({behavior:"smooth"});if(a==="offers")allOffers();if(a==="cart")window.openCart?.();if(a==="account")service("Customer Support","Customer account sign-in is not enabled yet. Contact M.Onais for product availability and order support.");document.querySelectorAll("[data-mo-nav]").forEach(x=>x.classList.toggle("active",x===b));}));
  ["moOfferDetail","moOffersList","moServiceInfo"].forEach(id=>$(id)?.addEventListener("click",e=>{if(e.target.id===id)e.currentTarget.classList.remove("show");}));
  document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".mo-offer-layer").forEach(x=>x.classList.remove("show"));});
- try{const s=await getDocs(query(collection(db,"advertisements"),where("active","==",true)));ads=s.docs.map(d=>({id:d.id,...d.data()})).filter(a=>a.active===true).sort((a,b)=>Number(a.sortOrder||0)-Number(b.sortOrder||0));render();const top=ads.filter(a=>["top-offer","daily-choice"].includes(a.placement));if(top.length>1)offerTimer=setInterval(()=>{offerIndex=(offerIndex+1)%top.length;showTopOffer();},4000);if(ads.filter(a=>a.placement==="wide-banner"&&!!img(a)).length>1)wideTimer=setInterval(()=>showWide(wideIndex+1),4500);const flashAds=ads.filter(a=>a.placement==="flash-sale"&&!!img(a));if(flashAds.length>1)flashTimer=setInterval(()=>{flashIndex=(flashIndex+1)%flashAds.length;render();},5000);}catch(e){
+ try{const s=await getDocs(query(collection(db,"advertisements"),where("active","==",true)));ads=s.docs.map(d=>({id:d.id,...d.data()})).filter(a=>a.active===true).sort((a,b)=>Number(a.sortOrder||0)-Number(b.sortOrder||0));render();const top=topOfferImages();if(top.length>1)offerTimer=setInterval(()=>{offerIndex=(offerIndex+1)%top.length;showTopOffer();},4000);if(ads.filter(a=>a.placement==="wide-banner"&&!!img(a)).length>1)wideTimer=setInterval(()=>showWide(wideIndex+1),4500);const flashAds=ads.filter(a=>a.placement==="flash-sale"&&!!img(a));if(flashAds.length>1)flashTimer=setInterval(()=>{flashIndex=(flashIndex+1)%flashAds.length;render();},5000);}catch(e){
   console.error("M.Onais advertisement loading failed:",e);
   const flashBox=document.querySelector('[data-ad-slot="flash-sale"]');
   if(flashBox)flashBox.innerHTML='<div class="mo-led-empty">سیل بینر لوڈ نہیں ہو سکا۔ انٹرنیٹ یا Firebase اجازت میں مسئلہ ہے۔ صفحہ دوبارہ کھولیں۔</div>';
