@@ -3,11 +3,11 @@ import {getAuth,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/11.
 import {getFirestore,doc,getDoc,setDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 const ADMIN_EMAIL="anktk250@gmail.com",auth=getAuth(getApp()),db=getFirestore(getApp()),$=id=>document.getElementById(id),ref=doc(db,"siteSettings","ledDisplay"),msg=$("moLedMessage"),save=$("moLedSave"),files=$("moLedImages");let allowed=false;
 const status=t=>{if(msg)msg.textContent=t;};
-function preview(){const p=$("moLedPreview"),t=$("moLedPreviewText");if(!p||!t)return;t.textContent=$("moLedText").value||"M.Onais — اسکرین کا نمونہ";p.style.color=$("moLedTextColor").value;p.style.background=$("moLedBgColor").value;}
-["moLedText","moLedTextColor","moLedBgColor"].forEach(id=>$(id)?.addEventListener("input",preview));
+function preview(){const p=$("moLedPreview"),t=$("moLedPreviewText");if(!p||!t)return;t.textContent=$("moLedText").value||"M.Onais — اسکرین کا نمونہ";p.style.background=$("moLedBgColor").value;const c1=$("moLedTextColor").value,c2=$("moLedTextColor2").value,mode=$("moLedTextColorMode").value;if(mode==="double"){t.style.backgroundImage=`linear-gradient(90deg,${c1},${c2})`;t.style.backgroundClip="text";t.style.webkitBackgroundClip="text";t.style.color="transparent";}else{t.style.backgroundImage="none";t.style.backgroundClip="border-box";t.style.webkitBackgroundClip="border-box";t.style.color=c1;}}
+["moLedText","moLedTextColor","moLedTextColor2","moLedTextColorMode","moLedBgColor"].forEach(id=>$(id)?.addEventListener("input",preview));["moLedTextColorMode"].forEach(id=>$(id)?.addEventListener("change",preview));
 onAuthStateChanged(auth,async user=>{
  allowed=!!user&&(user.email||"").toLowerCase()===ADMIN_EMAIL;const fold=$("moLedAdminFold");if(fold)fold.hidden=!allowed;if(!allowed)return;
- try{const snap=await getDoc(ref);if(snap.exists()){const d=snap.data();$("moLedText").value=d.text||"";$("moLedSubtext").value=d.subtext||"";$("moLedTextColor").value=d.textColor||"#ffe77a";$("moLedBgColor").value=d.bgColor||"#07152f";$("moLedFont").value=d.font||"urdu";$("moLedSize").value=d.size||"medium";$("moLedEffect").value=d.effect||"3d";$("moLedMode").value=d.mode||"text";$("moLedActive").checked=d.active!==false;preview();}}
+ try{const snap=await getDoc(ref);if(snap.exists()){const d=snap.data();$("moLedText").value=d.text||"";$("moLedSubtext").value=d.subtext||"";$("moLedTextColor").value=d.textColor||"#ffe77a";$("moLedTextColor2").value=d.textColor2||"#22d3ee";$("moLedTextColorMode").value=d.textColorMode||"single";$("moLedBgColor").value=d.bgColor||"#07152f";$("moLedFont").value=d.font||"urdu";$("moLedSize").value=d.size||"medium";$("moLedEffect").value=d.effect||"3d";$("moLedMode").value=d.mode||"text";$("moLedActive").checked=d.active!==false;preview();}}
  catch(e){status("پرانا ڈسپلے لوڈ نہیں ہوا: "+e.message);}
 });
 async function makeImage(file){
@@ -25,7 +25,7 @@ save?.addEventListener("click",async()=>{
   const chosen=[...(files.files||[])];if(chosen.length>4)throw new Error("ایک وقت میں زیادہ سے زیادہ 4 تصاویر منتخب کریں۔");
   let images=[];if(chosen.length){for(const f of chosen)images.push(await makeImage(f));}
   else{const old=await getDoc(ref);images=old.exists()&&Array.isArray(old.data().images)?old.data().images:[];}
-  await setDoc(ref,{text:$("moLedText").value.trim(),subtext:$("moLedSubtext").value.trim(),textColor:$("moLedTextColor").value,bgColor:$("moLedBgColor").value,font:$("moLedFont").value,size:$("moLedSize").value,effect:$("moLedEffect").value,mode:$("moLedMode").value,images,active:$("moLedActive").checked,updatedAt:serverTimestamp(),updatedBy:auth.currentUser.email});
+  await setDoc(ref,{text:$("moLedText").value.trim(),subtext:$("moLedSubtext").value.trim(),textColor:$("moLedTextColor").value,textColor2:$("moLedTextColor2").value,textColorMode:$("moLedTextColorMode").value,bgColor:$("moLedBgColor").value,font:$("moLedFont").value,size:$("moLedSize").value,effect:$("moLedEffect").value,mode:$("moLedMode").value,images,active:$("moLedActive").checked,updatedAt:serverTimestamp(),updatedBy:auth.currentUser.email});
   files.value="";status("محفوظ ہوگیا۔ ویب سائٹ کی LED اسکرین خود اپ ڈیٹ ہو جائے گی۔");
  }catch(e){status("محفوظ نہیں ہوا: "+e.message);}finally{save.disabled=false;}
 });
