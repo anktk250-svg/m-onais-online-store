@@ -8,7 +8,7 @@ if(screen){
  function showText(){screen.classList.remove("has-image");}
  function showAd(){if(!slides.length)return;screen.classList.add("has-image");ads.innerHTML='<img src="'+slides[position]+'" alt="M.Onais advertisement">';}
  function render(data){
-  stop();dataNow=data||{};slides=Array.isArray(dataNow.images)?dataNow.images.filter(x=>typeof x==="string"&&x.startsWith("data:image/")):[];
+  stop();dataNow=data||{};subline.style.setProperty("color",dataNow.subtextColor||"#e8faff","important");slides=Array.isArray(dataNow.images)?dataNow.images.filter(x=>typeof x==="string"&&x.startsWith("data:image/")):[];
   screen.classList.remove("has-image","is-marquee","is-glow","is-3d");
   if(dataNow.active===false){headline.textContent="M.Onais";subline.textContent="ONLINE AUTOS & MEGA MART";return;}
   headline.textContent=String(dataNow.text||"M.Onais").slice(0,70);subline.textContent=String(dataNow.subtext||"ONLINE AUTOS & MEGA MART").slice(0,100);
