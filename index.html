@@ -2033,31 +2033,37 @@ body{padding-bottom:100px!important}
 }
 
 
-/* USER-APPROVED: reduce ONLY the large Sale Banner height to 65% on all screens.
-   Keep its existing position and width; preserve the full image without cropping.
+/* USER-APPROVED: keep the Sale Banner in its existing position and fit the
+   complete uploaded image at its natural 3:2 ratio. No cropping or stretching.
    Do not change the separate offer LED or the main M.Onais brand banner. */
-.mo-sale-promo,
-.mo-sale-banner,
-.mo-sale-banner .mo-wide-ad img,
-.mo-sale-banner>.mo-led-empty{
-  height:clamp(208px,27.3vw,286px)!important;
-  min-height:clamp(208px,27.3vw,286px)!important;
-  max-height:286px!important;
+.mo-sale-promo{
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+}
+.mo-sale-banner{
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+}
+.mo-sale-banner .mo-wide-ad{
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
 }
 .mo-sale-banner .mo-wide-ad img{
+  display:block!important;
   width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
   object-fit:contain!important;
   object-position:center center!important;
 }
-@media(max-width:520px){
-  .mo-sale-promo,
-  .mo-sale-banner,
-  .mo-sale-banner .mo-wide-ad img,
-  .mo-sale-banner>.mo-led-empty{
-    height:clamp(162.5px,46.8vw,214.5px)!important;
-    min-height:clamp(162.5px,46.8vw,214.5px)!important;
-    max-height:214.5px!important;
-  }
+.mo-sale-banner>.mo-led-empty{
+  min-height:220px!important;
+  height:auto!important;
+  max-height:none!important;
 }
 
 </style>
