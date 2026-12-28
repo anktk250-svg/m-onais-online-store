@@ -1829,6 +1829,89 @@ body{padding-bottom:100px!important}
  }
 }
 
+
+/* FINAL SMALL SALE OFFER LED: image-only, each image keeps its own aspect ratio. */
+.mo-sale-promo #moOfferRail.mo-sale-offers{
+  display:flex!important;
+  position:absolute!important;
+  z-index:60!important;
+  visibility:visible!important;
+  opacity:1!important;
+  left:7%!important;
+  top:50%!important;
+  transform:translateY(-50%)!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  box-sizing:border-box!important;
+  width:clamp(145px,38vw,300px)!important;
+  max-width:82%!important;
+  height:clamp(70px,20vw,120px)!important;
+  min-height:0!important;
+  max-height:120px!important;
+  padding:0!important;
+  gap:6px!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  border:0!important;
+  outline:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  scrollbar-width:none!important;
+}
+.mo-sale-promo #moOfferRail.mo-sale-offers::-webkit-scrollbar{display:none!important}
+.mo-sale-promo #moOfferRail.mo-sale-offers .mo-offer-card{
+  display:flex!important;
+  flex:0 0 auto!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:fit-content!important;
+  max-width:100%!important;
+  height:100%!important;
+  min-width:0!important;
+  min-height:0!important;
+  max-height:100%!important;
+  margin:0!important;
+  padding:0!important;
+  gap:0!important;
+  overflow:hidden!important;
+  border:0!important;
+  outline:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.mo-sale-promo #moOfferRail.mo-sale-offers .mo-offer-card img{
+  display:block!important;
+  flex:0 1 auto!important;
+  width:auto!important;
+  height:auto!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  border:0!important;
+  outline:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.mo-sale-promo #moOfferRail.mo-sale-offers .mo-offer-copy,
+.mo-sale-promo #moOfferRail.mo-sale-offers .mo-offer-arrow{
+  display:none!important;
+}
+@media(max-width:520px){
+  .mo-sale-promo #moOfferRail.mo-sale-offers{
+    left:5%!important;
+    width:clamp(135px,42vw,230px)!important;
+    max-width:88%!important;
+    height:clamp(64px,20vw,100px)!important;
+    max-height:100px!important;
+    gap:5px!important;
+  }
+}
+
 </style>
 </head>
 <body>
