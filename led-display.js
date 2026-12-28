@@ -15,7 +15,7 @@ if(screen){
   screen.style.background=dataNow.bgColor||"#07152f";headline.style.color=dataNow.textColor||"#ffe77a";
   const fonts={urdu:'"Noto Nastaliq Urdu","Noto Naskh Arabic",serif',naskh:'"Noto Naskh Arabic",Tahoma,serif',english:'Arial,sans-serif',serif:'Georgia,serif'};
   headline.style.fontFamily=fonts[dataNow.font]||fonts.urdu;
-  headline.style.fontSize=({small:"9px",medium:"12px",large:"15px"})[dataNow.size]||"12px";
+  headline.style.fontSize=({small:"12px",medium:"15px",large:"18px"})[dataNow.size]||"15px";
   if(dataNow.effect==="marquee")screen.classList.add("is-marquee");
   if(dataNow.effect==="glow")screen.classList.add("is-glow");
   if(dataNow.effect==="3d")screen.classList.add("is-3d");
