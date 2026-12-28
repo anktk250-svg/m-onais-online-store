@@ -1,0 +1,40 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email == "anktk250@gmail.com";
+    }
+
+    match /products/{productId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /inventory/{productId} {
+      allow read, write: if isAdmin();
+    }
+
+    match /sales/{saleId} {
+      allow read, write: if isAdmin();
+    }
+
+    match /advertisements/{adId} {
+      allow read: if resource.data.active == true || isAdmin();
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Public visitors may read an image only when its parent ad is active.
+    // The administrator may read/write images for active or inactive ads.
+    match /advertisementImages/{adId} {
+      allow read: if isAdmin()
+        || get(/databases/$(database)/documents/advertisements/$(adId)).data.active == true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /siteSettings/{settingId} {
+      allow read: if settingId == "brandBanner";
+      allow create, update, delete: if settingId == "brandBanner" && isAdmin();
+    }
+  }
+}
