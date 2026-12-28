@@ -24,8 +24,6 @@ service cloud.firestore {
       allow create, update, delete: if isAdmin();
     }
 
-    // Public visitors may read an image only when its parent ad is active.
-    // The administrator may read/write images for active or inactive ads.
     match /advertisementImages/{adId} {
       allow read: if isAdmin()
         || get(/databases/$(database)/documents/advertisements/$(adId)).data.active == true;
@@ -33,8 +31,8 @@ service cloud.firestore {
     }
 
     match /siteSettings/{settingId} {
-      allow read: if settingId == "brandBanner";
-      allow create, update, delete: if settingId == "brandBanner" && isAdmin();
+      allow read: if settingId in ["brandBanner", "ledDisplay"];
+      allow create, update, delete: if settingId in ["brandBanner", "ledDisplay"] && isAdmin();
     }
   }
 }
