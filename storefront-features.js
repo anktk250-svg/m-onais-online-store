@@ -45,7 +45,8 @@ function showTopOffer(){
  offerIndex=((offerIndex%top.length)+top.length)%top.length;
  const a=top[offerIndex];
  rail.innerHTML='<button class="mo-offer-card mo-offer-image-only" type="button" data-ad-id="'+esc(a.id)+'"><img src="'+esc(img(a))+'" alt="'+esc(a.title||"Special offer")+'" loading="eager" decoding="async" fetchpriority="high" decoding="async"></button>';
- bindAdImages(rail);\n const button=rail.querySelector("[data-ad-id]");
+ bindAdImages(rail);
+ const button=rail.querySelector("[data-ad-id]");
  if(button)button.onclick=()=>target(a);
 }
 function showFlash(){
@@ -61,7 +62,8 @@ function showFlash(){
  }
  const a=flash[flashIndex%flash.length];
  flashBox.innerHTML='<button class="mo-wide-ad" type="button" data-flash-id="'+esc(a.id)+'"><img src="'+esc(img(a))+'" alt="'+esc(a.title||"Sale offer")+'" loading="eager" decoding="async" fetchpriority="high"></button>';
- bindAdImages(flashBox);\n flashBox.querySelector("button").onclick=()=>target(a);
+ bindAdImages(flashBox);
+ flashBox.querySelector("button").onclick=()=>target(a);
 }
 function render(){
  const top=ads.filter(a=>["top-offer","daily-choice"].includes(a.placement));
@@ -74,7 +76,8 @@ function render(){
    wideIndex=wideIndex%hero.length;
    track.innerHTML=hero.map((a,i)=>'<article class="ad-slide '+(i===wideIndex?'is-active':'')+'" data-mo-hero-id="'+esc(a.id)+'" role="button" tabindex="0"><div class="ad-slide-image"><img src="'+esc(img(a))+'" alt="'+esc(a.title||"Advertisement")+'" decoding="async" loading="'+(i===wideIndex?'eager':'lazy')+'">'+(a.overlayText||a.overlaySubtext?'<div class="mo-hero-overlay mo-font-'+esc(a.overlayFont||"urdu")+' mo-size-'+esc(a.overlaySize||"medium")+'" style="--mo-hero-text-color:'+esc(a.overlayColor||"#ffffff")+'"><strong>'+esc(a.overlayText||"")+'</strong>'+(a.overlaySubtext?'<span>'+esc(a.overlaySubtext)+'</span>':'')+'</div>':'')+'</div></article>').join("");
    if(dots)dots.innerHTML=hero.map((a,i)=>'<button type="button" class="ad-dot '+(i===wideIndex?'active':'')+'" data-mo-hero-dot="'+i+'" aria-label="Show advertisement '+(i+1)+'"></button>').join("");
-   bindAdImages(track);\n   track.querySelectorAll("[data-mo-hero-id]").forEach(b=>{const open=()=>{const a=hero.find(x=>x.id===b.dataset.moHeroId);if(a)target(a);};b.addEventListener("click",open);b.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open();}});});
+   bindAdImages(track);
+   track.querySelectorAll("[data-mo-hero-id]").forEach(b=>{const open=()=>{const a=hero.find(x=>x.id===b.dataset.moHeroId);if(a)target(a);};b.addEventListener("click",open);b.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open();}});});
    dots?.querySelectorAll("[data-mo-hero-dot]").forEach(b=>b.onclick=e=>{e.stopPropagation();showWide(Number(b.dataset.moHeroDot));});
   }else{
    /* No separately uploaded wide banner: keep the existing product-based
@@ -87,7 +90,8 @@ function render(){
  const dailyBox=document.querySelector('[data-ad-slot="daily-choice"]');
  if(dailyBox){
   dailyBox.innerHTML=daily.map(a=>'<button class="mo-wide-ad" type="button" data-daily-id="'+esc(a.id)+'">'+(img(a)?'<img src="'+esc(img(a))+'" alt="'+esc(a.title||"Offer")+'" loading="lazy" decoding="async">':'<span>'+esc(a.title||"Special offer")+'</span>')+'</button>').join("");
-  bindAdImages(dailyBox);\n  dailyBox.querySelectorAll("[data-daily-id]").forEach(b=>b.onclick=()=>{const a=daily.find(x=>x.id===b.dataset.dailyId);if(a)target(a);});
+  bindAdImages(dailyBox);
+  dailyBox.querySelectorAll("[data-daily-id]").forEach(b=>b.onclick=()=>{const a=daily.find(x=>x.id===b.dataset.dailyId);if(a)target(a);});
  }
 }
 function showWide(index){
