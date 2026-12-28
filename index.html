@@ -2210,3 +2210,18 @@ if(banner){onSnapshot(doc(db,"siteSettings","brandBanner"),snapshot=>{
   display:none!important;
   content:none!important;
 }
+
+
+/* SALE LED ONLY: remove remaining inner card and image borders so only the screen remains. */
+.mo-sale-promo #moOfferRail.mo-sale-offers .mo-offer-card{
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  border-radius:0!important;
+}
+.mo-sale-promo #moOfferRail.mo-sale-offers .mo-offer-card img{
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  border-radius:0!important;
+}
