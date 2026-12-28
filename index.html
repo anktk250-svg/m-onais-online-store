@@ -2588,3 +2588,24 @@ if(banner){onSnapshot(doc(db,"siteSettings","brandBanner"),snapshot=>{
   position:relative!important;
   top:-2px!important;
 }
+
+
+/* Restore live admin-selected LED background and headline colors; retain 16px upper text and its raised position. */
+.mo-market-ribbon #moLedDisplay{
+  background:var(--mo-led-bg,#07152f)!important;
+}
+.mo-market-ribbon #moLedDisplay strong{
+  font-size:16px!important;
+  position:relative!important;
+  top:-2px!important;
+  color:var(--mo-led-text-color,#ffe77a)!important;
+  background-image:none!important;
+  -webkit-background-clip:border-box!important;
+  background-clip:border-box!important;
+}
+.mo-market-ribbon #moLedDisplay strong.mo-led-two-colors{
+  background-image:linear-gradient(90deg,var(--mo-led-text-color,#ffe77a),var(--mo-led-text-color-2,#22d3ee))!important;
+  -webkit-background-clip:text!important;
+  background-clip:text!important;
+  color:transparent!important;
+}
