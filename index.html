@@ -2481,7 +2481,7 @@ loadStoreProducts();
 updateCart();
 </script>
 <script type="module" src="storefront-features.js"></script>
-<script type="module" src="led-display.js?v=65"></script>
+<script type="module" src="led-display.js?v=66"></script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).then(reg=>reg.update()).catch(err=>console.error("PWA setup:",err)));}</script>
 <script type="module">
 import {getApp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
@@ -2632,3 +2632,7 @@ if(banner){onSnapshot(doc(db,"siteSettings","brandBanner"),snapshot=>{
   color:transparent!important;
   -webkit-text-fill-color:transparent!important;
 }
+
+/* Flowing rainbow colors on upper LED headline only */
+@keyframes moLedRainbowFlow{0%{background-position:0% 50%}100%{background-position:100% 50%}}
+.mo-market-ribbon #moLedDisplay #moLedHeadline.mo-led-rainbow-flow{-webkit-background-size:300% 100%!important;background-size:300% 100%!important;animation:moLedRainbowFlow 4s linear infinite!important;-webkit-animation:moLedRainbowFlow 4s linear infinite!important}
