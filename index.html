@@ -2611,3 +2611,31 @@ if(banner){onSnapshot(doc(db,"siteSettings","brandBanner"),snapshot=>{
   object-fit:contain!important;
   object-position:center center!important;
 }
+
+/* LED text fix: keep the lower line unglowing and make marquee text visible. */
+.mo-market-ribbon #moLedDisplay small{
+  text-shadow:none!important;
+  filter:none!important;
+}
+.mo-market-ribbon #moLedDisplay.is-marquee .mo-led-copy{
+  position:relative!important;
+  width:100%!important;
+  overflow:hidden!important;
+}
+.mo-market-ribbon #moLedDisplay.is-marquee #moLedHeadline{
+  position:absolute!important;
+  left:100%!important;
+  top:50%!important;
+  width:max-content!important;
+  max-width:none!important;
+  overflow:visible!important;
+  white-space:nowrap!important;
+  text-overflow:clip!important;
+  transform:translateY(-50%)!important;
+  animation:moLedMarqueeVisible 8s linear infinite!important;
+}
+@keyframes moLedMarqueeVisible{
+  from{left:100%;transform:translateY(-50%)}
+  to{left:-100%;transform:translateY(-50%)}
+}
+
