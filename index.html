@@ -2067,42 +2067,6 @@ body{padding-bottom:100px!important}
 }
 
 
-/* Approved scoped enhancement: make only the central M.Onais LED message larger, colorful and glowing. */
-#moLedDisplay .mo-led-copy strong,
-#moLedDisplay .mo-led-copy small{
-  display:block!important;
-  max-width:100%!important;
-  background-image:linear-gradient(90deg,#fff36a 0%,#ff7bce 22%,#63e8ff 45%,#8dff9a 68%,#ffe66d 86%,#ff7bce 100%)!important;
-  background-size:250% 100%!important;
-  background-position:0% 50%;
-  -webkit-background-clip:text!important;
-  background-clip:text!important;
-  color:transparent!important;
-  -webkit-text-fill-color:transparent!important;
-  filter:drop-shadow(0 0 2px #ffffffcc) drop-shadow(0 0 5px #20dfffaa);
-  animation:moLedRainbowWords 4s linear infinite,moLedWordGlow 1.5s ease-in-out infinite alternate!important;
-}
-#moLedDisplay .mo-led-copy strong{
-  font-size:clamp(13px,3.8vw,19px)!important;
-  line-height:1.28!important;
-  font-weight:1000!important;
-  white-space:nowrap!important;
-}
-#moLedDisplay .mo-led-copy small{
-  font-size:clamp(9px,2.5vw,13px)!important;
-  line-height:1.25!important;
-  font-weight:900!important;
-  white-space:nowrap!important;
-}
-@keyframes moLedRainbowWords{
-  0%{background-position:0% 50%}
-  100%{background-position:250% 50%}
-}
-@keyframes moLedWordGlow{
-  from{filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 5px #00d9ff)}
-  to{filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 9px #ff42d0) drop-shadow(0 0 12px #ffe45c)}
-}
-
 </style>
 </head>
 <body>
