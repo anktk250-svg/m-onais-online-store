@@ -2225,3 +2225,28 @@ if(banner){onSnapshot(doc(db,"siteSettings","brandBanner"),snapshot=>{
   box-shadow:none!important;
   border-radius:0!important;
 }
+
+
+/* SALE OFFER SCREEN ONLY: remove any remaining decorative edge from the screen and its contents.
+   Keep the 50x50 size, position, screen background, and product image unchanged. */
+.mo-sale-promo #moOfferRail.mo-sale-offers,
+.mo-sale-promo #moOfferRail.mo-sale-offers *,
+.mo-sale-promo #moOfferRail.mo-sale-offers *::before,
+.mo-sale-promo #moOfferRail.mo-sale-offers *::after{
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+}
+.mo-sale-promo #moOfferRail.mo-sale-offers::before,
+.mo-sale-promo #moOfferRail.mo-sale-offers::after,
+.mo-sale-promo #moOfferRail.mo-sale-offers *::before,
+.mo-sale-promo #moOfferRail.mo-sale-offers *::after{
+  content:none!important;
+  display:none!important;
+}
+.mo-sale-promo #moOfferRail.mo-sale-offers .mo-offer-card{
+  border-radius:0!important;
+}
+.mo-sale-promo #moOfferRail.mo-sale-offers .mo-offer-card img{
+  border-radius:0!important;
+}
