@@ -39,16 +39,16 @@ function preview(){
  t.textContent=$("moLedText").value||"M.Onais — اسکرین کا نمونہ";
  const previewSizes={small:"12px",medium:"17px",large:"19px"};
  t.style.fontSize=previewSizes[$("moLedSize").value]||previewSizes.medium;
- if(st){st.textContent=$("moLedSubtext").value||"نیچے والی عبارت کا نمونہ";st.style.color=$("moLedSubtextColor").value;}
+ if(st){st.textContent=$("moLedSubtext").value||"نیچے والی عبارت کا نمونہ";st.style.color=$("moLedSubtextColor").value;const subSizes={small:"7px",medium:"9px",large:"11px"};st.style.fontSize=subSizes[$("moLedSubtextSize")?.value]||subSizes.medium;}
  p.style.background=$("moLedBgColor").value;
  applyTextColor(t,$("moLedTextColorMode").value,$("moLedTextColor").value,$("moLedTextColor2").value);
 }
 function bindPalette(selectId,colorId){const select=$(selectId),color=$(colorId);if(select&&color)select.addEventListener("change",()=>{if(select.value)color.value=select.value;preview();});}
 ["moLedTextPreset","moLedTextPreset2","moLedSubtextPreset","moLedBgPreset"].forEach((id,i)=>bindPalette(id,["moLedTextColor","moLedTextColor2","moLedSubtextColor","moLedBgColor"][i]));
-["moLedText","moLedSubtext","moLedSubtextColor","moLedTextColor","moLedTextColor2","moLedTextColorMode","moLedBgColor"].forEach(id=>{const el=$(id);el?.addEventListener("input",preview);el?.addEventListener("change",preview);});$("moLedSize")?.addEventListener("change",preview);["moLedTextColorMode"].forEach(id=>$(id)?.addEventListener("change",preview));
+["moLedText","moLedSubtext","moLedSubtextColor","moLedTextColor","moLedTextColor2","moLedTextColorMode","moLedBgColor"].forEach(id=>{const el=$(id);el?.addEventListener("input",preview);el?.addEventListener("change",preview);});$("moLedSize")?.addEventListener("change",preview);$("moLedSubtextSize")?.addEventListener("change",preview);["moLedTextColorMode"].forEach(id=>$(id)?.addEventListener("change",preview));
 onAuthStateChanged(auth,async user=>{
  allowed=!!user&&(user.email||"").toLowerCase()===ADMIN_EMAIL;const fold=$("moLedAdminFold");if(fold)fold.hidden=!allowed;if(!allowed)return;
- try{const snap=await getDoc(ref);if(snap.exists()){const d=snap.data();$("moLedText").value=d.text||"";$("moLedSubtext").value=d.subtext||"";$("moLedSubtextColor").value=d.subtextColor||"#e8faff";$("moLedTextColor").value=d.textColor||"#ffe77a";$("moLedTextColor2").value=d.textColor2||"#22d3ee";$("moLedTextColorMode").value=d.textColorMode||"single";$("moLedBgColor").value=d.bgColor||"#07152f";$("moLedFont").value=d.font||"urdu";$("moLedSize").value=d.size||"medium";$("moLedEffect").value=d.effect||"3d";$("moLedMode").value=d.mode||"text";$("moLedActive").checked=d.active!==false;preview();}}
+ try{const snap=await getDoc(ref);if(snap.exists()){const d=snap.data();$("moLedText").value=d.text||"";$("moLedSubtext").value=d.subtext||"";$("moLedSubtextColor").value=d.subtextColor||"#e8faff";$("moLedTextColor").value=d.textColor||"#ffe77a";$("moLedTextColor2").value=d.textColor2||"#22d3ee";$("moLedTextColorMode").value=d.textColorMode||"single";$("moLedBgColor").value=d.bgColor||"#07152f";$("moLedFont").value=d.font||"urdu";$("moLedSize").value=d.size||"medium";$("moLedSubtextSize").value=d.subtextSize||"medium";$("moLedEffect").value=d.effect||"3d";$("moLedMode").value=d.mode||"text";$("moLedActive").checked=d.active!==false;preview();}}
  catch(e){status("پرانا ڈسپلے لوڈ نہیں ہوا: "+e.message);}
 });
 async function makeImage(file){
@@ -66,7 +66,7 @@ save?.addEventListener("click",async()=>{
   const chosen=[...(files.files||[])];if(chosen.length>4)throw new Error("ایک وقت میں زیادہ سے زیادہ 4 تصاویر منتخب کریں۔");
   let images=[];if(chosen.length){for(const f of chosen)images.push(await makeImage(f));}
   else{const old=await getDoc(ref);images=old.exists()&&Array.isArray(old.data().images)?old.data().images:[];}
-  await setDoc(ref,{text:$("moLedText").value.trim(),subtext:$("moLedSubtext").value.trim(),subtextColor:$("moLedSubtextColor").value,textColor:$("moLedTextColor").value,textColor2:$("moLedTextColor2").value,textColorMode:$("moLedTextColorMode").value,bgColor:$("moLedBgColor").value,font:$("moLedFont").value,size:$("moLedSize").value,effect:$("moLedEffect").value,mode:$("moLedMode").value,images,active:$("moLedActive").checked,updatedAt:serverTimestamp(),updatedBy:auth.currentUser.email});
+  await setDoc(ref,{text:$("moLedText").value.trim(),subtext:$("moLedSubtext").value.trim(),subtextColor:$("moLedSubtextColor").value,textColor:$("moLedTextColor").value,textColor2:$("moLedTextColor2").value,textColorMode:$("moLedTextColorMode").value,bgColor:$("moLedBgColor").value,font:$("moLedFont").value,size:$("moLedSize").value,subtextSize:$("moLedSubtextSize").value,effect:$("moLedEffect").value,mode:$("moLedMode").value,images,active:$("moLedActive").checked,updatedAt:serverTimestamp(),updatedBy:auth.currentUser.email});
   files.value="";status("محفوظ ہوگیا۔ ویب سائٹ کی LED اسکرین خود اپ ڈیٹ ہو جائے گی۔");
  }catch(e){status("محفوظ نہیں ہوا: "+e.message);}finally{save.disabled=false;}
 });
