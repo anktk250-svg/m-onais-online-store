@@ -3,7 +3,7 @@ import {getFirestore,doc,onSnapshot} from "https://www.gstatic.com/firebasejs/11
 const db=getFirestore(getApp()),screen=document.getElementById("moLedDisplay");
 if(screen){
  const headline=document.getElementById("moLedHeadline"),subline=document.getElementById("moLedSubline"),ads=document.getElementById("moLedAds");
- let timer=null,slides=[],position=0,showImage=false,dataNow={};
+ let timer=null,slides=[],position=0,showImage=false,dataNow={},rainbowAnimation=null;
  const stop=()=>{if(timer){clearInterval(timer);timer=null;}};
  function showText(){screen.classList.remove("has-image");}
  function showAd(){if(!slides.length)return;screen.classList.add("has-image");ads.innerHTML='<img src="'+slides[position]+'" alt="M.Onais advertisement">';}
@@ -12,7 +12,36 @@ if(screen){
   screen.classList.remove("has-image","is-marquee","is-glow","is-3d");
   if(dataNow.active===false){headline.textContent="M.Onais";subline.textContent="ONLINE AUTOS & MEGA MART";return;}
   headline.textContent=String(dataNow.text||"M.Onais").slice(0,70);subline.textContent=String(dataNow.subtext||"ONLINE AUTOS & MEGA MART").slice(0,100);
-  const bg=dataNow.bgColor||"#07152f",c1=dataNow.textColor||"#ffe77a",c2=dataNow.textColor2||"#22d3ee",two=dataNow.textColorMode==="double",rainbow=dataNow.textColorMode==="rainbow";screen.style.setProperty("background",bg,"important");headline.style.setProperty("--mo-led-text-color",c1);headline.style.setProperty("--mo-led-text-color-2",c2);headline.classList.toggle("mo-led-two-colors",two||rainbow);headline.classList.toggle("mo-led-rainbow-flow",rainbow);if(rainbow){headline.style.setProperty("background-image","linear-gradient(90deg,#ff0000,#ff8000,#ffff00,#008000,#0000ff,#800080,#ff69b4,#d4af37,#87ceeb,#ff0000)","important");headline.style.setProperty("background-size","200% 100%","important");headline.style.setProperty("background-clip","text","important");headline.style.setProperty("-webkit-background-clip","text","important");headline.style.setProperty("color","transparent","important");headline.style.setProperty("-webkit-text-fill-color","transparent","important");}else if(two){headline.style.setProperty("background-size","100% 100%","important");headline.style.setProperty("background-image",`linear-gradient(90deg,${c1},${c2})`,"important");headline.style.setProperty("background-clip","text","important");headline.style.setProperty("-webkit-background-clip","text","important");headline.style.setProperty("color","transparent","important");headline.style.setProperty("-webkit-text-fill-color","transparent","important");}else{headline.style.setProperty("background-image","none","important");headline.style.setProperty("background-size","auto","important");headline.style.setProperty("background-clip","border-box","important");headline.style.setProperty("-webkit-background-clip","border-box","important");headline.style.setProperty("color",c1,"important");headline.style.setProperty("-webkit-text-fill-color",c1,"important");}
+  const bg=dataNow.bgColor||"#07152f",c1=dataNow.textColor||"#ffe77a",c2=dataNow.textColor2||"#22d3ee",two=dataNow.textColorMode==="double",rainbow=dataNow.textColorMode==="rainbow";
+  if(rainbowAnimation){rainbowAnimation.cancel();rainbowAnimation=null;}
+  screen.style.setProperty("background",bg,"important");
+  headline.classList.toggle("mo-led-two-colors",two);
+  headline.classList.toggle("mo-led-rainbow-flow",rainbow);
+  headline.style.setProperty("background-image","none","important");
+  headline.style.setProperty("background-size","auto","important");
+  headline.style.setProperty("background-position","0% 50%");
+  headline.style.setProperty("background-clip","border-box","important");
+  headline.style.setProperty("-webkit-background-clip","border-box","important");
+  headline.style.setProperty("color",c1,"important");
+  headline.style.setProperty("-webkit-text-fill-color",c1,"important");
+  if(two){
+   headline.style.setProperty("background-image",`linear-gradient(90deg,${c1},${c2})`,"important");
+   headline.style.setProperty("background-size","100% 100%","important");
+   headline.style.setProperty("background-clip","text","important");
+   headline.style.setProperty("-webkit-background-clip","text","important");
+   headline.style.setProperty("color","transparent","important");
+   headline.style.setProperty("-webkit-text-fill-color","transparent","important");
+  }else if(rainbow){
+   headline.style.setProperty("background-image","linear-gradient(90deg,#ff0000 0%,#ff8000 12.5%,#ffff00 25%,#008000 37.5%,#0000ff 50%,#800080 62.5%,#ff69b4 75%,#d4af37 87.5%,#ff0000 100%)","important");
+   headline.style.setProperty("background-size","300% 100%","important");
+   headline.style.setProperty("background-clip","text","important");
+   headline.style.setProperty("-webkit-background-clip","text","important");
+   headline.style.setProperty("color","transparent","important");
+   headline.style.setProperty("-webkit-text-fill-color","transparent","important");
+   if(typeof headline.animate==="function"){
+    rainbowAnimation=headline.animate([{backgroundPosition:"0% 50%"},{backgroundPosition:"100% 50%"}],{duration:4000,iterations:Infinity,easing:"linear"});
+   }
+  }
   const fonts={urdu:'"Noto Nastaliq Urdu","Noto Naskh Arabic",serif',naskh:'"Noto Naskh Arabic",Tahoma,serif',english:'Arial,sans-serif',serif:'Georgia,serif'};
   headline.style.fontFamily=fonts[dataNow.font]||fonts.urdu;
   const ledFontSizes={small:"12px",medium:"17px",large:"19px"};headline.style.setProperty("font-size",ledFontSizes[dataNow.size]||ledFontSizes.medium,"important");
