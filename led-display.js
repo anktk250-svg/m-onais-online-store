@@ -58,6 +58,21 @@ if(screen){
   headline.style.fontFamily=fonts[dataNow.font]||fonts.urdu;
   const ledFontSizes={small:"10px",medium:"13px",large:"16px"};headline.style.setProperty("font-size",ledFontSizes[dataNow.size]||ledFontSizes.medium,"important");
   const sublineFontSizes={small:"10px",medium:"13px",large:"16px"};subline.style.setProperty("font-size",sublineFontSizes[dataNow.subtextSize]||sublineFontSizes.medium,"important");
+  const copy=screen.querySelector(".mo-led-copy");
+  if(copy){
+   copy.classList.remove("mo-led-scroll");
+   copy.style.setProperty("width","max-content","important");
+   copy.style.setProperty("max-width","none","important");
+   requestAnimationFrame(()=>{
+    const available=Math.max(0,screen.clientWidth-8);
+    const needsScroll=headline.scrollWidth>available||subline.scrollWidth>available;
+    copy.classList.toggle("mo-led-scroll",needsScroll);
+    if(!needsScroll){
+     copy.style.removeProperty("width");
+     copy.style.removeProperty("max-width");
+    }
+   });
+  }
   if(dataNow.effect==="marquee")screen.classList.add("is-marquee");
   if(dataNow.effect==="glow")screen.classList.add("is-glow");
   if(dataNow.effect==="3d")screen.classList.add("is-3d");
