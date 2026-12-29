@@ -2086,7 +2086,7 @@ body{padding-bottom:100px!important}
   max-width:none!important;
   overflow:visible!important;
   text-overflow:clip!important;
-  animation-duration:28s!important;
+  animation-duration:var(--mo-led-duration,28s)!important;
   animation-timing-function:linear!important;
   animation-iteration-count:infinite!important;
 }
@@ -2515,7 +2515,7 @@ loadStoreProducts();
 updateCart();
 </script>
 <script type="module" src="storefront-features.js"></script>
-<script type="module" src="led-display.js?v=81"></script>
+<script type="module" src="led-display.js?v=82"></script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).then(reg=>reg.update()).catch(err=>console.error("PWA setup:",err)));}</script>
 <script type="module">
 import {getApp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
