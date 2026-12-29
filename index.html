@@ -2588,6 +2588,51 @@ if(banner){onSnapshot(doc(db,"siteSettings","brandBanner"),snapshot=>{
   object-position:center center!important;
 }
 </style>
+
+<style id="mo-sale-banner-fit-final">
+/* Final sale-banner fit: keep the reduced frame, show the entire uploaded image. */
+.mo-sale-promo{
+  height:calc(68vw - 100px)!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow:hidden!important;
+}
+.mo-sale-promo .mo-sale-banner{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow:hidden!important;
+}
+.mo-sale-promo .mo-sale-banner .mo-wide-ad{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  max-height:none!important;
+  margin:0!important;
+  padding:0!important;
+  overflow:hidden!important;
+}
+.mo-sale-promo .mo-sale-banner .mo-wide-ad img{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  max-height:none!important;
+  object-fit:contain!important;
+  object-position:center center!important;
+  padding:0!important;
+}
+@media(max-width:520px){
+  .mo-sale-promo{
+    height:calc(70vw - 100px)!important;
+    min-height:0!important;
+    max-height:none!important;
+  }
+}
+</style>
 </body>
 </html>
 
