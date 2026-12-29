@@ -61,7 +61,7 @@ if(screen){
   const copy=screen.querySelector(".mo-led-copy");
   if(copy){
    [headline,subline].forEach(line=>{
-    line.classList.remove("mo-led-scroll-left","mo-led-scroll-right");
+    line.classList.remove("mo-led-english-left","mo-led-urdu-right");
     line.style.setProperty("width","max-content","important");
     line.style.setProperty("max-width","none","important");
    });
@@ -71,7 +71,7 @@ if(screen){
      const needsScroll=line.scrollWidth>available;
      if(needsScroll){
       const isUrdu=/[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/.test(line.textContent||"");
-      line.classList.add(isUrdu?"mo-led-scroll-right":"mo-led-scroll-left");
+      line.classList.add(isUrdu?"mo-led-urdu-right":"mo-led-english-left");
      }else{
       line.style.removeProperty("width");
       line.style.removeProperty("max-width");
