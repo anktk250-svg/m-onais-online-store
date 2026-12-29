@@ -2572,6 +2572,22 @@ if(banner){onSnapshot(doc(db,"siteSettings","brandBanner"),snapshot=>{
   }
 }
 </style>
+
+<style id="mo-sale-banner-image-fit">
+/* Fit the complete sale banner image inside its existing reduced-height area. */
+.mo-sale-banner .mo-wide-ad{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+}
+.mo-sale-banner .mo-wide-ad img{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:contain!important;
+  object-position:center center!important;
+}
+</style>
 </body>
 </html>
 
