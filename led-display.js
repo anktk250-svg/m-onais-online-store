@@ -68,14 +68,8 @@ if(screen){
    requestAnimationFrame(()=>{
     const available=Math.max(0,screen.clientWidth-8);
     [headline,subline].forEach(line=>{
-     const needsScroll=line.scrollWidth>available;
-     if(needsScroll){
-      const isUrdu=/[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/.test(line.textContent||"");
-      line.classList.add(isUrdu?"mo-led-urdu-right":"mo-led-english-left");
-     }else{
-      line.style.removeProperty("width");
-      line.style.removeProperty("max-width");
-     }
+     const isUrdu=/[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/.test(line.textContent||"");
+     line.classList.add(isUrdu?"mo-led-urdu-right":"mo-led-english-left");
     });
    });
   }
