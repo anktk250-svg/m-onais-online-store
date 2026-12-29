@@ -1138,6 +1138,12 @@ body{zoom:1!important}
 <style>@keyframes moLedRainbowFlow{0%{background-position:0% 50%}100%{background-position:100% 50%}}#moLedPreviewText.mo-led-rainbow-flow{background-size:300% 100%!important;animation:moLedRainbowFlow 4s linear infinite!important}</style><div id="moLedPreview" style="margin:10px 0;padding:8px;border-radius:9px;background:#07152f;color:#ffe77a;text-align:center;min-height:52px;display:grid;place-items:center"><strong id="moLedPreviewText">M.Onais — اسکرین کا نمونہ</strong><small id="moLedPreviewSubtext" style="display:block;color:#e8faff">نیچے والی عبارت کا نمونہ</small></div>
 <label style="display:flex;align-items:center;gap:8px"><input id="moLedActive" type="checkbox" checked style="width:auto"> اسکرین فعال رکھیں</label>
 <div style="display:flex;gap:7px;flex-wrap:wrap"><button type="button" class="gold" id="moLedSave">اسکرین محفوظ کریں</button><button type="button" id="moLedClear">عبارت صاف کریں</button></div><p id="moLedMessage" role="status"></p></div></details></section>
+<details class="card admin-panel" id="moCategoryImagesPanel">
+<summary>🗂️ کیٹیگری تصاویر کا انتظام</summary>
+<p class="muted">ہر کیٹیگری کی تصویر یہاں سے اپلوڈ، تبدیل یا حذف کریں۔ تصویر اصل تناسب کے ساتھ محفوظ ہوگی؛ بیک گراؤنڈ خودکار طور پر نہیں ہٹایا جائے گا۔</p>
+<div id="moCategoryImagesList">کیٹیگری تصاویر لوڈ ہو رہی ہیں...</div>
+<p id="moCategoryImagesMessage" role="status"></p>
+</details>
 <details class="card admin-panel brand-banner-panel" id="moBrandBannerPanel" hidden><summary>🌐 ویب سائٹ کا مرکزی بینر</summary><section class="card" id="moBrandBannerAdminCard" hidden><h3>🌐 ویب سائٹ کا مرکزی بینر</h3><p class="muted">موبائل سے نئی تصویر منتخب کریں۔ محفوظ ہونے کے بعد ویب سائٹ پر مرکزی بینر خود تبدیل ہو جائے گا۔</p><label>نئے بینر کی تصویر</label><input id="moBrandBannerFile" type="file" accept="image/*"><div id="moBrandBannerPreview" style="margin:10px 0;text-align:center"><img id="moBrandBannerPreviewImg" alt="بینر کا پیش منظر" style="display:block;max-width:100%;max-height:190px;object-fit:contain;margin:auto"></div><button class="gold" type="button" id="moBrandBannerSave">نیا بینر اپلوڈ اور محفوظ کریں</button> <button class="danger" type="button" id="moBrandBannerDelete">موجودہ بینر حذف کریں</button><p id="moBrandBannerMessage" role="status"></p></section></details>
 <button onclick="logout()" class="danger">Logout</button></div></div>
 <script type="module">
@@ -1267,6 +1273,45 @@ document.querySelectorAll("#dashboard > details.admin-panel:not(.private-summary
 });
 </script>
 
+<script type="module">
+import {getApp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import {getAuth,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+import {getFirestore,doc,getDoc,setDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+const auth=getAuth(getApp()),db=getFirestore(getApp()),ADMIN_EMAIL="anktk250@gmail.com";
+const categoryNames=["Motorcycle Spare Parts","Bicycle Spare Parts","Electrical Items","Tools & Accessories","Kitchen Products","General Products"];
+const list=document.getElementById("moCategoryImagesList"),message=document.getElementById("moCategoryImagesMessage"),settingsRef=doc(db,"siteSettings","categoryImages");
+let images={};
+function safeText(v){return String(v).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+function render(){
+ list.innerHTML=categoryNames.map((name,index)=>{
+  const src=images[name]||"";
+  return '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid #e2e8f0"><div style="flex:1 1 150px;min-width:0"><strong>'+safeText(name)+'</strong>'+(src?'<img src="'+src+'" alt="" style="display:block;width:110px;height:76px;object-fit:contain;background:#f1f5f9;border-radius:8px;margin-top:6px">' : '<small style="display:block">موجودہ ویب سائٹ والی تصویر استعمال ہو رہی ہے</small>')+'</div><div style="flex:1 1 180px"><input type="file" accept="image/*" data-category-file="'+index+'"><button type="button" class="gold" data-category-save="'+index+'">اپلوڈ / تبدیل کریں</button> <button type="button" class="danger" data-category-delete="'+index+'" '+(!src?"disabled":"")+ '>اپلوڈ شدہ تصویر حذف کریں</button></div></div>';
+ }).join("");
+ list.querySelectorAll("[data-category-save]").forEach(b=>b.addEventListener("click",()=>saveImage(Number(b.dataset.categorySave))));
+ list.querySelectorAll("[data-category-delete]").forEach(b=>b.addEventListener("click",()=>deleteImage(Number(b.dataset.categoryDelete))));
+}
+async function compressImage(file){
+ if(!file||!file.type.startsWith("image/"))throw new Error("براہِ کرم درست تصویر منتخب کریں۔");
+ const bitmap=await createImageBitmap(file),scale=Math.min(1,480/Math.max(bitmap.width,bitmap.height)),canvas=document.createElement("canvas");
+ canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+ const ctx=canvas.getContext("2d");if(!ctx){bitmap.close();throw new Error("تصویر تیار نہیں ہو سکی۔");}
+ ctx.clearRect(0,0,canvas.width,canvas.height);ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();
+ let quality=.78,data=canvas.toDataURL("image/webp",quality);while(data.length>105000&&quality>.35){quality-=.07;data=canvas.toDataURL("image/webp",quality);}
+ if(!data.startsWith("data:image/webp"))data=canvas.toDataURL("image/png");if(data.length>125000)throw new Error("تصویر کا سائز زیادہ ہے؛ چھوٹی تصویر منتخب کریں۔");return data;
+}
+async function saveImage(i){
+ const name=categoryNames[i],input=list.querySelector('[data-category-file="'+i+'"]'),file=input&&input.files[0];if(!file){message.textContent="پہلے "+name+" کی تصویر منتخب کریں۔";return;}
+ const buttons=list.querySelectorAll("button");buttons.forEach(b=>b.disabled=true);message.textContent="تصویر تیار اور محفوظ ہو رہی ہے...";
+ try{const data=await compressImage(file),next={...images,[name]:data};await setDoc(settingsRef,{images:next,updatedAt:serverTimestamp()},{merge:true});images=next;render();message.textContent=name+" کی تصویر محفوظ ہوگئی۔";}
+ catch(e){message.textContent="تصویر محفوظ نہیں ہوئی: "+(e.message||"دوبارہ کوشش کریں۔");}finally{buttons.forEach(b=>b.disabled=false);}
+}
+async function deleteImage(i){
+ const name=categoryNames[i];if(!images[name])return;if(!confirm("کیا "+name+" کی اپلوڈ شدہ تصویر حذف کرنی ہے؟"))return;message.textContent="تصویر حذف ہو رہی ہے...";
+ try{const next={...images};delete next[name];await setDoc(settingsRef,{images:next,updatedAt:serverTimestamp()},{merge:true});images=next;render();message.textContent="اپلوڈ شدہ تصویر حذف ہوگئی؛ ڈیفالٹ تصویر واپس آجائے گی۔";}
+ catch(e){message.textContent="تصویر حذف نہیں ہوئی: "+(e.message||"دوبارہ کوشش کریں۔");}
+}
+onAuthStateChanged(auth,async user=>{const allowed=!!user&&(user.email||"").toLowerCase()===ADMIN_EMAIL,panel=document.getElementById("moCategoryImagesPanel");if(panel)panel.hidden=!allowed;if(!allowed)return;try{const s=await getDoc(settingsRef);images=s.exists()&&s.data().images&&typeof s.data().images==="object"?s.data().images:{};render();}catch(e){list.textContent="کیٹیگری تصاویر لوڈ نہیں ہوئیں: "+(e.message||"");}});
+</script>
 <script type="module">
 import {getApp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 import {getAuth,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
