@@ -70,6 +70,9 @@ if(screen){
     [headline,subline].forEach(line=>{
      const isUrdu=/[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/.test(line.textContent||"");
      line.classList.add(isUrdu?"mo-led-urdu-right":"mo-led-english-left");
+     const textWidth=Math.max(1,line.scrollWidth);
+     const durationSeconds=Math.min(60,Math.max(4,(textWidth*2)/50));
+     line.style.setProperty("--mo-led-duration",durationSeconds.toFixed(2)+"s");
     });
    });
   }
