@@ -5,7 +5,7 @@ if(screen){
  const headline=document.getElementById("moLedHeadline"),subline=document.getElementById("moLedSubline"),ads=document.getElementById("moLedAds");
  let timer=null,slides=[],position=0,showImage=false,dataNow={},rainbowAnimation=null;
 const inlineImageStyle=document.createElement("style");
-inlineImageStyle.textContent=`@keyframes moLedImageTravel{0%{left:0;transform:translateY(-50%)}100%{left:calc(100% - 40px);transform:translateY(-50%)}}#moLedDisplay .mo-led-copy{width:100%;padding-right:40px;box-sizing:border-box;align-items:flex-start!important}#moLedDisplay .mo-led-inline-image{position:absolute!important;left:0!important;right:auto!important;top:50%!important;transform:translateY(-50%)!important;display:block!important;width:40px!important;height:40px!important;max-width:40px!important;max-height:40px!important;object-fit:contain!important;margin:0!important;padding:0!important;border:0!important;border-radius:4px!important;background:transparent!important;box-shadow:none!important;z-index:5!important;animation:moLedImageTravel 9s linear infinite alternate!important;}`;
+inlineImageStyle.textContent=`#moLedDisplay .mo-led-copy{width:100%;padding:0 27px;box-sizing:border-box;align-items:flex-start!important}#moLedDisplay .mo-led-inline-image{position:absolute!important;top:50%!important;display:block!important;object-fit:contain!important;margin:0!important;padding:0!important;border:0!important;border-radius:3px!important;background:transparent!important;box-shadow:none!important;z-index:5!important;transform:translate(-50%,-50%)!important;pointer-events:none!important}#moLedDisplay .mo-led-inline-image.left{left:12px!important;width:23px!important;height:23px!important}#moLedDisplay .mo-led-inline-image.center{left:50%!important;width:29px!important;height:29px!important}#moLedDisplay .mo-led-inline-image.right{left:calc(100% - 12px)!important;width:23px!important;height:23px!important}`;
 document.head.appendChild(inlineImageStyle);
 
  const stop=()=>{if(timer){clearInterval(timer);timer=null;}};
@@ -13,11 +13,17 @@ document.head.appendChild(inlineImageStyle);
  function showAd(){if(!slides.length)return;screen.classList.add("has-image");ads.innerHTML='<img src="'+slides[position]+'" alt="M.Onais advertisement">';}
  function showInlineImages(){
   const copy=screen.querySelector(".mo-led-copy");
-  if(!copy||!slides.length)return;
+  if(!copy)return;
   copy.querySelectorAll(".mo-led-inline-image").forEach(img=>img.remove());
-  const img=document.createElement("img");
-  img.className="mo-led-inline-image";img.alt="";img.setAttribute("aria-hidden","true");
-  img.src=slides[position];copy.appendChild(img);
+  const positions={left:dataNow.imageLeft,center:dataNow.imageCenter,right:dataNow.imageRight};
+  let count=0;
+  Object.entries(positions).forEach(([place,src])=>{
+   if(typeof src!=="string"||!src.startsWith("data:image/"))return;
+   const img=document.createElement("img");img.className="mo-led-inline-image "+place;img.alt="";img.setAttribute("aria-hidden","true");img.src=src;copy.appendChild(img);count++;
+  });
+  if(!count&&slides.length){
+   const img=document.createElement("img");img.className="mo-led-inline-image center";img.alt="";img.setAttribute("aria-hidden","true");img.src=slides[position];copy.appendChild(img);
+  }
  }
 
  function render(data){
@@ -94,7 +100,7 @@ document.head.appendChild(inlineImageStyle);
   if(dataNow.effect==="3d")screen.classList.add("is-3d");
   const mode=dataNow.mode||"text";position=0;showImage=false;showText();
   if(slides.length&&mode==="ads"){showAd();timer=setInterval(()=>{position=(position+1)%slides.length;showAd();},4500);}
-  else if(slides.length&&mode==="both"){showText();showInlineImages();timer=setInterval(()=>{position=(position+1)%slides.length;screen.querySelectorAll(".mo-led-inline-image").forEach(img=>{img.src=slides[position];});},3500);}
+  else if(mode==="both"&&(slides.length||dataNow.imageLeft||dataNow.imageCenter||dataNow.imageRight)){showText();showInlineImages();if(!dataNow.imageLeft&&!dataNow.imageCenter&&!dataNow.imageRight&&slides.length)timer=setInterval(()=>{position=(position+1)%slides.length;const img=screen.querySelector(".mo-led-inline-image.center");if(img)img.src=slides[position];},3500);}
  }
  onSnapshot(doc(db,"siteSettings","ledDisplay"),snap=>render(snap.exists()?snap.data():{}),err=>console.warn("LED display settings:",err));
 }
