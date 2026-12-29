@@ -2076,21 +2076,35 @@ body{padding-bottom:100px!important}
   transform:translateY(0px)!important;
 }
 
-/* Complete long LED wording with a smooth scroll instead of clipping. */
-.mo-market-ribbon #moLedDisplay .mo-led-copy.mo-led-scroll{
+/* Scroll each long LED line independently, with slower language-aware directions. */
+.mo-market-ribbon #moLedDisplay #moLedHeadline.mo-led-scroll-left,
+.mo-market-ribbon #moLedDisplay #moLedSubline.mo-led-scroll-left,
+.mo-market-ribbon #moLedDisplay #moLedHeadline.mo-led-scroll-right,
+.mo-market-ribbon #moLedDisplay #moLedSubline.mo-led-scroll-right{
+  display:inline-block!important;
   width:max-content!important;
-  max-width:none!important;
-  animation:moLedFullTextScroll 12s linear infinite!important;
-}
-.mo-market-ribbon #moLedDisplay .mo-led-copy.mo-led-scroll strong,
-.mo-market-ribbon #moLedDisplay .mo-led-copy.mo-led-scroll small{
   max-width:none!important;
   overflow:visible!important;
   text-overflow:clip!important;
+  animation-duration:28s!important;
+  animation-timing-function:linear!important;
+  animation-iteration-count:infinite!important;
 }
-@keyframes moLedFullTextScroll{
-  0%{transform:translateX(100%)}
-  100%{transform:translateX(-100%)}
+.mo-market-ribbon #moLedDisplay #moLedHeadline.mo-led-scroll-left,
+.mo-market-ribbon #moLedDisplay #moLedSubline.mo-led-scroll-left{
+  animation-name:moLedLineScrollLeft!important;
+}
+.mo-market-ribbon #moLedDisplay #moLedHeadline.mo-led-scroll-right,
+.mo-market-ribbon #moLedDisplay #moLedSubline.mo-led-scroll-right{
+  animation-name:moLedLineScrollRight!important;
+}
+@keyframes moLedLineScrollLeft{
+  from{translate:100% 0}
+  to{translate:-100% 0}
+}
+@keyframes moLedLineScrollRight{
+  from{translate:-100% 0}
+  to{translate:100% 0}
 }
 </style>
 </head>
@@ -2501,7 +2515,7 @@ loadStoreProducts();
 updateCart();
 </script>
 <script type="module" src="storefront-features.js"></script>
-<script type="module" src="led-display.js?v=78"></script>
+<script type="module" src="led-display.js?v=79"></script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).then(reg=>reg.update()).catch(err=>console.error("PWA setup:",err)));}</script>
 <script type="module">
 import {getApp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
