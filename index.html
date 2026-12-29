@@ -2076,11 +2076,11 @@ body{padding-bottom:100px!important}
   transform:translateY(0px)!important;
 }
 
-/* Scroll each long LED line independently, with slower language-aware directions. */
-.mo-market-ribbon #moLedDisplay #moLedHeadline.mo-led-scroll-left,
-.mo-market-ribbon #moLedDisplay #moLedSubline.mo-led-scroll-left,
-.mo-market-ribbon #moLedDisplay #moLedHeadline.mo-led-scroll-right,
-.mo-market-ribbon #moLedDisplay #moLedSubline.mo-led-scroll-right{
+/* Urdu enters from the left and moves right; English enters from the right and moves left. */
+.mo-market-ribbon #moLedDisplay #moLedHeadline.mo-led-english-left,
+.mo-market-ribbon #moLedDisplay #moLedSubline.mo-led-english-left,
+.mo-market-ribbon #moLedDisplay #moLedHeadline.mo-led-urdu-right,
+.mo-market-ribbon #moLedDisplay #moLedSubline.mo-led-urdu-right{
   display:inline-block!important;
   width:max-content!important;
   max-width:none!important;
@@ -2090,21 +2090,21 @@ body{padding-bottom:100px!important}
   animation-timing-function:linear!important;
   animation-iteration-count:infinite!important;
 }
-.mo-market-ribbon #moLedDisplay #moLedHeadline.mo-led-scroll-left,
-.mo-market-ribbon #moLedDisplay #moLedSubline.mo-led-scroll-left{
-  animation-name:moLedLineScrollLeft!important;
+.mo-market-ribbon #moLedDisplay #moLedHeadline.mo-led-english-left,
+.mo-market-ribbon #moLedDisplay #moLedSubline.mo-led-english-left{
+  animation-name:moLedEnglishFromRight!important;
 }
-.mo-market-ribbon #moLedDisplay #moLedHeadline.mo-led-scroll-right,
-.mo-market-ribbon #moLedDisplay #moLedSubline.mo-led-scroll-right{
-  animation-name:moLedLineScrollRight!important;
+.mo-market-ribbon #moLedDisplay #moLedHeadline.mo-led-urdu-right,
+.mo-market-ribbon #moLedDisplay #moLedSubline.mo-led-urdu-right{
+  animation-name:moLedUrduFromLeft!important;
 }
-@keyframes moLedLineScrollLeft{
-  from{translate:100% 0}
-  to{translate:-100% 0}
+@keyframes moLedEnglishFromRight{
+  from{transform:translateX(100%)}
+  to{transform:translateX(-100%)}
 }
-@keyframes moLedLineScrollRight{
-  from{translate:-100% 0}
-  to{translate:100% 0}
+@keyframes moLedUrduFromLeft{
+  from{transform:translateX(-100%)}
+  to{transform:translateX(100%)}
 }
 </style>
 </head>
@@ -2515,7 +2515,7 @@ loadStoreProducts();
 updateCart();
 </script>
 <script type="module" src="storefront-features.js"></script>
-<script type="module" src="led-display.js?v=79"></script>
+<script type="module" src="led-display.js?v=80"></script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).then(reg=>reg.update()).catch(err=>console.error("PWA setup:",err)));}</script>
 <script type="module">
 import {getApp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
