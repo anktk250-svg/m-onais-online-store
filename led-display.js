@@ -29,6 +29,8 @@ if(screen){
   headline.style.setProperty("-webkit-background-clip","border-box","important");
   headline.style.setProperty("color",c1,"important");
   headline.style.setProperty("-webkit-text-fill-color",c1,"important");
+  headline.style.removeProperty("text-shadow");
+  headline.style.removeProperty("filter");
   if(two){
    headline.style.setProperty("background-image",`linear-gradient(90deg,${c1},${c2})`,"important");
    headline.style.setProperty("background-size","100% 100%","important");
@@ -46,6 +48,8 @@ if(screen){
    headline.style.setProperty("-webkit-background-clip","text","important");
    headline.style.setProperty("color","transparent","important");
    headline.style.setProperty("-webkit-text-fill-color","transparent","important");
+   headline.style.setProperty("text-shadow","none","important");
+   headline.style.setProperty("filter","none","important");
    if(typeof headline.animate==="function"){
     rainbowAnimation=headline.animate([{backgroundPosition:"0% 50%"},{backgroundPosition:"100% 50%"}],{duration:4000,iterations:Infinity,easing:"linear"});
    }
