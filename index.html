@@ -2633,6 +2633,47 @@ if(banner){onSnapshot(doc(db,"siteSettings","brandBanner"),snapshot=>{
   }
 }
 </style>
+
+<style id="mo-sale-banner-universal-image-fit">
+/* Sale Banner only: every uploaded image keeps its full original aspect ratio. */
+.mo-sale-promo{
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow:visible!important;
+}
+.mo-sale-promo .mo-sale-banner{
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow:visible!important;
+}
+.mo-sale-promo .mo-sale-banner .mo-wide-ad{
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  padding:0!important;
+  overflow:visible!important;
+}
+.mo-sale-promo .mo-sale-banner .mo-wide-ad img{
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  min-width:0!important;
+  min-height:0!important;
+  max-width:100%!important;
+  max-height:none!important;
+  object-fit:contain!important;
+  object-position:center center!important;
+}
+</style>
+
 </body>
 </html>
 
