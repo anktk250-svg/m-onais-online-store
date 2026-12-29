@@ -20,6 +20,9 @@ if(screen){
   headline.classList.toggle("mo-led-two-colors",two||rainbow);
   headline.classList.toggle("mo-led-rainbow-flow",rainbow);
   headline.style.setProperty("background-image","none","important");
+  headline.style.setProperty("display","block","important");
+  headline.style.setProperty("width","100%","important");
+  headline.style.setProperty("max-width","100%","important");
   headline.style.setProperty("background-size","auto","important");
   headline.style.setProperty("background-position","0% 50%");
   headline.style.setProperty("background-clip","border-box","important");
@@ -34,8 +37,11 @@ if(screen){
    headline.style.setProperty("color","transparent","important");
    headline.style.setProperty("-webkit-text-fill-color","transparent","important");
   }else if(rainbow){
-   headline.style.setProperty("background-image","linear-gradient(90deg,#ff0000 0%,#ff8000 12.5%,#ffff00 25%,#008000 37.5%,#0000ff 50%,#800080 62.5%,#ff69b4 75%,#d4af37 87.5%,#ff0000 100%)","important");
-   headline.style.setProperty("background-size","300% 100%","important");
+   headline.style.setProperty("display","inline-block","important");
+   headline.style.setProperty("width","max-content","important");
+   headline.style.setProperty("max-width","100%","important");
+   headline.style.setProperty("background-image","linear-gradient(90deg,#ff0000 0%,#ff8000 7.1%,#ffff00 14.2%,#008000 21.3%,#0000ff 28.4%,#800080 35.5%,#ff69b4 42.6%,#d4af37 49.7%,#ff0000 56.8%,#ff8000 63.9%,#ffff00 71%,#008000 78.1%,#0000ff 85.2%,#800080 92.3%,#ff69b4 99%,#d4af37 100%)","important");
+   headline.style.setProperty("background-size","200% 100%","important");
    headline.style.setProperty("background-clip","text","important");
    headline.style.setProperty("-webkit-background-clip","text","important");
    headline.style.setProperty("color","transparent","important");
