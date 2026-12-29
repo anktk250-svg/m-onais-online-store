@@ -2481,7 +2481,7 @@ loadStoreProducts();
 updateCart();
 </script>
 <script type="module" src="storefront-features.js"></script>
-<script type="module" src="led-display.js?v=70"></script>
+<script type="module" src="led-display.js?v=71"></script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).then(reg=>reg.update()).catch(err=>console.error("PWA setup:",err)));}</script>
 <script type="module">
 import {getApp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
@@ -2582,20 +2582,18 @@ if(banner){onSnapshot(doc(db,"siteSettings","brandBanner"),snapshot=>{
 }
 
 
-/* Requested LED-only adjustment: enlarge the upper headline to 16px and lift it slightly. */
+/* LED headline size is controlled by the saved admin size setting. */
 .mo-market-ribbon #moLedDisplay strong{
-  font-size:20px!important;
   position:relative!important;
   top:-2px!important;
 }
 
 
-/* Restore live admin-selected LED background and headline colors; retain 16px upper text and its raised position. */
+/* Restore live admin-selected LED background and headline colors. */
 .mo-market-ribbon #moLedDisplay{
   background:var(--mo-led-bg,#07152f)!important;
 }
 .mo-market-ribbon #moLedDisplay strong{
-  font-size:20px!important;
   position:relative!important;
   top:-2px!important;
   color:var(--mo-led-text-color,#ffe77a)!important;
@@ -2616,7 +2614,6 @@ if(banner){onSnapshot(doc(db,"siteSettings","brandBanner"),snapshot=>{
   background:var(--mo-led-bg,#07152f)!important;
 }
 .mo-market-ribbon .mo-rainbow-led#moLedDisplay #moLedHeadline{
-  font-size:17px!important;
   position:relative!important;
   top:-2px!important;
   background-image:none!important;
