@@ -70,7 +70,7 @@ if(screen){
     [headline,subline].forEach(line=>{
      const needsScroll=line.scrollWidth>available;
      if(needsScroll){
-      const isUrdu=/[\\u0600-\\u06FF\\u0750-\\u077F\\u08A0-\\u08FF]/.test(line.textContent||"");
+      const isUrdu=/[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/.test(line.textContent||"");
       line.classList.add(isUrdu?"mo-led-scroll-right":"mo-led-scroll-left");
      }else{
       line.style.removeProperty("width");
