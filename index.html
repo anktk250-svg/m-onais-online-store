@@ -2559,6 +2559,19 @@ if(banner){onSnapshot(doc(db,"siteSettings","brandBanner"),snapshot=>{
 })();
 </script>
 
+<style id="mo-sale-banner-height-minus-40">
+/* User-requested adjustment: reduce only the sale banner height by 40px. */
+.mo-sale-promo,.mo-sale-banner,.mo-sale-banner .mo-wide-ad img{
+  height:calc(clamp(270px,68vw,420px) - 40px)!important;
+  min-height:calc(clamp(270px,68vw,420px) - 40px)!important;
+}
+@media(max-width:520px){
+  .mo-sale-promo,.mo-sale-banner,.mo-sale-banner .mo-wide-ad img{
+    height:calc(clamp(250px,70vw,320px) - 40px)!important;
+    min-height:calc(clamp(250px,70vw,320px) - 40px)!important;
+  }
+}
+</style>
 </body>
 </html>
 
