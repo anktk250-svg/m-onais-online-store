@@ -57,6 +57,7 @@ if(screen){
   const fonts={urdu:'"Noto Nastaliq Urdu","Noto Naskh Arabic",serif',naskh:'"Noto Naskh Arabic",Tahoma,serif',english:'Arial,sans-serif',serif:'Georgia,serif'};
   headline.style.fontFamily=fonts[dataNow.font]||fonts.urdu;
   const ledFontSizes={small:"12px",medium:"17px",large:"19px"};headline.style.setProperty("font-size",ledFontSizes[dataNow.size]||ledFontSizes.medium,"important");
+  const sublineFontSizes={small:"7px",medium:"9px",large:"11px"};subline.style.setProperty("font-size",sublineFontSizes[dataNow.subtextSize]||sublineFontSizes.medium,"important");
   if(dataNow.effect==="marquee")screen.classList.add("is-marquee");
   if(dataNow.effect==="glow")screen.classList.add("is-glow");
   if(dataNow.effect==="3d")screen.classList.add("is-3d");
