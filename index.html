@@ -2715,6 +2715,43 @@ if(banner){onSnapshot(doc(db,"siteSettings","brandBanner"),snapshot=>{
 }
 </style>
 
+
+<style id="mo-sale-banner-final-no-side-crop">
+/* Sale Banner only: show the full image across the available width without cropping. */
+.mo-sale-promo .mo-sale-banner{
+  width:100%!important;
+  height:152px!important;
+  min-height:152px!important;
+  max-height:152px!important;
+  overflow:hidden!important;
+}
+.mo-sale-promo .mo-sale-banner .mo-wide-ad{
+  display:block!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  height:152px!important;
+  min-height:152px!important;
+  max-height:152px!important;
+  margin:0!important;
+  padding:0!important;
+  overflow:hidden!important;
+}
+.mo-sale-promo .mo-sale-banner .mo-wide-ad img{
+  display:block!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  height:152px!important;
+  min-width:100%!important;
+  min-height:152px!important;
+  max-width:100%!important;
+  max-height:152px!important;
+  object-fit:contain!important;
+  object-position:center center!important;
+  margin:0!important;
+  padding:0!important;
+}
+</style>
+
 </body>
 </html>
 
