@@ -5,19 +5,19 @@ if(screen){
  const headline=document.getElementById("moLedHeadline"),subline=document.getElementById("moLedSubline"),ads=document.getElementById("moLedAds");
  let timer=null,slides=[],position=0,showImage=false,dataNow={},rainbowAnimation=null;
 const inlineImageStyle=document.createElement("style");
-inlineImageStyle.textContent=`#moLedDisplay .mo-led-inline-image{display:inline-block!important;width:18px!important;height:18px!important;max-width:18px!important;max-height:18px!important;object-fit:contain!important;vertical-align:middle!important;margin:0 5px!important;padding:0!important;border:0!important;border-radius:3px!important;background:transparent!important;box-shadow:none!important;}`;
+inlineImageStyle.textContent=`#moLedDisplay .mo-led-copy{width:100%;padding-right:36px;box-sizing:border-box;align-items:flex-start!important}#moLedDisplay .mo-led-inline-image{position:absolute!important;right:1px!important;top:50%!important;transform:translateY(-50%)!important;display:block!important;width:32px!important;height:32px!important;max-width:32px!important;max-height:32px!important;object-fit:contain!important;margin:0!important;padding:0!important;border:0!important;border-radius:4px!important;background:transparent!important;box-shadow:none!important;z-index:5!important;}`;
 document.head.appendChild(inlineImageStyle);
 
  const stop=()=>{if(timer){clearInterval(timer);timer=null;}};
  function showText(){screen.classList.remove("has-image");}
  function showAd(){if(!slides.length)return;screen.classList.add("has-image");ads.innerHTML='<img src="'+slides[position]+'" alt="M.Onais advertisement">';}
  function showInlineImages(){
-  [headline,subline].forEach(line=>{
-   if(!line)return;
-   const img=document.createElement("img");
-   img.className="mo-led-inline-image";img.alt="";img.setAttribute("aria-hidden","true");
-   img.src=slides[position];line.appendChild(img);
-  });
+  const copy=screen.querySelector(".mo-led-copy");
+  if(!copy||!slides.length)return;
+  copy.querySelectorAll(".mo-led-inline-image").forEach(img=>img.remove());
+  const img=document.createElement("img");
+  img.className="mo-led-inline-image";img.alt="";img.setAttribute("aria-hidden","true");
+  img.src=slides[position];copy.appendChild(img);
  }
 
  function render(data){
