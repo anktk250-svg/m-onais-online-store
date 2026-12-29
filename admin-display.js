@@ -1,7 +1,7 @@
 import {getApp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 import {getAuth,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 import {getFirestore,doc,getDoc,setDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
-const ADMIN_EMAIL="anktk250@gmail.com",auth=getAuth(getApp()),db=getFirestore(getApp()),$=id=>document.getElementById(id),ref=doc(db,"siteSettings","ledDisplay"),msg=$("moLedMessage"),save=$("moLedSave"),files=$("moLedImages"),removeBg=$("moLedRemoveBg");let allowed=false;
+const ADMIN_EMAIL="anktk250@gmail.com",auth=getAuth(getApp()),db=getFirestore(getApp()),$=id=>document.getElementById(id),ref=doc(db,"siteSettings","ledDisplay"),msg=$("moLedMessage"),save=$("moLedSave");let allowed=false;
 const status=t=>{if(msg)msg.textContent=t;};
 let rainbowPreviewAnimation=null;
 function applyTextColor(el,mode,c1,c2){
@@ -89,11 +89,16 @@ save?.addEventListener("click",async()=>{
  if(!allowed||!auth.currentUser||(auth.currentUser.email||"").toLowerCase()!==ADMIN_EMAIL){status("صرف مجاز ایڈمن یہ تبدیلی کر سکتا ہے۔");return;}
  save.disabled=true;status("ڈسپلے محفوظ ہو رہا ہے...");
  try{
-  const chosen=[...(files.files||[])];if(chosen.length>4)throw new Error("ایک وقت میں زیادہ سے زیادہ 4 تصاویر منتخب کریں۔");
-  let images=[];if(chosen.length){for(const f of chosen)images.push(await makeImage(f,!!removeBg?.checked));}
-  else{const old=await getDoc(ref);images=old.exists()&&Array.isArray(old.data().images)?old.data().images:[];}
-  await setDoc(ref,{text:$("moLedText").value.trim(),subtext:$("moLedSubtext").value.trim(),subtextColor:$("moLedSubtextColor").value,textColor:$("moLedTextColor").value,textColor2:$("moLedTextColor2").value,textColorMode:$("moLedTextColorMode").value,bgColor:$("moLedBgColor").value,font:$("moLedFont").value,size:$("moLedSize").value,subtextSize:$("moLedSubtextSize").value,effect:$("moLedEffect").value,mode:$("moLedMode").value,images,active:$("moLedActive").checked,updatedAt:serverTimestamp(),updatedBy:auth.currentUser.email});
-  files.value="";status("محفوظ ہوگیا۔ ویب سائٹ کی LED اسکرین خود اپ ڈیٹ ہو جائے گی۔");
+  const oldSnap=await getDoc(ref),oldData=oldSnap.exists()?oldSnap.data():{};
+  const slots=[["Left","imageLeft"],["Center","imageCenter"],["Right","imageRight"]];
+  const imagesByPosition={};
+  for(const [suffix,field] of slots){
+   const file=$("moLedImage"+suffix)?.files?.[0];
+   imagesByPosition[field]=file?await makeImage(file,!!$("moLedRemoveBg"+suffix)?.checked):(oldData[field]||"");
+  }
+  await setDoc(ref,{text:$("moLedText").value.trim(),subtext:$("moLedSubtext").value.trim(),subtextColor:$("moLedSubtextColor").value,textColor:$("moLedTextColor").value,textColor2:$("moLedTextColor2").value,textColorMode:$("moLedTextColorMode").value,bgColor:$("moLedBgColor").value,font:$("moLedFont").value,size:$("moLedSize").value,subtextSize:$("moLedSubtextSize").value,effect:$("moLedEffect").value,mode:$("moLedMode").value,images:Array.isArray(oldData.images)?oldData.images:[],...imagesByPosition,active:$("moLedActive").checked,updatedAt:serverTimestamp(),updatedBy:auth.currentUser.email});
+  ["Left","Center","Right"].forEach(suffix=>{const el=$("moLedImage"+suffix);if(el)el.value="";});
+  status("تینوں تصویری جگہوں کی سیٹنگ محفوظ ہوگئی۔ ویب سائٹ کی LED خود اپ ڈیٹ ہو جائے گی۔");
  }catch(e){status("محفوظ نہیں ہوا: "+e.message);}finally{save.disabled=false;}
 });
 $("moLedClear")?.addEventListener("click",()=>{if(!allowed)return;$("moLedText").value="";$("moLedSubtext").value="";$("moLedMode").value="text";$("moLedActive").checked=true;preview();status("فارم صاف ہوگیا؛ ویب سائٹ پر تبدیلی لانے کے لیے محفوظ کریں۔");});
