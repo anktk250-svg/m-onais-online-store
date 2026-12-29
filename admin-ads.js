@@ -80,7 +80,7 @@ async function handleAdImageSelection(file){
  const selectionVersion=++imageSelectionVersion;
  processedAdImageData="";
  if(!file){processingImage=false;$("moAdSave").disabled=false;$("moAdImagePreview").style.display="none";return;}
- if(!file.type.startsWith("image/")){alert("صرف تصویر منتخب کریں۔");$("moAdImage").value="";return;}
+ if(!file.type.startsWith("image/")){alert("صرف تصویر منتخب کریں۔");$("moAdImage").value="";processingImage=false;$("moAdSave").disabled=false;return;}
  const removeBackground=$("moAdRemoveBg")?.checked===true;
  const saveButton=$("moAdSave");
  processingImage=true;saveButton.disabled=true;
