@@ -1108,7 +1108,7 @@ body{zoom:1!important}
 <label>کیٹیگری</label><select id="category" required><option value="">Select Category</option><option>Motorcycle Spare Parts</option><option>Bicycle Spare Parts</option><option>Electrical Items</option><option>Tools & Accessories</option><option>Kitchen Products</option><option>Home & Living</option><option>General Products</option><option>More Products</option></select>
 <div class="grid"><div><label>خریداری قیمت فی عدد (نجی)</label><input id="purchasePrice" type="number" min="0" step="0.01" required></div><div><label>فروخت کی قیمت فی عدد (عوامی)</label><input id="price" type="number" min="0" step="0.01" required></div></div>
 <label id="quantityLabel">ابتدائی مقدار</label><input id="quantity" type="number" min="0" step="1" required>
-<label>پروڈکٹ آئیکن</label><input id="icon" value="📦" placeholder="مثلاً 🔧"><label>سامان کی تصویر موبائل سے اپلوڈ کریں</label><input id="imageFile" type="file" accept="image/*"><small>تصویر اپنے اصل بیک گراؤنڈ کے ساتھ محفوظ ہوگی؛ کوئی خودکار تبدیلی نہیں ہوگی۔</small><div id="imagePreview" style="display:none;margin:10px 0;padding:12px;border:1px dashed #cbd5e1;border-radius:12px;background:repeating-conic-gradient(#f1f5f9 0% 25%,#fff 0% 50%) 50%/18px 18px;text-align:center"><img id="imagePreviewImg" alt="Image preview" style="max-width:180px;max-height:180px;object-fit:contain"></div><label>تصویر کا لنک (اختیاری متبادل)</label><input id="imageUrl" type="url" placeholder="اگر تصویر اپلوڈ نہ کریں تو لنک درج کریں"><label>تفصیل</label><textarea id="description" placeholder="Product Description"></textarea><label for="adColor">اس پروڈکٹ کے اشتہار کا رنگ منتخب کریں</label><select id="adColor"><option value="navy">M.Onais نیوی بلیو</option><option value="red">سرخ اور نارنجی</option><option value="gold">گولڈن</option><option value="green">سبز</option><option value="purple">جامنی</option><option value="teal">فیروزی</option><option value="black">کالا اور سلور</option><option value="white">سفید اور ہلکا</option></select><small>یہ صرف اشتہار کے پیچھے والے ڈیزائن کا رنگ ہے؛ پروڈکٹ کی تصویر شفاف ہی رہے گی۔ ہر پروڈکٹ کا رنگ الگ منتخب کریں۔</small>
+<label>پروڈکٹ آئیکن</label><input id="icon" value="📦" placeholder="مثلاً 🔧"><label>سامان کی تصویر موبائل سے اپلوڈ کریں</label><input id="imageFile" type="file" accept="image/*"><label style="display:flex;align-items:center;gap:8px;margin-top:7px"><input id="productRemoveBg" type="checkbox" style="width:auto"> تصویر کا بیک گراؤنڈ ختم کریں (اختیاری)</label><small>آپشن بند ہو تو اصل بیک گراؤنڈ برقرار رہے گا۔ پہلی مرتبہ AI ماڈل ڈاؤن لوڈ ہونے میں وقت لگ سکتا ہے۔</small><div id="imagePreview" style="display:none;margin:10px 0;padding:12px;border:1px dashed #cbd5e1;border-radius:12px;background:repeating-conic-gradient(#f1f5f9 0% 25%,#fff 0% 50%) 50%/18px 18px;text-align:center"><img id="imagePreviewImg" alt="Image preview" style="max-width:180px;max-height:180px;object-fit:contain"></div><label>تصویر کا لنک (اختیاری متبادل)</label><input id="imageUrl" type="url" placeholder="اگر تصویر اپلوڈ نہ کریں تو لنک درج کریں"><label>تفصیل</label><textarea id="description" placeholder="Product Description"></textarea><label for="adColor">اس پروڈکٹ کے اشتہار کا رنگ منتخب کریں</label><select id="adColor"><option value="navy">M.Onais نیوی بلیو</option><option value="red">سرخ اور نارنجی</option><option value="gold">گولڈن</option><option value="green">سبز</option><option value="purple">جامنی</option><option value="teal">فیروزی</option><option value="black">کالا اور سلور</option><option value="white">سفید اور ہلکا</option></select><small>یہ صرف اشتہار کے پیچھے والے ڈیزائن کا رنگ ہے؛ پروڈکٹ کی تصویر شفاف ہی رہے گی۔ ہر پروڈکٹ کا رنگ الگ منتخب کریں۔</small>
 <button class="gold" type="submit" id="saveButton">سامان محفوظ کریں</button> <button type="button" onclick="resetForm()">صاف کریں</button></form><p id="message" role="status"></p></details>
 <details class="card admin-panel inventory-panel"><summary>📦 تمام سامان اور نجی اسٹاک</summary><div id="productList">Loading...</div></details>
 <details class="card admin-panel sales-panel"><summary>🧾 حالیہ فروخت کا نجی ریکارڈ</summary><div id="salesList">Loading...</div></details><section class="card" id="moAdsAdminCard" hidden><h3>اشتہارات کا مکمل انتظام</h3><p class="muted">ویب سائٹ کے مطابق تین قسمیں: عام اشتہار، آفر اشتہار (اس میں پرانے Daily Choice اشتہارات بھی شامل ہیں)، اور سیل بینر۔ تصویر اپ لوڈ کریں، کلک کا لنک منتخب کریں اور اشتہار فعال یا بند کریں۔</p><details class="admin-fold ad-form-fold"><summary>＋ نیا اشتہار شامل کریں</summary><form id="moAdForm" novalidate><h4 id="moAdFormTitle">نیا اشتہار شامل کریں</h4><label>اشتہار کا نام</label><input id="moAdTitle" required maxlength="90" placeholder="آفر کا نام یہاں درج کریں"><label>مختصر تفصیل</label><input id="moAdSubtitle" maxlength="140" placeholder="آفر کی مختصر تفصیل"><label>اشتہار کہاں دکھانا ہے؟</label><select id="moAdPlacement"><option value="wide-banner">عام اشتہار — اوپر بڑا بینر</option><option value="top-offer">آفر اشتہار — آفر باکس اور Daily Choice</option><option value="flash-sale">سیل بینر — بڑا Sale بینر</option></select><label>کلک کرنے پر کہاں کھلے؟</label><select id="moAdTargetType"><option value="url">ویب لنک</option><option value="product">پروڈکٹ</option><option value="category">کیٹیگری</option></select><label>پروڈکٹ ID یا کیٹیگری کا مکمل نام</label><input id="moAdTargetId" placeholder="مثلاً Motorcycle Spare Parts یا Product ID"><label>ویب لنک (اختیاری)</label><input id="moAdTargetUrl" type="url" placeholder="https://..."><label>ترتیب (چھوٹا نمبر پہلے)</label><input id="moAdSort" type="number" value="0" step="1"><label>اشتہار کی تصویر موبائل سے اپ لوڈ کریں</label><input id="moAdImage" type="file" accept="image/*"><label style="display:flex;align-items:center;gap:8px"><input id="moAdRemoveBg" type="checkbox" style="width:auto"> اس تصویر کا بیک گراؤنڈ ختم کریں (اختیاری)</label><small>یہ آپشن منتخب نہ کریں تو اصل تصویر اور اس کا بیک گراؤنڈ برقرار رہے گا۔</small><div id="moAdImagePreview" style="display:none;margin:10px 0;padding:10px;border:1px dashed #cbd5e1;border-radius:10px;text-align:center"><img id="moAdImagePreviewImg" alt="Advertisement preview" style="max-width:100%;max-height:180px;object-fit:contain"></div><div id="moAdOverlayEditor" style="display:none;border:1px solid #d6b65b;border-radius:12px;padding:12px;margin:10px 0;background:#f8fafc">
@@ -1149,32 +1149,37 @@ const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),A
 let editingId=null,productsCache=[],inventoryMap={};const $=id=>document.getElementById(id);
 const money=n=>"Rs. "+Number(n||0).toLocaleString("en-PK",{maximumFractionDigits:2});
 function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-async function compressImage(file){
- return new Promise((resolve,reject)=>{
-  const reader=new FileReader();
-  reader.onerror=()=>reject(new Error("تصویر نہیں پڑھی جا سکی۔"));
-  reader.onload=()=>{
-   const img=new Image();
-   img.onerror=()=>reject(new Error("یہ تصویر کھولی نہیں جا سکی۔"));
-   img.onload=()=>{
-    const maxSide=1200,scale=Math.min(1,maxSide/Math.max(img.width,img.height));
-    const canvas=document.createElement("canvas");
-    canvas.width=Math.max(1,Math.round(img.width*scale));
-    canvas.height=Math.max(1,Math.round(img.height*scale));
-    const ctx=canvas.getContext("2d");
-    if(!ctx){reject(new Error("تصویر تیار نہیں ہو سکی۔"));return;}
-    ctx.clearRect(0,0,canvas.width,canvas.height);
-    ctx.drawImage(img,0,0,canvas.width,canvas.height);
-    let quality=.82,data=canvas.toDataURL("image/webp",quality);
-    while(data.length>650000&&quality>.35){quality-=.07;data=canvas.toDataURL("image/webp",quality);}
-    if(!data.startsWith("data:image/webp"))data=canvas.toDataURL("image/png");
-    if(data.length>700000){reject(new Error("تصویر ابھی بھی بڑی ہے؛ براہِ کرم چھوٹی تصویر منتخب کریں۔"));return;}
-    resolve(data);
-   };
-   img.src=reader.result;
-  };
-  reader.readAsDataURL(file);
- });
+let productBackgroundRemover=null;
+async function compressImage(file,removeBackground=false){
+ let source=file;
+ if(removeBackground){
+  if(!productBackgroundRemover){
+   const lib=await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2");
+   productBackgroundRemover=await lib.pipeline("background-removal","onnx-community/ormbg-ONNX",{device:"wasm",dtype:"uint8"});
+  }
+  const sourceUrl=URL.createObjectURL(file);
+  try{
+   const result=await productBackgroundRemover([sourceUrl]);
+   if(!result||!result[0])throw new Error("AI تصویر سے بیک گراؤنڈ الگ نہیں کر سکا۔");
+   source=await result[0].toBlob();
+   if(!source)throw new Error("شفاف تصویر تیار نہیں ہو سکی۔");
+  }finally{URL.revokeObjectURL(sourceUrl);}
+ }
+ const bitmap=await createImageBitmap(source);
+ const scale=Math.min(1,1200/Math.max(bitmap.width,bitmap.height));
+ const canvas=document.createElement("canvas");
+ canvas.width=Math.max(1,Math.round(bitmap.width*scale));
+ canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+ const ctx=canvas.getContext("2d");
+ if(!ctx){bitmap.close();throw new Error("تصویر تیار نہیں ہو سکی۔");}
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+ ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);
+ bitmap.close();
+ let quality=.82,data=canvas.toDataURL("image/webp",quality);
+ while(data.length>650000&&quality>.35){quality-=.07;data=canvas.toDataURL("image/webp",quality);}
+ if(!data.startsWith("data:image/webp"))data=canvas.toDataURL("image/png");
+ if(data.length>700000)throw new Error("تصویر ابھی بھی بڑی ہے؛ براہِ کرم چھوٹی تصویر منتخب کریں۔");
+ return data;
 }
 window.login=async()=>{try{$("loginMessage").textContent="Signing in...";await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);$("loginMessage").textContent="";}catch(e){$("loginMessage").textContent=e.message;}};
 window.logout=()=>signOut(auth);
@@ -1195,7 +1200,7 @@ $("productForm").addEventListener("submit",async e=>{
   let pid=editingId;
   if(!pid)pid=doc(collection(db,"products")).id;
   let imageUrl=$("imageUrl").value.trim();
-  if(file){imageUrl=await compressImage(file);}
+  if(file){imageUrl=await compressImage(file,$("productRemoveBg").checked);}
   const publicData={name:$("productName").value.trim(),category:$("category").value,price:sell,icon:$("icon").value.trim()||"📦",imageUrl,description:$("description").value.trim(),adColor:$("adColor").value||"navy",updatedAt:serverTimestamp()};
   const oldInv=editingId?inv(productsCache.find(p=>p.id===editingId)):null;
   const sold=oldInv?Number(oldInv.soldQuantity||0):0;
@@ -1221,7 +1226,7 @@ $("imageFile").addEventListener("change",()=>{
 function editProduct(p){const v=inv(p);editingId=p.id;$("imageFile").value="";$("productName").value=p.name||"";$("category").value=p.category||"";$("purchasePrice").value=v.purchasePrice??"";$("price").value=p.price??"";$("quantity").value=Number(v.remainingQuantity||0);$("quantityLabel").textContent="باقی موجود مقدار";$("icon").value=p.icon||"📦";$("imageUrl").value=p.imageUrl||"";$("description").value=p.description||"";$("adColor").value=p.adColor||"navy";$("formTitle").textContent="سامان میں ترمیم";$("saveButton").textContent="تبدیلی محفوظ کریں";window.scrollTo({top:0,behavior:"smooth"});}
 async function recordSale(id,raw){const qty=Number(raw);if(!Number.isInteger(qty)||qty<1){alert("فروخت کی درست مقدار درج کریں۔");return;}try{await runTransaction(db,async tx=>{const pr=doc(db,"products",id),ir=doc(db,"inventory",id),ps=await tx.get(pr),is=await tx.get(ir);if(!ps.exists()||!is.exists())throw new Error("اس پروڈکٹ کا نجی اسٹاک پہلے درج کریں۔");const p=ps.data(),v=is.data(),rem=Number(v.remainingQuantity||0);if(qty>rem)throw new Error("اتنا اسٹاک موجود نہیں۔ باقی مقدار: "+rem);const price=Number(p.price||0),saleRef=doc(collection(db,"sales"));tx.update(ir,{soldQuantity:Number(v.soldQuantity||0)+qty,remainingQuantity:rem-qty,updatedAt:serverTimestamp()});tx.set(saleRef,{productId:id,productName:p.name||"",quantity:qty,unitPrice:price,total:qty*price,createdAt:serverTimestamp()});});await refreshAll();}catch(e){alert("فروخت درج نہیں ہوئی: "+e.message);}}
 async function removeProduct(id){if(!confirm("پروڈکٹ اور اس کا نجی اسٹاک حذف کریں؟ فروخت کا پرانا ریکارڈ برقرار رہے گا۔"))return;try{await deleteDoc(doc(db,"products",id));await deleteDoc(doc(db,"inventory",id));await refreshAll();}catch(e){alert("حذف نہیں ہوا: "+e.message);}}
-window.resetForm=()=>{editingId=null;$("productForm").reset();$("imageFile").value="";$("icon").value="📦";$("formTitle").textContent="نیا سامان شامل کریں";$("quantityLabel").textContent="ابتدائی مقدار";$("saveButton").textContent="سامان محفوظ کریں";};
+window.resetForm=()=>{editingId=null;$("productForm").reset();$("imageFile").value="";$("productRemoveBg").checked=false;$("icon").value="📦";$("formTitle").textContent="نیا سامان شامل کریں";$("quantityLabel").textContent="ابتدائی مقدار";$("saveButton").textContent="سامان محفوظ کریں";};
 </script><script type="module" src="admin-ads.js"></script>
 <script type="module" src="admin-display.js?v=8"></script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(err=>console.error("PWA setup:",err)));}</script>
 
