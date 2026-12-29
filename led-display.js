@@ -15,7 +15,7 @@ if(screen){
   const bg=dataNow.bgColor||"#07152f",c1=dataNow.textColor||"#ffe77a",c2=dataNow.textColor2||"#22d3ee",two=dataNow.textColorMode==="double",rainbow=dataNow.textColorMode==="rainbow";
   if(rainbowAnimation){rainbowAnimation.cancel();rainbowAnimation=null;}
   screen.style.setProperty("background",bg,"important");
-  headline.classList.toggle("mo-led-two-colors",two);
+  headline.style.setProperty("--mo-led-text-color",c1);\n  headline.style.setProperty("--mo-led-text-color-2",c2);\n  headline.classList.toggle("mo-led-two-colors",two||rainbow);
   headline.classList.toggle("mo-led-rainbow-flow",rainbow);
   headline.style.setProperty("background-image","none","important");
   headline.style.setProperty("background-size","auto","important");
