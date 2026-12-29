@@ -37,9 +37,9 @@ function preview(){
  const p=$("moLedPreview"),t=$("moLedPreviewText"),st=$("moLedPreviewSubtext");
  if(!p||!t)return;
  t.textContent=$("moLedText").value||"M.Onais — اسکرین کا نمونہ";
- const previewSizes={small:"12px",medium:"17px",large:"19px"};
+ const previewSizes={small:"10px",medium:"13px",large:"16px"};
  t.style.fontSize=previewSizes[$("moLedSize").value]||previewSizes.medium;
- if(st){st.textContent=$("moLedSubtext").value||"نیچے والی عبارت کا نمونہ";st.style.color=$("moLedSubtextColor").value;const subSizes={small:"7px",medium:"9px",large:"11px"};st.style.fontSize=subSizes[$("moLedSubtextSize")?.value]||subSizes.medium;}
+ if(st){st.textContent=$("moLedSubtext").value||"نیچے والی عبارت کا نمونہ";st.style.color=$("moLedSubtextColor").value;const subSizes={small:"10px",medium:"13px",large:"16px"};st.style.fontSize=subSizes[$("moLedSubtextSize")?.value]||subSizes.medium;}
  p.style.background=$("moLedBgColor").value;
  applyTextColor(t,$("moLedTextColorMode").value,$("moLedTextColor").value,$("moLedTextColor2").value);
 }
