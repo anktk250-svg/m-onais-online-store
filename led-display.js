@@ -4,9 +4,22 @@ const db=getFirestore(getApp()),screen=document.getElementById("moLedDisplay");
 if(screen){
  const headline=document.getElementById("moLedHeadline"),subline=document.getElementById("moLedSubline"),ads=document.getElementById("moLedAds");
  let timer=null,slides=[],position=0,showImage=false,dataNow={},rainbowAnimation=null;
+const inlineImageStyle=document.createElement("style");
+inlineImageStyle.textContent=`#moLedDisplay .mo-led-inline-image{display:inline-block!important;width:18px!important;height:18px!important;max-width:18px!important;max-height:18px!important;object-fit:contain!important;vertical-align:middle!important;margin:0 5px!important;padding:0!important;border:0!important;border-radius:3px!important;background:transparent!important;box-shadow:none!important;}`;
+document.head.appendChild(inlineImageStyle);
+
  const stop=()=>{if(timer){clearInterval(timer);timer=null;}};
  function showText(){screen.classList.remove("has-image");}
  function showAd(){if(!slides.length)return;screen.classList.add("has-image");ads.innerHTML='<img src="'+slides[position]+'" alt="M.Onais advertisement">';}
+ function showInlineImages(){
+  [headline,subline].forEach(line=>{
+   if(!line)return;
+   const img=document.createElement("img");
+   img.className="mo-led-inline-image";img.alt="";img.setAttribute("aria-hidden","true");
+   img.src=slides[position];line.appendChild(img);
+  });
+ }
+
  function render(data){
   stop();dataNow=data||{};subline.style.setProperty("color",dataNow.subtextColor||"#e8faff","important");slides=Array.isArray(dataNow.images)?dataNow.images.filter(x=>typeof x==="string"&&x.startsWith("data:image/")):[];
   screen.classList.remove("has-image","is-marquee","is-glow","is-3d");
@@ -81,7 +94,7 @@ if(screen){
   if(dataNow.effect==="3d")screen.classList.add("is-3d");
   const mode=dataNow.mode||"text";position=0;showImage=false;showText();
   if(slides.length&&mode==="ads"){showAd();timer=setInterval(()=>{position=(position+1)%slides.length;showAd();},4500);}
-  else if(slides.length&&mode==="both"){timer=setInterval(()=>{showImage=!showImage;if(showImage){showAd();}else{position=(position+1)%slides.length;showText();}},3500);}
+  else if(slides.length&&mode==="both"){showText();showInlineImages();timer=setInterval(()=>{position=(position+1)%slides.length;screen.querySelectorAll(".mo-led-inline-image").forEach(img=>{img.src=slides[position];});},3500);}
  }
  onSnapshot(doc(db,"siteSettings","ledDisplay"),snap=>render(snap.exists()?snap.data():{}),err=>console.warn("LED display settings:",err));
 }
