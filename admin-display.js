@@ -56,9 +56,10 @@ async function makeImage(file,removeBackground=false){
  let source=file;
  if(removeBackground){
   status("AI بیک گراؤنڈ ہٹا رہا ہے؛ پہلی بار ماڈل ڈاؤن لوڈ ہونے میں وقت لگ سکتا ہے...");
-  const bgModule=await import("https://esm.sh/@imgly/background-removal@1.5.5");
-  if(typeof bgModule.removeBackground!=="function")throw new Error("بیک گراؤنڈ ہٹانے والا ماڈیول دستیاب نہیں۔");
-  source=await bgModule.removeBackground(file,{model:"small",output:{format:"image/png",quality:0.9}});
+  const bgModule=await import("https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.7.0/+esm");
+  const removeFn=bgModule.removeBackground||bgModule.default;
+  if(typeof removeFn!=="function")throw new Error("بیک گراؤنڈ ہٹانے والا ماڈیول دستیاب نہیں۔");
+  source=await removeFn(file,{model:"small",output:{format:"image/png",quality:0.9}});
  }
  const bitmap=await createImageBitmap(source);
  const transparent=removeBackground;
