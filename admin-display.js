@@ -77,9 +77,13 @@ async function makeImage(file,removeBackground=false){
  }else{
   const canvas=document.createElement("canvas");
   canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));
-  canvas.getContext("2d").drawImage(bitmap,0,0,canvas.width,canvas.height);
-  let q=.72;data=canvas.toDataURL("image/jpeg",q);
-  while(data.length>150000&&q>.35){q-=.08;data=canvas.toDataURL("image/jpeg",q);}
+  const ctx=canvas.getContext("2d");
+  if(!ctx)throw new Error("تصویر تیار نہیں ہو سکی۔");
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);
+  let q=.82;data=canvas.toDataURL("image/webp",q);
+  while(data.length>150000&&q>.35){q-=.08;data=canvas.toDataURL("image/webp",q);}
+  if(!data.startsWith("data:image/webp"))data=canvas.toDataURL("image/png");
  }
  bitmap.close();
  if(data.length>180000)throw new Error("شفاف تصویر کا سائز زیادہ ہے؛ چھوٹی تصویر منتخب کریں۔");
