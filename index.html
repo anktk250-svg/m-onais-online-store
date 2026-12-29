@@ -2161,7 +2161,7 @@ body{padding-bottom:100px!important}
 </div>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
-import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+import { getFirestore, collection, getDocs, doc, getDoc } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
 
 /* Rotate the store welcome messages and marketplace-style promo line. */
@@ -2271,12 +2271,22 @@ async function loadStoreProducts(){
 
 /* پرانا پروڈکٹ اشتہار سلائیڈر مکمل طور پر ختم؛ بڑے اشتہارات صرف Admin Panel سے آئیں گے۔ */
 
+let categoryImageOverrides={};
+async function loadCategoryImageOverrides(){
+ try{
+  const snapshot=await getDoc(doc(db,"siteSettings","categoryImages"));
+  const data=snapshot.exists()?snapshot.data():null;
+  categoryImageOverrides=data&&data.images&&typeof data.images==="object"?data.images:{};
+  renderCategories();
+ }catch(error){console.warn("Category image settings could not be loaded:",error);}
+}
 function renderCategories(){
  const grid=document.getElementById("categoryGrid");
  grid.innerHTML=categories.map(c=>{
   const count=products.filter(p=>p.category===c.name).length;
-  const imageMarkup=c.image
-   ? `<img src="${c.image}" alt="${c.name}" loading="eager" fetchpriority="high" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">`
+  const image=Object.prototype.hasOwnProperty.call(categoryImageOverrides,c.name)?categoryImageOverrides[c.name]:c.image;
+  const imageMarkup=image
+   ? `<img src="${image}" alt="${c.name}" loading="eager" fetchpriority="high" decoding="async" style="object-fit:contain" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">`
    : "";
   return `<button class="category ${activeCategory===c.name?'selected':''}" data-category="${c.name}" aria-label="Open ${c.name}">
    <div class="category-photo">
@@ -2511,6 +2521,7 @@ document.getElementById("closeImageViewer").addEventListener("click",closeImageV
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeProductDetail();closeImageViewer();closeCart();}});
 Object.assign(window,{openCart,closeCart,contactWhatsApp});
 renderCategories();
+loadCategoryImageOverrides();
 loadStoreProducts();
 updateCart();
 </script>
