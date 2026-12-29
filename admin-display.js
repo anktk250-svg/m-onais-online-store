@@ -1,7 +1,7 @@
 import {getApp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 import {getAuth,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 import {getFirestore,doc,getDoc,setDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
-const ADMIN_EMAIL="anktk250@gmail.com",auth=getAuth(getApp()),db=getFirestore(getApp()),$=id=>document.getElementById(id),ref=doc(db,"siteSettings","ledDisplay"),msg=$("moLedMessage"),save=$("moLedSave"),files=$("moLedImages");let allowed=false;
+const ADMIN_EMAIL="anktk250@gmail.com",auth=getAuth(getApp()),db=getFirestore(getApp()),$=id=>document.getElementById(id),ref=doc(db,"siteSettings","ledDisplay"),msg=$("moLedMessage"),save=$("moLedSave"),files=$("moLedImages"),removeBg=$("moLedRemoveBg");let allowed=false;
 const status=t=>{if(msg)msg.textContent=t;};
 let rainbowPreviewAnimation=null;
 function applyTextColor(el,mode,c1,c2){
@@ -51,20 +51,45 @@ onAuthStateChanged(auth,async user=>{
  try{const snap=await getDoc(ref);if(snap.exists()){const d=snap.data();$("moLedText").value=d.text||"";$("moLedSubtext").value=d.subtext||"";$("moLedSubtextColor").value=d.subtextColor||"#e8faff";$("moLedTextColor").value=d.textColor||"#ffe77a";$("moLedTextColor2").value=d.textColor2||"#22d3ee";$("moLedTextColorMode").value=d.textColorMode||"single";$("moLedBgColor").value=d.bgColor||"#07152f";$("moLedFont").value=d.font||"urdu";$("moLedSize").value=d.size||"medium";$("moLedSubtextSize").value=d.subtextSize||"medium";$("moLedEffect").value=d.effect||"3d";$("moLedMode").value=d.mode||"text";$("moLedActive").checked=d.active!==false;preview();}}
  catch(e){status("پرانا ڈسپلے لوڈ نہیں ہوا: "+e.message);}
 });
-async function makeImage(file){
+async function makeImage(file,removeBackground=false){
  if(!file.type.startsWith("image/"))throw new Error("صرف تصویر منتخب کریں۔");
- const bitmap=await createImageBitmap(file),scale=Math.min(1,800/Math.max(bitmap.width,bitmap.height)),canvas=document.createElement("canvas");
- canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));
- const ctx=canvas.getContext("2d");ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();
- let q=.72,data=canvas.toDataURL("image/jpeg",q);while(data.length>150000&&q>.35){q-=.08;data=canvas.toDataURL("image/jpeg",q);}
- if(data.length>180000)throw new Error("تصویر بہت بڑی ہے؛ چھوٹی تصویر منتخب کریں۔");return data;
+ let source=file;
+ if(removeBackground){
+  status("AI بیک گراؤنڈ ہٹا رہا ہے؛ پہلی بار ماڈل ڈاؤن لوڈ ہونے میں وقت لگ سکتا ہے...");
+  const bgModule=await import("https://esm.sh/@imgly/background-removal@1.5.5");
+  if(typeof bgModule.removeBackground!=="function")throw new Error("بیک گراؤنڈ ہٹانے والا ماڈیول دستیاب نہیں۔");
+  source=await bgModule.removeBackground(file,{model:"small",output:{format:"image/png",quality:0.9}});
+ }
+ const bitmap=await createImageBitmap(source);
+ const transparent=removeBackground;
+ let scale=Math.min(1,(transparent?360:800)/Math.max(bitmap.width,bitmap.height));
+ let data="";
+ if(transparent){
+  for(let attempt=0;attempt<7;attempt++){
+   const canvas=document.createElement("canvas");
+   canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+   canvas.getContext("2d").drawImage(bitmap,0,0,canvas.width,canvas.height);
+   data=canvas.toDataURL("image/png");
+   if(data.length<=180000)break;
+   scale*=0.82;
+  }
+ }else{
+  const canvas=document.createElement("canvas");
+  canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+  canvas.getContext("2d").drawImage(bitmap,0,0,canvas.width,canvas.height);
+  let q=.72;data=canvas.toDataURL("image/jpeg",q);
+  while(data.length>150000&&q>.35){q-=.08;data=canvas.toDataURL("image/jpeg",q);}
+ }
+ bitmap.close();
+ if(data.length>180000)throw new Error("شفاف تصویر کا سائز زیادہ ہے؛ چھوٹی تصویر منتخب کریں۔");
+ return data;
 }
 save?.addEventListener("click",async()=>{
  if(!allowed||!auth.currentUser||(auth.currentUser.email||"").toLowerCase()!==ADMIN_EMAIL){status("صرف مجاز ایڈمن یہ تبدیلی کر سکتا ہے۔");return;}
  save.disabled=true;status("ڈسپلے محفوظ ہو رہا ہے...");
  try{
   const chosen=[...(files.files||[])];if(chosen.length>4)throw new Error("ایک وقت میں زیادہ سے زیادہ 4 تصاویر منتخب کریں۔");
-  let images=[];if(chosen.length){for(const f of chosen)images.push(await makeImage(f));}
+  let images=[];if(chosen.length){for(const f of chosen)images.push(await makeImage(f,!!removeBg?.checked));}
   else{const old=await getDoc(ref);images=old.exists()&&Array.isArray(old.data().images)?old.data().images:[];}
   await setDoc(ref,{text:$("moLedText").value.trim(),subtext:$("moLedSubtext").value.trim(),subtextColor:$("moLedSubtextColor").value,textColor:$("moLedTextColor").value,textColor2:$("moLedTextColor2").value,textColorMode:$("moLedTextColorMode").value,bgColor:$("moLedBgColor").value,font:$("moLedFont").value,size:$("moLedSize").value,subtextSize:$("moLedSubtextSize").value,effect:$("moLedEffect").value,mode:$("moLedMode").value,images,active:$("moLedActive").checked,updatedAt:serverTimestamp(),updatedBy:auth.currentUser.email});
   files.value="";status("محفوظ ہوگیا۔ ویب سائٹ کی LED اسکرین خود اپ ڈیٹ ہو جائے گی۔");
