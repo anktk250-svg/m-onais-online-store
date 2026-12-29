@@ -31,8 +31,8 @@ service cloud.firestore {
     }
 
     match /siteSettings/{settingId} {
-      allow read: if settingId in ["brandBanner", "ledDisplay"];
-      allow create, update, delete: if settingId in ["brandBanner", "ledDisplay"] && isAdmin();
+      allow read: if settingId in ["brandBanner", "ledDisplay", "categoryImages"];
+      allow create, update, delete: if settingId in ["brandBanner", "ledDisplay", "categoryImages"] && isAdmin();
     }
   }
 }
