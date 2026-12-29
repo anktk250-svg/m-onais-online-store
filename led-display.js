@@ -60,17 +60,23 @@ if(screen){
   const sublineFontSizes={small:"10px",medium:"13px",large:"16px"};subline.style.setProperty("font-size",sublineFontSizes[dataNow.subtextSize]||sublineFontSizes.medium,"important");
   const copy=screen.querySelector(".mo-led-copy");
   if(copy){
-   copy.classList.remove("mo-led-scroll");
-   copy.style.setProperty("width","max-content","important");
-   copy.style.setProperty("max-width","none","important");
+   [headline,subline].forEach(line=>{
+    line.classList.remove("mo-led-scroll-left","mo-led-scroll-right");
+    line.style.setProperty("width","max-content","important");
+    line.style.setProperty("max-width","none","important");
+   });
    requestAnimationFrame(()=>{
     const available=Math.max(0,screen.clientWidth-8);
-    const needsScroll=headline.scrollWidth>available||subline.scrollWidth>available;
-    copy.classList.toggle("mo-led-scroll",needsScroll);
-    if(!needsScroll){
-     copy.style.removeProperty("width");
-     copy.style.removeProperty("max-width");
-    }
+    [headline,subline].forEach(line=>{
+     const needsScroll=line.scrollWidth>available;
+     if(needsScroll){
+      const isUrdu=/[\\u0600-\\u06FF\\u0750-\\u077F\\u08A0-\\u08FF]/.test(line.textContent||"");
+      line.classList.add(isUrdu?"mo-led-scroll-right":"mo-led-scroll-left");
+     }else{
+      line.style.removeProperty("width");
+      line.style.removeProperty("max-width");
+     }
+    });
    });
   }
   if(dataNow.effect==="marquee")screen.classList.add("is-marquee");
