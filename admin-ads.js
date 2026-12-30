@@ -5,55 +5,27 @@ const app=getApp(),auth=getAuth(app),db=getFirestore(app),$=id=>document.getElem
 let ads=[],editing=null;
 const places={"top-offer":"آفر اشتہار","daily-choice":"آفر اشتہار (پرانا Daily Choice)","wide-banner":"عام اشتہار — اوپر بڑا بینر","flash-sale":"سیل بینر"};
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let backgroundRemover=null,processedAdImageData="",processingImage=false;
-async function getBackgroundRemover(){
- if(backgroundRemover)return backgroundRemover;
- $("moAdMessage").textContent="AI بیک گراؤنڈ ریموول ماڈل پہلی مرتبہ ڈاؤن لوڈ ہو رہا ہے؛ براہِ کرم صفحہ بند نہ کریں...";
- const lib=await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2");
- backgroundRemover=await lib.pipeline("background-removal","onnx-community/ormbg-ONNX",{
-  device:"wasm",
-  dtype:"uint8",
-  progress_callback:p=>{
-   if(p&&p.status==="progress"&&Number.isFinite(p.progress)){
-    $("moAdMessage").textContent="AI ماڈل ڈاؤن لوڈ ہو رہا ہے: "+Math.round(p.progress)+"%";
-   }else if(p&&p.status==="downloading"){
-    $("moAdMessage").textContent="AI بیک گراؤنڈ ریموول ماڈل ڈاؤن لوڈ ہو رہا ہے...";
-   }
-  }
- });
- return backgroundRemover;
-}
-function blobToDataUrl(blob){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result||""));r.onerror=()=>reject(Error("شفاف تصویر تیار نہیں ہو سکی۔"));r.readAsDataURL(blob);});}
-async function removeAdBackground(file){
- const runner=await getBackgroundRemover(),sourceUrl=URL.createObjectURL(file);
+let processedAdImageData="",processingImage=false;
+async function compress(file){
+ if(!file||!file.type.startsWith("image/"))throw Error("صرف تصویر منتخب کریں۔");
+ let bitmap;
+ try{bitmap=await createImageBitmap(file);}catch(e){throw Error("تصویر نہیں کھل سکی؛ JPG، PNG یا WebP تصویر منتخب کریں۔");}
  try{
-  const result=await runner([sourceUrl]);
-  if(!result||!result[0])throw Error("AI تصویر سے اصل آئٹم الگ نہیں کر سکا۔");
-  const transparentBlob=await result[0].toBlob();
-  if(!transparentBlob)throw Error("شفاف تصویر حاصل نہیں ہو سکی۔");
-  const imageUrl=URL.createObjectURL(transparentBlob);
-  try{
-   const img=new Image();
-   await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(Error("AI کی تیار کردہ تصویر نہیں کھل سکی۔"));img.src=imageUrl;});
-   const scale=Math.min(1,1200/Math.max(img.naturalWidth,img.naturalHeight));
+  let scale=Math.min(1,1100/Math.max(bitmap.width,bitmap.height));
+  for(let sizeAttempt=0;sizeAttempt<5;sizeAttempt++){
    const canvas=document.createElement("canvas");
-   canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));
-   canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));
-   const ctx=canvas.getContext("2d");
-   if(!ctx)throw Error("شفاف تصویر تیار کرنے کے لیے جگہ دستیاب نہیں۔");
-   ctx.clearRect(0,0,canvas.width,canvas.height);
-   ctx.drawImage(img,0,0,canvas.width,canvas.height);
-   let data="";
-   for(const quality of [.82,.72,.62,.52,.42]){
-    data=canvas.toDataURL("image/webp",quality);
-    if(data.startsWith("data:image/webp")&&data.length<=220000)break;
+   canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+   const ctx=canvas.getContext("2d");if(!ctx)throw Error("تصویر تیار کرنے کے لیے جگہ دستیاب نہیں۔");
+   ctx.clearRect(0,0,canvas.width,canvas.height);ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);
+   for(const quality of [.84,.76,.68,.60,.52,.44,.36]){
+    const data=canvas.toDataURL("image/webp",quality);
+    if(data.startsWith("data:image/webp")&&data.length<=225000)return data;
    }
-   if(!data.startsWith("data:image/webp")||data.length>240000)throw Error("شفاف تصویر کا سائز زیادہ ہے؛ براہِ کرم کم سائز والی تصویر اپلوڈ کریں۔");
-   return data;
-  }finally{URL.revokeObjectURL(imageUrl);}
- }finally{URL.revokeObjectURL(sourceUrl);}
+   scale*=.78;
+  }
+  throw Error("تصویر کا سائز ابھی بھی زیادہ ہے؛ چھوٹی تصویر منتخب کریں۔");
+ }finally{bitmap.close();}
 }
-function compress(file){return new Promise((ok,no)=>{const r=new FileReader();r.onerror=()=>no(Error("تصویر نہیں پڑھی جا سکی۔"));r.onload=()=>{const i=new Image();i.onerror=()=>no(Error("تصویر نہیں کھل سکی۔"));i.onload=()=>{const s=Math.min(1,1100/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=Math.max(1,Math.round(i.width*s));c.height=Math.max(1,Math.round(i.height*s));const x=c.getContext("2d");if(!x){no(Error("تصویر تیار نہیں ہو سکی؛ دوبارہ کوشش کریں۔"));return;}x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);let q=.72,d="";for(let n=0;n<10;n++){d=c.toDataURL("image/jpeg",q);if(d.length<=220000)break;q=Math.max(.24,q-.06);}if(!d||d.length>240000)no(Error("تصویر کا سائز ابھی بھی زیادہ ہے۔ براہِ کرم تصویر crop یا چھوٹی کرکے دوبارہ اپلوڈ کریں۔"));else ok(d);};i.src=r.result;};r.readAsDataURL(file);});}
 function reset(){processedAdImageData="";processingImage=false;editing=null;$("moAdForm").reset();$("moAdImagePreview").style.display="none";$("moAdOverlayText").value="";$("moAdOverlaySubtext").value="";$("moAdOverlayColor").value="#ffffff";$("moAdOverlayFont").value="urdu";$("moAdOverlaySize").value="medium";$("moAdSave").textContent="اشتہار محفوظ کریں";$("moAdFormTitle").textContent="نیا اشتہار شامل کریں";setWideAdMode();}
 async function adImage(a){if(a.imageData||a.imageUrl)return a.imageData||a.imageUrl;try{const s=await getDoc(doc(db,"advertisementImages",a.id));return s.exists()?String(s.data().imageData||""):"";}catch(e){console.warn("Advertisement image unavailable:",a.id,e);return "";}}
 function list(){const groups=[["moAdListOffer",["top-offer","daily-choice"],"ابھی کوئی آفر شامل نہیں کی گئی۔"],["moAdListWide",["wide-banner"],"ابھی کوئی بڑا اشتہار شامل نہیں کیا گیا۔"],["moAdListSale",["flash-sale"],"ابھی کوئی سیل بینر شامل نہیں کیا گیا۔"]];for(const [id,placements,empty] of groups){const h=$(id);if(!h)continue;const items=ads.filter(a=>placements.includes(a.placement));h.innerHTML=items.length?items.map(a=>'<article class="mo-admin-ad">'+('<img data-ad-thumb="'+esc(a.id)+'" src="'+esc(a.imageData||a.imageUrl||"")+'" alt="">')+'<div class="mo-admin-ad-copy"><b>'+esc(a.title)+'</b><small>'+esc(places[a.placement]||a.placement)+' · '+(a.active?"فعال":"بند")+'</small><small>ترتیب: '+Number(a.sortOrder||0)+'</small></div><div class="mo-admin-ad-actions"><button type="button" data-edit="'+esc(a.id)+'">ترمیم</button><button type="button" data-toggle="'+esc(a.id)+'">'+(a.active?"بند کریں":"فعال کریں")+'</button><button type="button" data-delete="'+esc(a.id)+'">مکمل حذف کریں</button></div></article>').join(""):'<p class="muted">'+empty+'</p>';h.querySelectorAll("[data-ad-thumb]").forEach(async im=>{const ad=items.find(x=>x.id===im.dataset.adThumb);if(ad&&!ad.imageData&&!ad.imageUrl){const data=await adImage(ad);if(data)im.src=data;else im.replaceWith(Object.assign(document.createElement("span"),{textContent:"🎁"}));}});h.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>edit(b.dataset.edit));h.querySelectorAll("[data-toggle]").forEach(b=>b.onclick=()=>toggle(b.dataset.toggle));h.querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>remove(b.dataset.delete));}}
@@ -79,29 +51,20 @@ $("moAdPlacement").addEventListener("change",()=>{setWideAdMode();const f=$("moA
 async function handleAdImageSelection(file){
  processedAdImageData="";
  if(!file){$("moAdImagePreview").style.display="none";return;}
- if(!file.type.startsWith("image/")){alert("صرف تصویر منتخب کریں۔");$("moAdImage").value="";return;}
- const isOffer=$("moAdPlacement").value==="top-offer";
- const saveButton=$("moAdSave");
- processingImage=true;saveButton.disabled=true;
- $("moAdMessage").textContent=isOffer?"آفر کی تصویر کا بیک گراؤنڈ AI خود ختم کر رہا ہے...":"تصویر تیار ہے۔";
+ if(!file.type.startsWith("image/")){$("moAdMessage").textContent="صرف تصویر منتخب کریں۔";$("moAdImage").value="";return;}
+ const saveButton=$("moAdSave");processingImage=true;saveButton.disabled=true;
+ $("moAdMessage").textContent="تصویر تیار ہو رہی ہے...";
  try{
-  if(isOffer){
-   processedAdImageData=await removeAdBackground(file);
-   $("moAdImagePreviewImg").src=processedAdImageData;
-   $("moAdMessage").textContent="✓ آئٹم الگ ہوگیا؛ شفاف بیک گراؤنڈ کے ساتھ پیش منظر تیار ہے۔ اب اشتہار محفوظ کریں۔";
-  }else{
-   const u=URL.createObjectURL(file);
-   $("moAdImagePreviewImg").onload=()=>URL.revokeObjectURL(u);
-   $("moAdImagePreviewImg").src=u;
-   $("moAdMessage").textContent="تصویر تیار ہے۔";
-  }
+  processedAdImageData=await compress(file);
+  $("moAdImagePreviewImg").src=processedAdImageData;
   $("moAdImagePreview").style.display="block";
+  $("moAdMessage").textContent="✓ تصویر تیار ہے؛ اصل تناسب اور شفاف بیک گراؤنڈ برقرار رکھا گیا ہے۔ اب اشتہار محفوظ کیا جا سکتا ہے۔";
  }catch(err){
-  console.error("M.Onais offer background removal failed:",err);
-  $("moAdMessage").textContent="بیک گراؤنڈ ختم نہیں ہو سکا: "+(err.message||"نامعلوم خرابی")+" — تصویر محفوظ نہیں کی گئی۔";
+  $("moAdImagePreview").style.display="none";
+  $("moAdMessage").textContent="تصویر تیار نہیں ہو سکی: "+(err.message||"نامعلوم خرابی");
  }finally{processingImage=false;saveButton.disabled=false;}
 }
 $("moAdImage").addEventListener("change",()=>handleAdImageSelection($("moAdImage").files[0]));
-$("moAdForm").addEventListener("submit",async e=>{e.preventDefault();const title=$("moAdTitle").value.trim(),type=$("moAdTargetType").value,targetId=$("moAdTargetId").value.trim(),targetUrl=$("moAdTargetUrl").value.trim(),old=ads.find(x=>x.id===editing),file=$("moAdImage").files[0],isWideForm=$("moAdPlacement").value==="wide-banner";if(!isWideForm&&!title){$("moAdMessage").textContent="براہِ کرم اشتہار کا نام درج کریں۔";$("moAdTitle").focus();return;}if(!isWideForm&&type==="product"&&!targetId){$("moAdMessage").textContent="پروڈکٹ منتخب کرنے کے لیے اس کی Product ID درج کریں۔";$("moAdTargetId").focus();return;}if(!isWideForm&&type==="category"&&!targetId){$("moAdMessage").textContent="براہِ کرم مطلوبہ کیٹیگری کا نام درج کریں۔";$("moAdTargetId").focus();return;}if(type==="url"&&targetUrl&&!/^https?:\/\//i.test(targetUrl)){ $("moAdMessage").textContent="اگر ویب لنک دیں تو وہ https:// سے شروع ہونا چاہیے۔";$("moAdTargetUrl").focus();return;}if(!file&&!old?.imageData&&!old?.imageUrl){$("moAdMessage").textContent="براہِ کرم اشتہار کی تصویر منتخب کریں۔";$("moAdImage").focus();return;}if(!auth.currentUser||String(auth.currentUser.email||"").toLowerCase()!==ADMIN){$("moAdMessage").textContent="صرف مجاز ایڈمن اشتہار محفوظ کر سکتا ہے۔";return;}const b=$("moAdSave");b.disabled=true;$("moAdMessage").textContent="اشتہار محفوظ ہو رہا ہے...";try{if(processingImage)throw Error("تصویر کی تیاری مکمل ہونے تک انتظار کریں۔");const isOffer=$("moAdPlacement").value==="top-offer";const imageData=file?(isOffer?(processedAdImageData||(()=>{throw Error("آفر کی تصویر کا بیک گراؤنڈ ختم نہیں ہوا؛ تصویر دوبارہ منتخب کریں۔");})()):await compress(file)):(await adImage(old||{}));if(!imageData)throw Error("اشتہار کی تصویر منتخب کریں۔");const isWide=$("moAdPlacement").value==="wide-banner";const data={title:isWide?"عام اشتہار":$("moAdTitle").value.trim(),subtitle:isWide?"":$("moAdSubtitle").value.trim(),placement:$("moAdPlacement").value,targetType:isWide?"url":$("moAdTargetType").value,targetId:isWide?"":$("moAdTargetId").value.trim(),targetUrl:isWide?"":$("moAdTargetUrl").value.trim(),sortOrder:isWide?0:Number($("moAdSort").value||0),active:isWide?true:$("moAdActive").checked,...(isWide?{overlayText:$("moAdOverlayText").value.trim(),overlaySubtext:$("moAdOverlaySubtext").value.trim(),overlayColor:$("moAdOverlayColor").value,overlayFont:$("moAdOverlayFont").value,overlaySize:$("moAdOverlaySize").value}:{}),updatedAt:serverTimestamp()};if(!data.title)throw Error("اشتہار کا نام لکھیں۔");let adRef;if(editing){adRef=doc(db,"advertisements",editing);await updateDoc(adRef,{...data,imageData:deleteField(),imageUrl:deleteField()});}else{adRef=doc(collection(db,"advertisements"));await setDoc(adRef,{...data,createdAt:serverTimestamp()});}await setDoc(doc(db,"advertisementImages",adRef.id),{imageData,updatedAt:serverTimestamp()});$("moAdMessage").textContent="اشتہار محفوظ ہوگیا۔";reset();await load();}catch(err){console.error("M.Onais advertisement upload failed:",err);$("moAdMessage").textContent="محفوظ نہیں ہو سکا — "+(err.code||"Upload error")+": "+(err.message||"نامعلوم خرابی");}finally{b.disabled=false;}});
+$("moAdForm").addEventListener("submit",async e=>{e.preventDefault();const title=$("moAdTitle").value.trim(),type=$("moAdTargetType").value,targetId=$("moAdTargetId").value.trim(),targetUrl=$("moAdTargetUrl").value.trim(),old=ads.find(x=>x.id===editing),file=$("moAdImage").files[0],isWideForm=$("moAdPlacement").value==="wide-banner";if(!isWideForm&&!title){$("moAdMessage").textContent="براہِ کرم اشتہار کا نام درج کریں۔";$("moAdTitle").focus();return;}if(!isWideForm&&type==="product"&&!targetId){$("moAdMessage").textContent="پروڈکٹ منتخب کرنے کے لیے اس کی Product ID درج کریں۔";$("moAdTargetId").focus();return;}if(!isWideForm&&type==="category"&&!targetId){$("moAdMessage").textContent="براہِ کرم مطلوبہ کیٹیگری کا نام درج کریں۔";$("moAdTargetId").focus();return;}if(type==="url"&&targetUrl&&!/^https?:\/\//i.test(targetUrl)){ $("moAdMessage").textContent="اگر ویب لنک دیں تو وہ https:// سے شروع ہونا چاہیے۔";$("moAdTargetUrl").focus();return;}const previousImage=!file&&old?await adImage(old):"";if(!file&&!previousImage){$("moAdMessage").textContent="براہِ کرم اشتہار کی تصویر منتخب کریں۔";$("moAdImage").focus();return;}if(!auth.currentUser||String(auth.currentUser.email||"").toLowerCase()!==ADMIN){$("moAdMessage").textContent="صرف مجاز ایڈمن اشتہار محفوظ کر سکتا ہے۔";return;}const b=$("moAdSave");b.disabled=true;$("moAdMessage").textContent="اشتہار محفوظ ہو رہا ہے...";try{if(processingImage)throw Error("تصویر کی تیاری مکمل ہونے تک انتظار کریں۔");const imageData=file?(processedAdImageData||await compress(file)):previousImage;if(!imageData)throw Error("اشتہار کی تصویر منتخب کریں۔");const isWide=$("moAdPlacement").value==="wide-banner";const data={title:isWide?"عام اشتہار":$("moAdTitle").value.trim(),subtitle:isWide?"":$("moAdSubtitle").value.trim(),placement:$("moAdPlacement").value,targetType:isWide?"url":$("moAdTargetType").value,targetId:isWide?"":$("moAdTargetId").value.trim(),targetUrl:isWide?"":$("moAdTargetUrl").value.trim(),sortOrder:isWide?0:Number($("moAdSort").value||0),active:isWide?true:$("moAdActive").checked,...(isWide?{overlayText:$("moAdOverlayText").value.trim(),overlaySubtext:$("moAdOverlaySubtext").value.trim(),overlayColor:$("moAdOverlayColor").value,overlayFont:$("moAdOverlayFont").value,overlaySize:$("moAdOverlaySize").value}:{}),updatedAt:serverTimestamp()};if(!data.title)throw Error("اشتہار کا نام لکھیں۔");let adRef;if(editing){adRef=doc(db,"advertisements",editing);await updateDoc(adRef,{...data,imageData:deleteField(),imageUrl:deleteField()});}else{adRef=doc(collection(db,"advertisements"));await setDoc(adRef,{...data,createdAt:serverTimestamp()});}await setDoc(doc(db,"advertisementImages",adRef.id),{imageData,updatedAt:serverTimestamp()});$("moAdMessage").textContent="اشتہار محفوظ ہوگیا۔";reset();await load();}catch(err){console.error("M.Onais advertisement upload failed:",err);$("moAdMessage").textContent="محفوظ نہیں ہو سکا — "+(err.code||"Upload error")+": "+(err.message||"نامعلوم خرابی");}finally{b.disabled=false;}});
 $("moAdReset").addEventListener("click",reset);
 onAuthStateChanged(auth,u=>{const ok=!!u&&String(u.email||"").toLowerCase()===ADMIN;$("moAdsAdminCard").hidden=!ok;if(ok)load();});
