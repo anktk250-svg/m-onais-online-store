@@ -2161,7 +2161,7 @@ body{padding-bottom:100px!important}
 </div>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
-import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+import { getFirestore, collection, getDocs, getDocsFromServer } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
 
 /* Rotate the store welcome messages and marketplace-style promo line. */
@@ -2214,7 +2214,7 @@ const categories = [
 let categoryImagesReady=false;
 async function loadCategoryImages(){
  try{
-  const snapshot=await getDocs(collection(db,"categoryImages"));
+  const snapshot=await getDocsFromServer(collection(db,"categoryImages"));
   const uploaded={};snapshot.docs.forEach(d=>uploaded[d.id]=d.data().imageData||"");
   categories.forEach(c=>{c.image=uploaded[c.id]||c.defaultImage;});
  }catch(error){console.warn("Category image settings unavailable; using built-in images.",error);}
@@ -2236,6 +2236,7 @@ function escapeHtml(value){
  return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 }
 function productImageUrl(p){
+ if(p._cachePreview)return "";
  if(/UNI-PEC|SDC-2500A/i.test(String(p.name||"")))return "./1797749116922.jpg";
  const supplied=String(p.imageUrl||"").trim();
  if(supplied){
@@ -2258,7 +2259,7 @@ async function loadStoreProducts(){
   if(cached){
    const cachedProducts=JSON.parse(cached);
    if(Array.isArray(cachedProducts) && cachedProducts.length>0){
-    products=cachedProducts;
+    products=cachedProducts.map(p=>({...p,imageUrl:"",_cachePreview:true}));
     renderCategories();
     renderProducts();
     showedCachedProducts=true;
@@ -2267,9 +2268,9 @@ async function loadStoreProducts(){
  }catch(cacheError){console.warn("Product cache unavailable:",cacheError);}
  if(!showedCachedProducts)grid.innerHTML='<div class="empty">Loading products...</div>';
  try{
-  const snapshot=await getDocs(collection(db,"products"));
+  const snapshot=await getDocsFromServer(collection(db,"products"));
   products=snapshot.docs.map(d=>({id:d.id,...d.data()}));
-  try{localStorage.setItem(cacheKey,JSON.stringify(products));}
+  try{localStorage.setItem(cacheKey,JSON.stringify(products.map(({imageUrl,...p})=>({...p,imageUrl:""}))));}
   catch(cacheWriteError){console.warn("Product cache could not be updated:",cacheWriteError);}
   renderCategories();
   renderProducts();
