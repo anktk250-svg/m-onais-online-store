@@ -43,7 +43,8 @@ export async function processImage(file,options={}){
    context.drawImage(bitmap,0,0,canvas.width,canvas.height);
    let data=canvas.toDataURL("image/webp",quality);
    if(!data.startsWith("data:image/webp")){
-    data=removeBackground?canvas.toDataURL("image/png"):canvas.toDataURL("image/jpeg",quality);
+    const preserveAlpha=removeBackground||/image\/(?:png|webp)/i.test(String(source.type||file.type||""));
+    data=preserveAlpha?canvas.toDataURL("image/png"):canvas.toDataURL("image/jpeg",quality);
    }
    if(data.length<=maxBytes)return data;
    scale*=.82;
