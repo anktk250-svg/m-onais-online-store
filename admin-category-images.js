@@ -7,7 +7,7 @@ const cats=[["motorcycle","Motorcycle Spare Parts","category-motorcycle.jpg","ðŸ
 let saved={};
 const say=t=>$("categoryImageMessage").textContent=t;
 async function makeImage(file,removeBackground=false,maxDimension=1000){
- return processImage(file,{removeBackground,maxDimension,maxBytes:600000,quality:.82});
+ return processImage(file,{removeBackground,maxDimension,maxBytes:160000,quality:.82});
 }
 function draw(){
  const host=$("categoryImageManager");
