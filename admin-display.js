@@ -1,5 +1,5 @@
 import {getApp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
-import {processImage} from "./image-tools.js?v=1";
+import {processImage} from "./image-tools.js?v=2";
 import {getAuth,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 import {getFirestore,doc,getDoc,setDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 const ADMIN_EMAIL="anktk250@gmail.com",auth=getAuth(getApp()),db=getFirestore(getApp()),$=id=>document.getElementById(id),ref=doc(db,"siteSettings","ledDisplay"),msg=$("moLedMessage"),save=$("moLedSave");let allowed=false;
