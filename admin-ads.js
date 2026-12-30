@@ -1,5 +1,5 @@
 import {getApp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
-import {processImage} from "./image-tools.js?v=2";
+import {processImage} from "./image-tools.js?v=3";
 import {getAuth,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 import {getFirestore,collection,getDocsFromServer,addDoc,doc,updateDoc,deleteDoc,serverTimestamp,setDoc,getDocFromServer,deleteField} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 const app=getApp(),auth=getAuth(app),db=getFirestore(app),$=id=>document.getElementById(id),ADMIN="anktk250@gmail.com";
