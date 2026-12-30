@@ -2318,15 +2318,12 @@ function renderProducts(){
   activeCategory==="All"?"All products from every shop category.":"Products in this category.";
  document.getElementById("productGrid").innerHTML=shown.length?
   shown.map(p=>{const imageUrl=productImageUrl(p);return `<article class="product" data-product-id="${escapeHtml(p.id)}" tabindex="0" role="button" aria-label="View details for ${escapeHtml(p.name)}">
-   <div class="product-art">${imageUrl?'<img src="'+escapeHtml(imageUrl)+'" alt="" loading="lazy" decoding="async" onerror="this.style.display=&quot;none&quot;;this.nextElementSibling.style.display=&quot;grid&quot;">':""}<span class="product-image-fallback" style="${imageUrl?'display:none':''}">${escapeHtml(p.icon||"📦")}</span></div>
+   <div class="product-art">${imageUrl?'<img src="'+escapeHtml(imageUrl)+'" alt="'+escapeHtml(p.name)+'" loading="lazy" decoding="async" onerror="this.style.display=&quot;none&quot;;this.nextElementSibling.style.display=&quot;grid&quot;">':""}<span class="product-image-fallback" style="${imageUrl?'display:none':''}">${escapeHtml(p.icon||"📦")}</span></div>
    <div class="product-info">
-    <div class="type">${escapeHtml(p.category)}</div>
+    <div class="type">${escapeHtml(p.category||"Uncategorized")}</div>
     <h3>${escapeHtml(p.name)}</h3>
-    ${p.description?'<p class="product-description">'+escapeHtml(p.description)+'</p>':''}
-    <div class="price">${p.price===null||p.price===undefined||p.price===""?"Price on request":money(p.price)}</div>
     <div class="product-actions">
      <button type="button" class="btn btn-dark" data-cart-id="${escapeHtml(p.id)}">Add to Cart</button>
-     <button type="button" class="btn btn-gold" data-buy-id="${escapeHtml(p.id)}">Buy Now</button>
     </div>
    </div>
   </article>`}).join("")
@@ -2338,11 +2335,7 @@ function renderProducts(){
  document.querySelectorAll("#productGrid [data-cart-id]").forEach(button=>{
   button.addEventListener("click",event=>{event.stopPropagation();addToCart(button.dataset.cartId);});
  });
- document.querySelectorAll("#productGrid [data-buy-id]").forEach(button=>{
-  button.addEventListener("click",event=>{event.stopPropagation();buyNow(button.dataset.buyId);});
- });
 }
-
 function openProductDetail(id){
  const p=products.find(item=>String(item.id)===String(id));
  if(!p)return;
@@ -2836,6 +2829,76 @@ if(banner){onSnapshot(doc(db,"siteSettings","brandBanner"),snapshot=>{
   #products:not([hidden]) #productGrid.products{
     grid-template-columns:repeat(6,minmax(0,1fr))!important;
   }
+}
+</style>
+
+
+<style id="mo-view-all-image-and-clean-card-final">
+/* View All cards: full image, category and product name only; details open on card tap. */
+#products:not([hidden]) #productGrid .product-art{
+  display:grid!important;
+  place-items:center!important;
+  height:clamp(104px,27vw,148px)!important;
+  padding:5px!important;
+  background:#fff!important;
+}
+#products:not([hidden]) #productGrid .product-art img{
+  display:block;
+  width:100%!important;
+  height:100%!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  padding:0!important;
+}
+#products:not([hidden]) #productGrid .product-image-fallback{
+  display:grid;
+  place-items:center;
+}
+#products:not([hidden]) #productGrid .product-info{
+  display:flex!important;
+  flex-direction:column!important;
+  gap:4px!important;
+  padding:7px 6px!important;
+}
+#products:not([hidden]) #productGrid .product-info .type{
+  display:block!important;
+  min-height:1.2em!important;
+  margin:0!important;
+  color:#64748b!important;
+  font-size:clamp(9px,2.1vw,11px)!important;
+  font-weight:800!important;
+  line-height:1.2!important;
+}
+#products:not([hidden]) #productGrid .product-info h3{
+  display:block!important;
+  min-height:2.6em!important;
+  margin:0!important;
+  color:#14243a!important;
+  font-size:clamp(10px,2.5vw,13px)!important;
+  line-height:1.3!important;
+  overflow-wrap:anywhere!important;
+}
+#products:not([hidden]) #productGrid .product-description,
+#products:not([hidden]) #productGrid .price,
+#products:not([hidden]) #productGrid [data-buy-id]{
+  display:none!important;
+}
+#products:not([hidden]) #productGrid .product-actions{
+  display:grid!important;
+  grid-template-columns:1fr!important;
+  margin-top:auto!important;
+}
+#products:not([hidden]) #productGrid .product-actions .btn{
+  width:100%!important;
+  min-height:32px!important;
+}
+@media(min-width:600px){
+ #products:not([hidden]) #productGrid .product-art{height:clamp(145px,18vw,200px)!important}
+}
+@media(min-width:900px){
+ #products:not([hidden]) #productGrid .product-art{height:190px!important}
 }
 </style>
 
