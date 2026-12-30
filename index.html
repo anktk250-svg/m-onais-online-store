@@ -247,8 +247,7 @@
 
 
 /* Professional larger line icons for the fixed bottom navigation. */
-.mo-bottom-nav{padding-top:9px;padding-bottom:calc(9px + env(safe-area-inset-bottom))}.mo-bottom-nav button{min-height:72px;gap:4px;font-size:11px}
-.mo-bottom-nav .mo-nav-icon{width:30px;height:30px;display:grid;place-items:center}
+.mo-bottom-nav{padding-top:9px;padding-bottom:calc(9px + env(safe-area-inset-bottom))}.mo-bottom-nav button{min-height:72px;gap:4px;font-size:11px}.mo-bottom-nav .mo-nav-icon{width:30px;height:30px;display:grid;place-items:center}
 .mo-bottom-nav .mo-nav-icon svg{display:block;width:29px;height:29px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .mo-bottom-nav button.active .mo-nav-icon{color:#d47a00}
 .mo-bottom-nav .brand-center{width:48px;height:48px;font-size:23px!important;border-radius:14px;box-shadow:0 3px 9px #642e9a44}
@@ -497,8 +496,7 @@ body{padding-bottom:100px!important}
 .mo-market-ribbon #moWhatsappRibbon .wa-icon{
   width:34px!important;height:34px!important;flex:0 0 34px!important;
 }.mo-market-ribbon #moCollectAll .gift{font-size:30px!important}
-@media(max-width:360px){
-  .mo-market-ribbon .mo-action-row{gap:8px!important}
+@media(max-width:360px){  .mo-market-ribbon .mo-action-row{gap:8px!important}
   .mo-market-ribbon #moWhatsappRibbon,
   .mo-market-ribbon #moCollectAll{min-height:68px!important;padding:8px 4px!important;gap:5px!important}
   .mo-market-ribbon #moWhatsappRibbon b,
@@ -747,8 +745,7 @@ body{padding-bottom:100px!important}
     min-width:90px!important;min-height:90px!important;max-width:none!important;
     align-items:center!important;justify-content:center!important;    box-sizing:border-box!important;font-size:42px!important;
     line-height:1!important;border-radius:24px!important;
-    transform:scale(1)!important;
-  }
+    transform:scale(1)!important;  }
 }
 
 
@@ -997,8 +994,7 @@ body{padding-bottom:100px!important}
 /* MOBILE: overlay the working M.Onais search field on the general ad image.   The main brand banner below remains untouched. */
 @media (max-width:700px){
   #home{position:relative!important}
-  .search{
-    position:absolute!important;
+  .search{    position:absolute!important;
     z-index:25!important;
     top:calc(env(safe-area-inset-top, 0px) + 10px)!important;
     left:7.5%!important;
@@ -1247,8 +1243,7 @@ body{padding-bottom:100px!important}
 
 /* Keep the WhatsApp caption on one line inside its half-width button. */
 @media(max-width:700px){
-  .mo-market-ribbon #moWhatsappRibbon b{
-    font-size:8px!important;
+  .mo-market-ribbon #moWhatsappRibbon b{    font-size:8px!important;
     white-space:nowrap!important;
     overflow-wrap:normal!important;
     word-break:keep-all!important;
@@ -1497,8 +1492,7 @@ body{padding-bottom:100px!important}
   grid-row:1!important;
   align-self:center!important;
   justify-self:stretch!important;
-  width:100%!important;
-  min-width:0!important;
+  width:100%!important;  min-width:0!important;
   max-width:none!important;
   height:45px!important;
   min-height:45px!important;
@@ -1746,7 +1740,6 @@ body{padding-bottom:100px!important}
   line-height:1.5!important;
   text-align:center!important;
 }
-
 
 /* FINAL SALE BANNER SIZE: enlarge only the Sale Banner in its existing fixed position.
    Keep the complete uploaded artwork visible; do not crop it or alter the M.Onais brand banner. */
@@ -1999,7 +1992,6 @@ body{padding-bottom:100px!important}
   border-radius:0!important;
 }
 
-
 /* SALE OFFER SCREEN ONLY: remove any remaining decorative edge from the screen and its contents.
    Keep the 50x50 size, position, screen background, and product image unchanged. */
 .mo-sale-promo #moOfferRail.mo-sale-offers,
@@ -2247,8 +2239,7 @@ async function loadStoreProducts(){
   if(cached){
    const cachedProducts=JSON.parse(cached);   if(Array.isArray(cachedProducts) && cachedProducts.length>0){
     products=cachedProducts.map(p=>({...p,imageUrl:"",_cachePreview:true}));
-    renderCategories();
-    renderProducts();
+    renderCategories();    renderProducts();
     showedCachedProducts=true;
    }
   }
@@ -2350,14 +2341,6 @@ function filterCategory(name){
  renderCategories();
  renderProducts();
  document.getElementById("products").scrollIntoView({behavior:"smooth"});
-}
-function addToCart(id){
- const p=products.find(x=>String(x.id)===String(id));
- if(!p)return;
- const existing=cart.find(x=>String(x.id)===String(id));
- if(existing)existing.qty++;
- else cart.push({...p,qty:1});
- updateCart();
 }
 function buyNow(id){
  const p=products.find(x=>String(x.id)===String(id));if(!p)return;
@@ -2498,7 +2481,6 @@ if(banner){onSnapshot(doc(db,"siteSettings","brandBanner"),snapshot=>{
  if(banner.getAttribute("src")!==next)banner.src=next;
 },error=>console.warn("M.Onais banner settings could not be loaded:",error));}
 </script>
-
 <script>
 /* Enlarge all website text by 10.25% and give small text an extra 10%. */
 (function(){
@@ -2747,8 +2729,7 @@ if(banner){onSnapshot(doc(db,"siteSettings","brandBanner"),snapshot=>{
   scroll-snap-align:none!important;
 }
 #products:not([hidden]) #productGrid .product-art{
-  height:clamp(88px,24vw,138px)!important;
-  min-height:0!important;
+  height:clamp(88px,24vw,138px)!important;  min-height:0!important;
 }
 #products:not([hidden]) #productGrid .product-info{
   padding:6px!important;
@@ -2997,8 +2978,7 @@ if(banner){onSnapshot(doc(db,"siteSettings","brandBanner"),snapshot=>{
  inset:0!important;
  display:block!important;
  width:100%!important;
- height:100%!important;
- min-height:0!important;
+ height:100%!important; min-height:0!important;
  max-height:100%!important;
  margin:0!important;
  padding:0!important;
