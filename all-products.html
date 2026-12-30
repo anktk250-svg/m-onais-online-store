@@ -51,7 +51,7 @@ main{max-width:1100px;margin:auto;padding:14px}
 <div class="cart-layer" id="moCatalogueCart"><section class="cart-sheet" role="dialog" aria-modal="true"><div class="cart-top"><h2>🛒 Selected Products</h2><button class="cart-close" id="closeCatalogueCart" type="button">×</button></div><p class="cart-note">Your selected items are collected here.</p><div id="catalogueCartItems"></div><div class="cart-total"><span>Total</span><strong id="catalogueCartTotal">Rs. 0</strong></div></section></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
-import {getFirestore,collection,getDocs} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+import {getFirestore,collection,getDocsFromServer} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 const firebaseConfig={apiKey:"AIzaSyBBKzsdOcR9PIod20CWfhoga1J-26eCqo",authDomain:"m-onais-store.firebaseapp.com",projectId:"m-onais-store",storageBucket:"m-onais-store.firebasestorage.app",messagingSenderId:"836592239993",appId:"1:836592239993:web:eb760627bd319500d75ba8",measurementId:"G-4FG680H3YZ"};
 const db=getFirestore(initializeApp(firebaseConfig));
 const categories=[
@@ -75,7 +75,7 @@ function renderCart(){$("catalogueCartCount").textContent=cartQty();$("catalogue
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const money=n=>{const v=Number(n);return Number.isFinite(v)?"Rs. "+v.toLocaleString("en-PK"):"Price on request";};
-function image(p){let u=String(p.imageUrl||"").trim();if(/UNI-PEC|SDC-2500A/i.test(String(p.name||"")))return "./1797749116922.jpg";if(u.includes("github.com/")&&u.includes("/blob/")){const x=u.split("/");if(x.length>=8&&x[5]==="blob")u="https://raw.githubusercontent.com/"+x[3]+"/"+x[4]+"/"+x.slice(6).join("/");}return u;}
+function image(p){if(p._cachePreview)return "";let u=String(p.imageUrl||"").trim();if(/UNI-PEC|SDC-2500A/i.test(String(p.name||"")))return "./1797749116922.jpg";if(u.includes("github.com/")&&u.includes("/blob/")){const x=u.split("/");if(x.length>=8&&x[5]==="blob")u="https://raw.githubusercontent.com/"+x[3]+"/"+x[4]+"/"+x.slice(6).join("/");}return u;}
 function render(){
  const allCategories=[...categories,...[...new Set(products.map(p=>String(p.category||"").trim()).filter(Boolean))].filter(n=>!categories.some(c=>c.name===n)).map(name=>({name,icon:"📦"}))];
  const q=$("productSearch").value.trim().toLowerCase();
@@ -104,9 +104,9 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")$("moCatalogueCart")
 renderCart();
 try{
  const cached=localStorage.getItem("mOnaisPublicProductsCache");
- if(cached){const parsed=JSON.parse(cached);if(Array.isArray(parsed)){products=parsed;render();}}
+ if(cached){const parsed=JSON.parse(cached);if(Array.isArray(parsed)){products=parsed.map(p=>({...p,imageUrl:"",_cachePreview:true}));render();}}
 }catch(e){console.warn("Product cache unavailable",e);}
-try{const snap=await getDocs(collection(db,"products"));products=snap.docs.map(d=>({id:d.id,...d.data()}));try{localStorage.setItem("mOnaisPublicProductsCache",JSON.stringify(products));}catch(e){}render();}
+try{const snap=await getDocsFromServer(collection(db,"products"));products=snap.docs.map(d=>({id:d.id,...d.data()}));try{localStorage.setItem("mOnaisPublicProductsCache",JSON.stringify(products.map(({imageUrl,...p})=>({...p,imageUrl:""}))));}catch(e){}render();}
 catch(e){console.error(e);if(!products.length)$("catalog").innerHTML='<div class="empty">Products could not be loaded. Please check your internet connection and try again.</div>';}
 </script>
 </body>
