@@ -2211,13 +2211,14 @@ const categories = [
  {id:"general",name:"General Products",icon:"🛍️",desc:"Daily essentials",defaultImage:"category-general.jpg",image:"category-general.jpg",tag:"EVERYDAY"},
 ];
 
+let categoryImagesReady=false;
 async function loadCategoryImages(){
  try{
   const snapshot=await getDocs(collection(db,"categoryImages"));
   const uploaded={};snapshot.docs.forEach(d=>uploaded[d.id]=d.data().imageData||"");
   categories.forEach(c=>{c.image=uploaded[c.id]||c.defaultImage;});
-  renderCategories();
  }catch(error){console.warn("Category image settings unavailable; using built-in images.",error);}
+ finally{categoryImagesReady=true;renderCategories();}
 }
 
 /* Replace sample product names/icons with your real products.
@@ -2281,6 +2282,7 @@ async function loadStoreProducts(){
 /* پرانا پروڈکٹ اشتہار سلائیڈر مکمل طور پر ختم؛ بڑے اشتہارات صرف Admin Panel سے آئیں گے۔ */
 
 function renderCategories(){
+ if(!categoryImagesReady)return;
  const grid=document.getElementById("categoryGrid");
  grid.innerHTML=categories.map(c=>{
   const count=products.filter(p=>p.category===c.name).length;
