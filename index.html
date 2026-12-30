@@ -2573,7 +2573,9 @@ if(banner){onSnapshot(doc(db,"siteSettings","brandBanner"),snapshot=>{
 })();
 </script>
 
-<style id="mo-sale-banner-height-minus-40">
+<style id="mo-combined-storefront-overrides">
+/* Preserved rules merged from original style block: mo-sale-banner-height-minus-40 */
+
 /* User-requested adjustment: reduce only the sale banner height by 100px total (an additional 60px). */
 .mo-sale-promo,.mo-sale-banner,.mo-sale-banner .mo-wide-ad img{
   height:calc(clamp(270px,68vw,420px) - 100px)!important;
@@ -2585,9 +2587,10 @@ if(banner){onSnapshot(doc(db,"siteSettings","brandBanner"),snapshot=>{
     min-height:calc(clamp(250px,70vw,320px) - 100px)!important;
   }
 }
-</style>
 
-<style id="mo-sale-banner-image-fit">
+
+/* Preserved rules merged from original style block: mo-sale-banner-image-fit */
+
 /* Fit the complete sale banner image inside its existing reduced-height area. */
 .mo-sale-banner .mo-wide-ad{
   display:block!important;
@@ -2601,9 +2604,10 @@ if(banner){onSnapshot(doc(db,"siteSettings","brandBanner"),snapshot=>{
   object-fit:contain!important;
   object-position:center center!important;
 }
-</style>
 
-<style id="mo-sale-banner-fit-final">
+
+/* Preserved rules merged from original style block: mo-sale-banner-fit-final */
+
 /* Final sale-banner fit: keep the reduced frame, show the entire uploaded image. */
 .mo-sale-promo{
   height:calc(68vw - 100px)!important;
@@ -2646,9 +2650,10 @@ if(banner){onSnapshot(doc(db,"siteSettings","brandBanner"),snapshot=>{
     max-height:none!important;
   }
 }
-</style>
 
-<style id="mo-sale-banner-universal-image-fit">
+
+/* Preserved rules merged from original style block: mo-sale-banner-universal-image-fit */
+
 /* Sale Banner only: every uploaded image keeps its full original aspect ratio. */
 .mo-sale-promo{
   display:block!important;
@@ -2686,10 +2691,10 @@ if(banner){onSnapshot(doc(db,"siteSettings","brandBanner"),snapshot=>{
   object-fit:contain!important;
   object-position:center center!important;
 }
-</style>
 
 
-<style id="mo-sale-banner-fixed-height-152">
+/* Preserved rules merged from original style block: mo-sale-banner-fixed-height-152 */
+
 /* Sale Banner only: fixed 152px height; show the complete image without cropping or stretching. */
 .mo-sale-promo{
   height:auto!important;
@@ -2727,10 +2732,10 @@ if(banner){onSnapshot(doc(db,"siteSettings","brandBanner"),snapshot=>{
   object-fit:contain!important;
   object-position:center center!important;
 }
-</style>
 
 
-<style id="mo-sale-banner-final-no-side-crop">
+/* Preserved rules merged from original style block: mo-sale-banner-final-no-side-crop */
+
 /* Sale Banner only: show the full image across the available width without cropping. */
 .mo-sale-promo .mo-sale-banner{
   width:100%!important;
@@ -2764,13 +2769,10 @@ if(banner){onSnapshot(doc(db,"siteSettings","brandBanner"),snapshot=>{
   margin:0!important;
   padding:0!important;
 }
-</style>
 
 
+/* Preserved rules merged from original style block: mo-view-all-responsive-product-grid */
 
-
-
-<style id="mo-view-all-responsive-product-grid">
 /* View All / All Products: compact responsive product cards. */
 #products:not([hidden]) #productGrid.products{
   display:grid!important;
@@ -2840,10 +2842,10 @@ if(banner){onSnapshot(doc(db,"siteSettings","brandBanner"),snapshot=>{
     grid-template-columns:repeat(6,minmax(0,1fr))!important;
   }
 }
-</style>
 
 
-<style id="mo-view-all-image-and-clean-card-final">
+/* Preserved rules merged from original style block: mo-view-all-image-and-clean-card-final */
+
 /* View All cards: full image, category and product name only; details open on card tap. */
 #products:not([hidden]) #productGrid .product-art{
   display:grid!important;
@@ -2914,9 +2916,10 @@ if(banner){onSnapshot(doc(db,"siteSettings","brandBanner"),snapshot=>{
 @media(min-width:900px){
  #products:not([hidden]) #productGrid .product-art{height:190px!important}
 }
-</style>
 
-<style id="mo-recovered-trailing-css">
+
+/* Preserved rules merged from original style block: mo-recovered-trailing-css */
+
 /* APPROVED FIX: general homepage ad uses the image's natural ratio; no crop or blank frame. */
 #adCarousel{
   height:auto!important;
@@ -3086,6 +3089,7 @@ if(banner){onSnapshot(doc(db,"siteSettings","brandBanner"),snapshot=>{
  object-fit:contain!important;
  object-position:center!important;
 }
+
 </style>
 </body>
 </html>
