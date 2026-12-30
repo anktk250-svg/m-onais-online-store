@@ -1183,7 +1183,7 @@ body{zoom:1!important}
 import {initializeApp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 import {getFirestore,collection,getDocsFromServer,updateDoc,deleteDoc,doc,serverTimestamp,runTransaction,query,orderBy,limit,deleteField} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
-import {processImage} from "./image-tools.js?v=2";
+import {processImage} from "./image-tools.js?v=3";
 const firebaseConfig={apiKey:"AIzaSyBBKzsdOcR9PIod20CWfhoga1J7-26eCqo",authDomain:"m-onais-store.firebaseapp.com",projectId:"m-onais-store",storageBucket:"m-onais-store.firebasestorage.app",messagingSenderId:"836592239993",appId:"1:836592239993:web:eb760627bd319500d75ba8",measurementId:"G-4FG680H3YZ"};
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),ADMIN_EMAIL="anktk250@gmail.com";
 let editingId=null,productsCache=[],inventoryMap={};const $=id=>document.getElementById(id);
@@ -1284,7 +1284,7 @@ document.querySelectorAll("#dashboard > details.admin-panel:not(.private-summary
 import {getApp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 import {getAuth,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 import {getFirestore,doc,getDoc,setDoc,deleteDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
-import {processImage} from "./image-tools.js?v=2";
+import {processImage} from "./image-tools.js?v=3";
 const ADMIN_EMAIL="anktk250@gmail.com",auth=getAuth(getApp()),db=getFirestore(getApp());
 const $=id=>document.getElementById(id),card=$("moBrandBannerAdminCard"),panel=$("moBrandBannerPanel"),fileInput=$("moBrandBannerFile"),preview=$("moBrandBannerPreviewImg"),message=$("moBrandBannerMessage"),save=$("moBrandBannerSave"),remove=$("moBrandBannerDelete"),settingsRef=doc(db,"siteSettings","brandBanner");
 const DEFAULT_BANNER="wide_vibrant_commercial_banner_on_a_blue_dynamic_b(1)-1.png";
