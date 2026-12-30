@@ -247,8 +247,7 @@
 
 
 /* Professional larger line icons for the fixed bottom navigation. */
-.mo-bottom-nav{padding-top:9px;padding-bottom:calc(9px + env(safe-area-inset-bottom))}
-.mo-bottom-nav button{min-height:72px;gap:4px;font-size:11px}
+.mo-bottom-nav{padding-top:9px;padding-bottom:calc(9px + env(safe-area-inset-bottom))}.mo-bottom-nav button{min-height:72px;gap:4px;font-size:11px}
 .mo-bottom-nav .mo-nav-icon{width:30px;height:30px;display:grid;place-items:center}
 .mo-bottom-nav .mo-nav-icon svg{display:block;width:29px;height:29px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .mo-bottom-nav button.active .mo-nav-icon{color:#d47a00}
@@ -497,8 +496,7 @@ body{padding-bottom:100px!important}
 }
 .mo-market-ribbon #moWhatsappRibbon .wa-icon{
   width:34px!important;height:34px!important;flex:0 0 34px!important;
-}
-.mo-market-ribbon #moCollectAll .gift{font-size:30px!important}
+}.mo-market-ribbon #moCollectAll .gift{font-size:30px!important}
 @media(max-width:360px){
   .mo-market-ribbon .mo-action-row{gap:8px!important}
   .mo-market-ribbon #moWhatsappRibbon,
@@ -747,8 +745,7 @@ body{padding-bottom:100px!important}
     display:flex!important;flex:0 0 90px!important;
     width:90px!important;height:90px!important;
     min-width:90px!important;min-height:90px!important;max-width:none!important;
-    align-items:center!important;justify-content:center!important;
-    box-sizing:border-box!important;font-size:42px!important;
+    align-items:center!important;justify-content:center!important;    box-sizing:border-box!important;font-size:42px!important;
     line-height:1!important;border-radius:24px!important;
     transform:scale(1)!important;
   }
@@ -997,8 +994,7 @@ body{padding-bottom:100px!important}
 
 
 
-/* MOBILE: overlay the working M.Onais search field on the general ad image.
-   The main brand banner below remains untouched. */
+/* MOBILE: overlay the working M.Onais search field on the general ad image.   The main brand banner below remains untouched. */
 @media (max-width:700px){
   #home{position:relative!important}
   .search{
@@ -1247,8 +1243,7 @@ body{padding-bottom:100px!important}
   .mo-market-ribbon #moWhatsappRibbon b,
   .mo-market-ribbon #moCollectAll b{
     font-size:8px!important;
-  }
-}
+  }}
 
 /* Keep the WhatsApp caption on one line inside its half-width button. */
 @media(max-width:700px){
@@ -1497,8 +1492,7 @@ body{padding-bottom:100px!important}
 }
 .mo-market-ribbon .mo-rainbow-led#moLedDisplay{
   display:flex!important;
-  position:relative!important;
-  z-index:1!important;
+  position:relative!important;  z-index:1!important;
   grid-column:2!important;
   grid-row:1!important;
   align-self:center!important;
@@ -1747,8 +1741,7 @@ body{padding-bottom:100px!important}
   justify-content:center!important;
   padding:16px!important;
   box-sizing:border-box!important;
-  color:#fff!important;
-  font-size:14px!important;
+  color:#fff!important;  font-size:14px!important;
   font-weight:800!important;
   line-height:1.5!important;
   text-align:center!important;
@@ -1997,8 +1990,7 @@ body{padding-bottom:100px!important}
 .mo-sale-promo #moOfferRail.mo-sale-offers .mo-offer-card{
   border:0!important;
   outline:0!important;
-  box-shadow:none!important;
-  border-radius:0!important;
+  box-shadow:none!important;  border-radius:0!important;
 }
 .mo-sale-promo #moOfferRail.mo-sale-offers .mo-offer-card img{
   border:0!important;
@@ -2106,7 +2098,12 @@ body{padding-bottom:100px!important}
   from{translate:-100% 0}
   to{translate:100% 0}
 }
-#productGrid .product-actions{grid-template-columns:1fr!important}#productGrid .product-info h3{min-height:0!important}</style>
+#productGrid .product-actions{display:none!important}#productGrid .product-info h3{min-height:0!important}
+#productGrid>.product{cursor:pointer}#productGrid>.product:focus-visible{outline:3px solid #f4bd28;outline-offset:2px}
+#productDetailsContent .detail-actions{grid-template-columns:1fr!important}
+#productDetailsContent .detail-photo{width:100%;max-height:300px;object-fit:contain}
+#productDetailsContent .detail-photo-fallback{min-height:180px;display:grid;place-items:center;font-size:60px;background:#f5f7fa}
+</style>
 </head>
 <body>
 <main id="home"><span id="cartCount" hidden>0</span>
@@ -2135,7 +2132,8 @@ body{padding-bottom:100px!important}
 <section class="banner"><img id="moMainBrandBanner" src="wide_vibrant_commercial_banner_on_a_blue_dynamic_b(1)-1.png" alt="M.Onais Online Autos and Mega Mart" fetchpriority="high" decoding="async"></section>
 <section class="brand-benefits" aria-label="M.Onais service benefits"><div class="benefit"><span class="ico">🏅</span><div><b>100% Genuine</b><small>Products</small></div></div><div class="benefit"><span class="ico">🚚</span><div><b>Fast & Reliable</b><small>Delivery</small></div></div><div class="benefit"><span class="ico">🤝</span><div><b>Trusted by</b><small>Thousands</small></div></div><div class="benefit"><span class="ico">🎧</span><div><b>Customer</b><small>Support</small></div></div></section>
 
-<section class="shop-products" id="products"><div class="shop-section-title product-section-title"><div><span class="eyebrow">M.ONAIS COLLECTION</span><h2 id="productHeading">Choose Your Product</h2><p id="productSubheading">Swipe to explore all products.</p></div><span class="just-for-you">JUST FOR YOU</span></div><div class="products" id="productGrid"></div></section></main><footer></footer><div class="mo-offer-layer" id="moOfferDetail"></div><div class="mo-offer-layer" id="moOffersList"></div><div class="mo-offer-layer" id="moServiceInfo"></div><nav class="mo-bottom-nav" aria-label="Quick navigation"><button type="button" data-mo-nav="home" class="active"><span class="mo-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span><span>For You</span></button><button type="button" data-mo-nav="messages"><span class="mo-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg></span><span>Messages</span></button><button type="button" data-mo-nav="catalogue" aria-label="Open all products catalogue"><span class="brand-center"><span class="os-letter">O</span><span class="os-letter">S</span></span></button><button type="button" data-mo-nav="cart"><span class="mo-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h2l2.4 12.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L22 8H6"/><circle cx="10" cy="21" r="1"/><circle cx="18" cy="21" r="1"/></svg></span><span class="mo-cart-badge" id="moBottomCartBadge" hidden>0</span><span>Cart</span></button><button type="button" data-mo-nav="account"><span class="mo-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span>Account</span></button></nav><div class="overlay" id="cartOverlay" role="dialog" aria-modal="true">
+<section class="shop-products" id="products"><div class="shop-section-title product-section-title"><div><span class="eyebrow">M.ONAIS COLLECTION</span><h2 id="productHeading">Choose Your Product</h2><p id="productSubheading">Swipe to explore all products.</p></div><span class="just-for-you">JUST FOR YOU</span></div><div class="products" id="productGrid"></div></section></main><footer></footer><div class="mo-offer-layer" id="moOfferDetail"></div><div class="mo-offer-layer" id="moOffersList"></div><div class="mo-offer-layer" id="moServiceInfo"></div><nav class="mo-bottom-nav" aria-label="Quick navigation"><button type="button" data-mo-nav="home" class="active"><span class="mo-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span><span>For You</span></button><button type="button" data-mo-nav="messages"><span class="mo-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg></span><span>Messages</span></button><button type="button" data-mo-nav="catalogue" aria-label="Open all products catalogue"><span class="brand-center"><span class="os-letter">O</span><span class="os-letter">S</span></span></button><button type="button" data-mo-nav="cart"><span class="mo-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h2l2.4 12.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L22 8H6"/><circle cx="10" cy="21" r="1"/><circle cx="18" cy="21" r="1"/></svg></span><span class="mo-cart-badge" id="moBottomCartBadge" hidden>0</span><span>Cart</span></button><button type="button" data-mo-nav="account"><span class="mo-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span>Account</span></button></nav><div class="overlay" id="productDetailsOverlay" role="dialog" aria-modal="true"><div class="modal"><div class="modal-head"><h2>Item Details</h2><button class="close" type="button" id="closeProductDetails">×</button></div><div id="productDetailsContent"></div></div></div>
+<div class="overlay" id="cartOverlay" role="dialog" aria-modal="true">
  <div class="modal">
   <div class="modal-head"><h2>Your Shopping Cart</h2><button class="close" onclick="closeCart()">×</button></div>
   <div id="cartContents" class="cart-list"></div>
@@ -2247,8 +2245,7 @@ async function loadStoreProducts(){
  try{
   const cached=localStorage.getItem(cacheKey);
   if(cached){
-   const cachedProducts=JSON.parse(cached);
-   if(Array.isArray(cachedProducts) && cachedProducts.length>0){
+   const cachedProducts=JSON.parse(cached);   if(Array.isArray(cachedProducts) && cachedProducts.length>0){
     products=cachedProducts.map(p=>({...p,imageUrl:"",_cachePreview:true}));
     renderCategories();
     renderProducts();
@@ -2310,18 +2307,18 @@ function renderProducts(){
  document.getElementById("productSubheading").textContent=
   activeCategory==="All"?"All products from every shop category.":"Products in this category.";
  document.getElementById("productGrid").innerHTML=shown.length?
-  shown.map(p=>{const imageUrl=productImageUrl(p);return `<article class="product">
+  shown.map(p=>{const imageUrl=productImageUrl(p);return `<article class="product" data-product-id="${escapeHtml(p.id)}" tabindex="0" role="button" aria-label="View details for ${escapeHtml(p.name)}">
    <div class="product-art">${imageUrl?'<img src="'+escapeHtml(imageUrl)+'" alt="'+escapeHtml(p.name)+'" loading="lazy" decoding="async" onerror="this.style.display=&quot;none&quot;;this.nextElementSibling.style.display=&quot;grid&quot;">':""}<span class="product-image-fallback" style="${imageUrl?'display:none':''}">${escapeHtml(p.icon||"📦")}</span></div>
-   <div class="product-info">
-    <h3>${escapeHtml(p.name)}</h3>
+   <div class="product-info"><h3>${escapeHtml(p.name)}</h3>
     <div class="price">${p.price===null||p.price===undefined||p.price===""?"Price on request":money(p.price)}</div>
-    <div class="product-actions"><button type="button" class="btn btn-gold" data-buy-id="${escapeHtml(p.id)}">Buy Now</button></div>
    </div>
   </article>`}).join("")
   :'<div class="empty">No products found. Try another category or search.</div>';
 
- document.querySelectorAll("#productGrid [data-buy-id]").forEach(button=>{
-  button.addEventListener("click",event=>{event.stopPropagation();buyNow(button.dataset.buyId);});
+ document.querySelectorAll("#productGrid [data-product-id]").forEach(card=>{
+  const open=()=>openProductDetails(card.dataset.productId);
+  card.addEventListener("click",open);
+  card.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();open();}});
  });
 
 }
@@ -2363,12 +2360,22 @@ function addToCart(id){
  updateCart();
 }
 function buyNow(id){
- const p=products.find(x=>String(x.id)===String(id));
- if(!p)return;
+ const p=products.find(x=>String(x.id)===String(id));if(!p)return;
  const existing=cart.find(x=>String(x.id)===String(id));
- if(existing)existing.qty++;
- else cart.push({...p,qty:1});
- openCart();
+ if(existing)existing.qty++;else cart.push({...p,qty:1});
+ closeProductDetails();openCart();
+}
+function openProductDetails(id){
+ const p=products.find(x=>String(x.id)===String(id));if(!p)return;
+ const imageUrl=productImageUrl(p);
+ const imageMarkup=imageUrl?'<img class="detail-photo" src="'+escapeHtml(imageUrl)+'" alt="'+escapeHtml(p.name)+'" onerror="this.style.display=\'none\'">':'<div class="detail-photo-fallback">'+escapeHtml(p.icon||"📦")+'</div>';
+ document.getElementById("productDetailsContent").innerHTML=
+  '<div class="detail-layout"><div>'+imageMarkup+'</div><div class="detail-copy"><h3>'+escapeHtml(p.name||"Unnamed item")+'</h3>'+
+  '<p class="detail-description">'+escapeHtml(p.description||"اس آئٹم کی مزید تفصیلات اور دستیابی آرڈر کے وقت کنفرم کی جائیں گی۔")+'</p>'+
+  '<div class="detail-price">'+(p.price===null||p.price===undefined||p.price===""?"Price on request":money(p.price))+'</div>'+
+  '<div class="detail-actions"><button type="button" class="btn btn-gold" id="detailBuyNow">Buy Now</button></div></div></div>';
+ document.getElementById("productDetailsOverlay").classList.add("show");
+ document.getElementById("detailBuyNow").addEventListener("click",()=>buyNow(p.id));
 }
 function updateCart(){
  try{localStorage.setItem(SHARED_CART_KEY,JSON.stringify(cart));}catch(e){}
@@ -2467,10 +2474,11 @@ document.getElementById("moCollectAll")?.addEventListener("click",toggleViewAllP
 document.querySelectorAll(".navinner a[data-cat]").forEach(link=>{
  link.addEventListener("click",event=>{event.preventDefault();filterCategory(link.dataset.cat);});
 });
-document.getElementById("cartOverlay").addEventListener("click",e=>{
- if(e.target.id==="cartOverlay")closeCart();
-});
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeCart();});
+document.getElementById("cartOverlay").addEventListener("click",e=>{if(e.target.id==="cartOverlay")closeCart();});
+document.getElementById("productDetailsOverlay").addEventListener("click",e=>{if(e.target.id==="productDetailsOverlay")closeProductDetails();});
+document.getElementById("closeProductDetails").addEventListener("click",closeProductDetails);
+function closeProductDetails(){document.getElementById("productDetailsOverlay").classList.remove("show");}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeCart();closeProductDetails();}});
 Object.assign(window,{openCart,closeCart,contactWhatsApp});
 renderCategories();
 loadStoreProducts();
@@ -2497,8 +2505,7 @@ if(banner){onSnapshot(doc(db,"siteSettings","brandBanner"),snapshot=>{
  const scaleText=root=>{
   const nodes=[];
   if(root.nodeType===1)nodes.push(root);
-  if(root.querySelectorAll)nodes.push(...root.querySelectorAll("*"));
-  nodes.forEach(el=>{
+  if(root.querySelectorAll)nodes.push(...root.querySelectorAll("*"));  nodes.forEach(el=>{
    if(el.closest("svg,script,style"))return;
    const hasText=[...el.childNodes].some(n=>n.nodeType===3&&n.nodeValue.trim());
    const isControl=/^(INPUT|TEXTAREA|SELECT|BUTTON)$/i.test(el.tagName);
@@ -2747,8 +2754,7 @@ if(banner){onSnapshot(doc(db,"siteSettings","brandBanner"),snapshot=>{
   padding:6px!important;
   min-width:0!important;
 }
-#products:not([hidden]) #productGrid .product-info h3{
-  min-height:2.6em!important;
+#products:not([hidden]) #productGrid .product-info h3{  min-height:2.6em!important;
   font-size:clamp(10px,2.6vw,13px)!important;
   line-height:1.3!important;
   overflow-wrap:anywhere!important;
@@ -2997,8 +3003,7 @@ if(banner){onSnapshot(doc(db,"siteSettings","brandBanner"),snapshot=>{
  margin:0!important;
  padding:0!important;
 }
-#adCarousel .ad-slide,
-#adCarousel .ad-slide.is-active{
+#adCarousel .ad-slide,#adCarousel .ad-slide.is-active{
  position:absolute!important;
  inset:0!important;
  display:none!important;
