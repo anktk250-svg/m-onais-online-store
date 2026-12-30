@@ -71,7 +71,6 @@ try{const saved=JSON.parse(localStorage.getItem(SHARED_CART_KEY)||"[]");if(Array
 }catch(e){cart=[];}
 function saveCart(){try{localStorage.setItem(SHARED_CART_KEY,JSON.stringify(cart));}catch(e){}}
 function cartQty(){return cart.reduce((n,x)=>n+Number(x.qty||0),0);}
-function addToCart(id){const p=products.find(x=>String(x.id)===String(id));if(!p)return;const k=String(p.id);const existing=cart.find(x=>String(x.id)===k);if(existing)existing.qty++;else cart.push({...p,qty:1});saveCart();renderCart();const b=document.querySelector('[data-add-cart="'+CSS.escape(k)+'"]');if(b){b.textContent="✓ Added";setTimeout(()=>{if(b.isConnected)b.textContent="＋ Add to Cart";},1200);}}
 function buyNow(id){const p=products.find(x=>String(x.id)===String(id));if(!p)return;const k=String(p.id);const existing=cart.find(x=>String(x.id)===k);if(existing)existing.qty++;else cart.push({...p,qty:1});saveCart();renderCart();closeProductDetails();$("moCatalogueCart").classList.add("show");}
 function openProductDetails(id){
  const p=products.find(x=>String(x.id)===String(id));if(!p)return;
