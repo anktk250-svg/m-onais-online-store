@@ -103,16 +103,32 @@ function showWide(index){
  dots?.querySelectorAll("[data-mo-hero-dot]").forEach((b,i)=>b.classList.toggle("active",i===wideIndex));
 }
 function service(title,body){const l=$("moServiceInfo");l.innerHTML='<div class="mo-service-dialog" role="dialog" aria-modal="true"><button class="mo-offer-close" type="button">×</button><h2>'+esc(title)+'</h2><p>'+esc(body)+'</p><button class="mo-service-contact" type="button">Contact M.Onais</button></div>';l.classList.add("show");bindAdImages(l);l.querySelector(".mo-offer-close").onclick=()=>l.classList.remove("show");l.querySelector(".mo-service-contact").onclick=()=>{l.classList.remove("show");window.contactWhatsApp?.();};}
+async function loadActiveAds(){
+ if(adsLoading)return;
+ adsLoading=true;
+ try{
+  const s=await getDocsFromServer(query(collection(db,"advertisements"),where("active","==",true)));
+  ads=s.docs.map(d=>({id:d.id,...d.data()})).filter(a=>a.active===true).sort((a,b)=>Number(a.sortOrder||0)-Number(b.sortOrder||0));
+  render();
+  clearInterval(offerTimer);clearInterval(wideTimer);clearInterval(flashTimer);
+  const top=topOfferImages();
+  if(top.length>1)offerTimer=setInterval(()=>{offerIndex=(offerIndex+1)%top.length;showTopOffer();},4000);
+  if(ads.filter(a=>a.placement==="wide-banner"&&!!img(a)).length>1)wideTimer=setInterval(()=>showWide(wideIndex+1),4500);
+  const flashAds=ads.filter(a=>a.placement==="flash-sale"&&!!img(a));
+  if(flashAds.length>1)flashTimer=setInterval(()=>{flashIndex=(flashIndex+1)%flashAds.length;showFlash();},5000);
+ }catch(e){
+  console.error("M.Onais advertisement loading failed:",e);
+  const flashBox=document.querySelector('[data-ad-slot="flash-sale"]');
+  if(flashBox)flashBox.innerHTML='<div class="mo-led-empty">سیل بینر لوڈ نہیں ہو سکا۔ انٹرنیٹ بحال ہونے پر خود دوبارہ کوشش ہوگی۔</div>';
+ }finally{adsLoading=false;}
+}
+let adsLoading=false;
 document.addEventListener("DOMContentLoaded",async()=>{
-
-  $("moWhatsappRibbon")?.addEventListener("click",()=>window.contactWhatsApp?.());
+ $("moWhatsappRibbon")?.addEventListener("click",()=>window.contactWhatsApp?.());
  document.querySelectorAll("[data-mo-service]").forEach(b=>b.addEventListener("click",()=>service(b.dataset.title,b.dataset.body)));
  document.querySelectorAll("[data-mo-nav]").forEach(b=>b.addEventListener("click",()=>{const a=b.dataset.moNav;if(a==="home")window.scrollTo({top:0,behavior:"smooth"});if(a==="catalogue")window.location.href="./all-products.html";if(a==="messages")window.contactWhatsApp?.();if(a==="categories")$("categories")?.scrollIntoView({behavior:"smooth"});if(a==="offers")allOffers();if(a==="cart")window.openCart?.();if(a==="account")service("Customer Support","Customer account sign-in is not enabled yet. Contact M.Onais for product availability and order support.");document.querySelectorAll("[data-mo-nav]").forEach(x=>x.classList.toggle("active",x===b));}));
  ["moOfferDetail","moOffersList","moServiceInfo"].forEach(id=>$(id)?.addEventListener("click",e=>{if(e.target.id===id)e.currentTarget.classList.remove("show");}));
  document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".mo-offer-layer").forEach(x=>x.classList.remove("show"));});
- try{const s=await getDocsFromServer(query(collection(db,"advertisements"),where("active","==",true)));ads=s.docs.map(d=>({id:d.id,...d.data()})).filter(a=>a.active===true).sort((a,b)=>Number(a.sortOrder||0)-Number(b.sortOrder||0));render();const top=topOfferImages();if(top.length>1)offerTimer=setInterval(()=>{offerIndex=(offerIndex+1)%top.length;showTopOffer();},4000);if(ads.filter(a=>a.placement==="wide-banner"&&!!img(a)).length>1)wideTimer=setInterval(()=>showWide(wideIndex+1),4500);const flashAds=ads.filter(a=>a.placement==="flash-sale"&&!!img(a));if(flashAds.length>1)flashTimer=setInterval(()=>{flashIndex=(flashIndex+1)%flashAds.length;showFlash();},5000);}catch(e){
-  console.error("M.Onais advertisement loading failed:",e);
-  const flashBox=document.querySelector('[data-ad-slot="flash-sale"]');
-  if(flashBox)flashBox.innerHTML='<div class="mo-led-empty">سیل بینر لوڈ نہیں ہو سکا۔ انٹرنیٹ یا Firebase اجازت میں مسئلہ ہے۔ صفحہ دوبارہ کھولیں۔</div>';
- }
+ await loadActiveAds();
+ window.addEventListener("online",()=>loadActiveAds());
 });
