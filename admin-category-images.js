@@ -1,7 +1,7 @@
 import {getApp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 import {processImage} from "./image-tools.js?v=2";
 import {getAuth,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
-import {getFirestore,collection,getDocs,doc,setDoc,deleteDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+import {getFirestore,collection,getDocsFromServer,doc,setDoc,deleteDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 const db=getFirestore(getApp()),auth=getAuth(getApp()),$=id=>document.getElementById(id),admin="anktk250@gmail.com";
 const cats=[["motorcycle","Motorcycle Spare Parts","category-motorcycle.jpg","🏍️"],["bicycle","Bicycle Spare Parts","category-bicycle.jpg","🚲"],["electrical","Electrical Items","category-electrical.jpg","⚡"],["tools","Tools & Accessories","category-tools.jpg","🛠️"],["kitchen","Kitchen Products","category-kitchen.jpg","🍳"],["general","General Products","category-general.jpg","🛍️"]];
 let saved={};
@@ -16,7 +16,7 @@ function draw(){
  host.querySelectorAll("[data-save]").forEach(el=>el.onclick=()=>save(el.dataset.save));
  host.querySelectorAll("[data-reset]").forEach(el=>el.onclick=()=>reset(el.dataset.reset));
 }
-async function load(){try{const s=await getDocs(collection(db,"categoryImages"));saved={};s.docs.forEach(d=>saved[d.id]=d.data());draw();say("کیٹیگری تصاویر لوڈ ہوگئیں۔");}catch(e){say("لوڈ نہیں ہوئیں: "+(e.code||"")+" "+e.message);}}
+async function load(){try{const s=await getDocsFromServer(collection(db,"categoryImages"));saved={};s.docs.forEach(d=>saved[d.id]=d.data());draw();say("کیٹیگری تصاویر لوڈ ہوگئیں۔");}catch(e){say("لوڈ نہیں ہوئیں: "+(e.code||"")+" "+e.message);}}
 async function save(id){const f=$("categoryImageManager").querySelector('[data-file="'+id+'"]').files?.[0];if(!f){say("پہلے تصویر منتخب کریں۔");return;}say("تصویر محفوظ ہو رہی ہے...");try{const controls=$("categoryImageManager"),remove=!!controls.querySelector('[data-remove="'+id+'"]')?.checked,size=Number(controls.querySelector('[data-size="'+id+'"]')?.value||1000);const imageData=await makeImage(f,remove,size);await setDoc(doc(db,"categoryImages",id),{imageData,updatedAt:serverTimestamp(),updatedBy:auth.currentUser.email});saved[id]={imageData};draw();say("تصویر محفوظ ہوگئی۔");}catch(e){say("محفوظ نہیں ہوئی: "+(e.code||"")+" "+e.message);}}
 async function reset(id){if(!confirm("اپلوڈ کردہ تصویر حذف کرکے اصل ڈیفالٹ تصویر بحال کریں؟"))return;say("ڈیفالٹ تصویر بحال ہو رہی ہے...");try{await deleteDoc(doc(db,"categoryImages",id));delete saved[id];draw();say("ڈیفالٹ تصویر بحال ہوگئی۔");}catch(e){say("حذف نہیں ہوئی: "+(e.code||"")+" "+e.message);}}
 onAuthStateChanged(auth,u=>{const ok=!!u&&(u.email||"").toLowerCase()===admin;$("categoryImageAdminCard").hidden=!ok;if(ok)load();});
