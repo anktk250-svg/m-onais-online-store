@@ -49,6 +49,7 @@ main{max-width:1100px;margin:auto;padding:14px}
  <nav class="filters" id="categoryFilters" aria-label="Filter by category"></nav>
  <div id="catalog"><div class="empty">Loading all products…</div></div>
 </main>
+<div class="detail-layer" id="productDetailsLayer"><section class="detail-sheet" role="dialog" aria-modal="true" aria-labelledby="productDetailsTitle"><div class="detail-top"><h2 id="productDetailsTitle">Product Details</h2><button class="detail-close" id="closeProductDetails" type="button" aria-label="Close details">×</button></div><div id="productDetailsContent"></div></section></div>
 <div class="cart-layer" id="moCatalogueCart"><section class="cart-sheet" role="dialog" aria-modal="true"><div class="cart-top"><h2>🛒 Selected Products</h2><button class="cart-close" id="closeCatalogueCart" type="button">×</button></div><p class="cart-note">Your selected items are collected here.</p><div id="catalogueCartItems"></div><div class="cart-total"><span>Total</span><strong id="catalogueCartTotal">Rs. 0</strong></div></section></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
@@ -72,11 +73,50 @@ function saveCart(){try{localStorage.setItem(SHARED_CART_KEY,JSON.stringify(cart
 function cartQty(){return cart.reduce((n,x)=>n+Number(x.qty||0),0);}
 function addToCart(id){const p=products.find(x=>String(x.id)===String(id));if(!p)return;const k=String(p.id);const existing=cart.find(x=>String(x.id)===k);if(existing)existing.qty++;else cart.push({...p,qty:1});saveCart();renderCart();const b=document.querySelector('[data-add-cart="'+CSS.escape(k)+'"]');if(b){b.textContent="✓ Added";setTimeout(()=>{if(b.isConnected)b.textContent="＋ Add to Cart";},1200);}}
 function buyNow(id){const p=products.find(x=>String(x.id)===String(id));if(!p)return;const k=String(p.id);const existing=cart.find(x=>String(x.id)===k);if(existing)existing.qty++;else cart.push({...p,qty:1});saveCart();renderCart();$("moCatalogueCart").classList.add("show");}
-
+function openProductDetails(id){
+ const p=products.find(x=>String(x.id)===String(id));if(!p)return;
+ const src=image(p),content=$("productDetailsContent");
+ content.innerHTML=(src?'<img class="detail-image" src="'+esc(src)+'" alt="'+esc(p.name||"Product")+'" onerror="this.style.display=\'none\'">':'')+
+ '<div class="category-name">'+esc(p.category||"")+'</div><h3>'+esc(p.name||"Unnamed item")+'</h3>'+
+ '<div class="detail-description">'+esc(p.description||"اس پروڈکٹ کی مزید تفصیل کے لیے ہم سے رابطہ کریں۔")+'</div>'+
+ '<div class="detail-price">'+(p.price===null||p.price===undefined||p.price===""?"Price on request":money(p.price))+'</div>'+
+ '<div class="detail-actions"><button class="detail-add" type="button" id="detailAddToCart">＋ Add to Cart</button><button class="detail-buy" type="button" id="detailBuyNow">Buy Now</button></div>';
+ $("productDetailsLayer").classList.add("show");
+ $("detailAddToCart").addEventListener("click",()=>{addToCart(p.id);$("productDetailsLayer").classList.remove("show");});
+ $("detailBuyNow").addEventListener("click",()=>{addToCart(p.id);$("productDetailsLayer").classList.remove("show");$("moCatalogueCart").classList.add("show");renderCart();});
+}
+function closeProductDetails(){$("productDetailsLayer").classList.remove("show");}
+function changeQty(id,d){const item=cart.find(x=>String(x.id)===String(id));if(!item)return;item.qty+=d;if(item.qty<=0)cart=cart.filter(x=>String(x.id)!==String(id));saveCart();renderCart();}
+function renderCart(){$("catalogueCartCount").textContent=cartQty();$("catalogueCartItems").innerHTML=cart.length?cart.map(x=>'<div class="cart-line"><div class="cart-line-name">'+esc(x.name)+'</div><div class="cart-line-price">'+(x.price===null||x.price===""||x.price===undefined?"Price to be confirmed":money(Number(x.price)*x.qty))+'</div><div class="qty-controls"><button type="button" data-cart-qty="'+esc(x.id)+'" data-delta="-1">−</button><strong>'+x.qty+'</strong><button type="button" data-cart-qty="'+esc(x.id)+'" data-delta="1">＋</button></div></div>').join(""):'<div class="empty">Your cart is empty. Add products to collect them here.</div>';const u=cart.some(x=>x.price===null||x.price===""||x.price===undefined);const t=cart.reduce((n,x)=>n+(Number(x.price)||0)*x.qty,0);$("catalogueCartTotal").textContent=u?"Price to be confirmed":money(t);$("catalogueCartItems").querySelectorAll("[data-cart-qty]").forEach(b=>b.addEventListener("click",()=>changeQty(b.dataset.cartQty,Number(b.dataset.delta))));}
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=n=>{const v=Number(n);return Number.isFinite(v)?"Rs. "+v.toLocaleString("en-PK"):"Price on request";};
+function image(p){if(p._cachePreview)return "";let u=String(p.imageUrl||"").trim();if(/UNI-PEC|SDC-2500A/i.test(String(p.name||"")))return "./1797749116922.jpg";if(u.includes("github.com/")&&u.includes("/blob/")){const x=u.split("/");if(x.length>=8&&x[5]==="blob")u="https://raw.githubusercontent.com/"+x[3]+"/"+x[4]+"/"+x.slice(6).join("/");}return u;}
+function render(){
+ const allCategories=[...categories,...[...new Set(products.map(p=>String(p.category||"").trim()).filter(Boolean))].filter(n=>!categories.some(c=>c.name===n)).map(name=>({name,icon:"📦"}))];
+ const q=$("productSearch").value.trim().toLowerCase();
+ const matches=products.filter(p=>(active==="All"||p.category===active)&&(!q||[p.name,p.category,p.description].join(" ").toLowerCase().includes(q)));
+ $("totalCount").textContent=matches.length+" item(s)";
+ $("categoryFilters").innerHTML=[{name:"All",icon:"✦"},...allCategories].map(c=>'<button type="button" data-filter="'+esc(c.name)+'" class="'+(active===c.name?"active":"")+'">'+c.icon+" "+esc(c.name)+'</button>').join("");
+ $("categoryFilters").querySelectorAll("[data-filter]").forEach(b=>b.addEventListener("click",()=>{active=b.dataset.filter;render();}));
+ const groups=active==="All"?allCategories:[allCategories.find(c=>c.name===active)||{name:active,icon:"📦"}];
+ const sections=groups.map(c=>{
+  const list=matches.filter(p=>p.category===c.name);
+  if(active==="All"&&!q&&!list.length)return "";
+  if(!list.length)return "";
+  return '<section class="category"><div class="cat-head"><div class="cat-title"><span class="cat-icon">'+c.icon+'</span><h2>'+esc(c.name)+'</h2></div><span class="cat-count">'+list.length+' item(s)</span></div><div class="products">'+list.map(p=>{
+   const src=image(p);return '<article class="product"><div class="photo">'+(src?'<img src="'+esc(src)+'" alt="'+esc(p.name||"Product")+'" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\'">':'')+'<span class="fallback" '+(src?'style="display:none"':'')+'>'+(esc(p.icon||"📦"))+'</span></div><div class="info"><div class="name">'+esc(p.name||"Unnamed item")+'</div>'+'<div class="price">'+(p.price===null||p.price===undefined||p.price===""?"Price on request":money(p.price))+ '</div><div class="card-actions"><button class="buy-now" type="button" data-buy-now="'+esc(p.id)+'">Buy Now</button></div></div></article>';
+  }).join("")+'</div></section>';
+ }).join("");
+ $("catalog").innerHTML=sections||'<div class="empty">No products found. Try another search or category.</div>';
+   $("catalog").querySelectorAll("[data-buy-now]").forEach(b=>b.addEventListener("click",()=>buyNow(b.dataset.buyNow)));
+}
 window.addEventListener("storage",e=>{if(e.key===SHARED_CART_KEY){try{const v=JSON.parse(e.newValue||"[]");cart=Array.isArray(v)?v:[];}catch(err){cart=[];}renderCart();}});
 $("productSearch").addEventListener("input",render);
 $("openCatalogueCart").addEventListener("click",()=>{$("moCatalogueCart").classList.add("show");renderCart();});
 $("closeCatalogueCart").addEventListener("click",()=> $("moCatalogueCart").classList.remove("show"));
+$("closeProductDetails").addEventListener("click",closeProductDetails);
+$("productDetailsLayer").addEventListener("click",e=>{if(e.target.id==="productDetailsLayer")closeProductDetails();});
 $("moCatalogueCart").addEventListener("click",e=>{if(e.target.id==="moCatalogueCart")e.currentTarget.classList.remove("show");});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){$("moCatalogueCart").classList.remove("show");closeProductDetails();}});
 renderCart();
