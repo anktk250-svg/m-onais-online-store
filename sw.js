@@ -1,30 +1,60 @@
-const CACHE="m-onais-pwa-v70";
-const CORE=["./","./index.html","./admin.html","./app.html","./manifest.webmanifest","./icons/icon.svg","./icons/icon-192.png","./icons/icon-512.png"];
+const CACHE="m-onais-pwa-v71";
+const CORE=[
+ "./","./index.html","./admin.html","./all-products.html","./app.html",
+ "./manifest.webmanifest","./icons/icon.svg","./icons/icon-192.png","./icons/icon-512.png"
+];
+
 self.addEventListener("install",event=>{
  event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting()));
 });
+
 self.addEventListener("activate",event=>{
- event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));
+ event.waitUntil(
+  caches.keys()
+   .then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key))))
+   .then(()=>self.clients.claim())
+ );
 });
+
 self.addEventListener("fetch",event=>{
- const req=event.request,url=new URL(req.url);
- if(req.method!=="GET"||url.origin!==self.location.origin)return;
- if(req.mode==="navigate"){
+ const request=event.request,url=new URL(request.url);
+ if(request.method!=="GET"||url.origin!==self.location.origin)return;
+
+ if(request.mode==="navigate"){
   event.respondWith((async()=>{
    try{
-    const fresh=await fetch(req,{cache:"no-store"});
-    if(fresh.ok){const copy=fresh.clone();caches.open(CACHE).then(cache=>cache.put(req,copy));}
+    const fresh=await fetch(request,{cache:"no-store"});
+    if(fresh.ok)caches.open(CACHE).then(cache=>cache.put(request,fresh.clone()));
     return fresh;
    }catch(error){
-    const cached=await caches.match(req)||await caches.match("./index.html");
+    const cached=await caches.match(request)||await caches.match("./index.html");
     if(cached)return cached;
-    return new Response("M.Onais is temporarily unavailable. Please check your internet connection and try again.",{status:503,headers:{"Content-Type":"text/plain; charset=utf-8"}});
+    return new Response("M.Onais is temporarily unavailable. Please check your internet connection and try again.",{
+     status:503,headers:{"Content-Type":"text/plain; charset=utf-8"}
+    });
    }
   })());
- }else{
-  event.respondWith(caches.match(req).then(cached=>cached||fetch(req).then(res=>{
-   if(res.ok)caches.open(CACHE).then(cache=>cache.put(req,res.clone()));
-   return res;
-  })));
+  return;
  }
+
+ const isImage=request.destination==="image"||/\.(?:avif|webp|png|jpe?g|gif|svg)$/i.test(url.pathname);
+ if(isImage){
+  event.respondWith((async()=>{
+   try{
+    const fresh=await fetch(request,{cache:"no-cache"});
+    if(fresh.ok)caches.open(CACHE).then(cache=>cache.put(request,fresh.clone()));
+    return fresh;
+   }catch(error){
+    const cached=await caches.match(request);
+    if(cached)return cached;
+    return Response.error();
+   }
+  })());
+  return;
+ }
+
+ event.respondWith(caches.match(request).then(cached=>cached||fetch(request).then(response=>{
+  if(response.ok)caches.open(CACHE).then(cache=>cache.put(request,response.clone()));
+  return response;
+ })));
 });
