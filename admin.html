@@ -1241,8 +1241,8 @@ function editProduct(p){const v=inv(p);editingId=p.id;$("imageFile").value="";$(
 async function recordSale(id,raw){const qty=Number(raw);if(!Number.isInteger(qty)||qty<1){alert("فروخت کی درست مقدار درج کریں۔");return;}try{await runTransaction(db,async tx=>{const pr=doc(db,"products",id),ir=doc(db,"inventory",id),ps=await tx.get(pr),is=await tx.get(ir);if(!ps.exists()||!is.exists())throw new Error("اس پروڈکٹ کا نجی اسٹاک پہلے درج کریں۔");const p=ps.data(),v=is.data(),rem=Number(v.remainingQuantity||0);if(qty>rem)throw new Error("اتنا اسٹاک موجود نہیں۔ باقی مقدار: "+rem);const price=Number(p.price||0),saleRef=doc(collection(db,"sales"));tx.update(ir,{soldQuantity:Number(v.soldQuantity||0)+qty,remainingQuantity:rem-qty,updatedAt:serverTimestamp()});tx.set(saleRef,{productId:id,productName:p.name||"",quantity:qty,unitPrice:price,total:qty*price,createdAt:serverTimestamp()});});await refreshAll();}catch(e){alert("فروخت درج نہیں ہوئی: "+e.message);}}
 async function removeProduct(id){if(!confirm("پروڈکٹ اور اس کا نجی اسٹاک حذف کریں؟ فروخت کا پرانا ریکارڈ برقرار رہے گا۔"))return;try{await deleteDoc(doc(db,"products",id));await deleteDoc(doc(db,"inventory",id));await refreshAll();}catch(e){alert("حذف نہیں ہوا: "+e.message);}}
 window.resetForm=()=>{editingId=null;$("productForm").reset();$("imageFile").value="";$("icon").value="📦";$("formTitle").textContent="نیا سامان شامل کریں";$("quantityLabel").textContent="ابتدائی مقدار";$("saveButton").textContent="سامان محفوظ کریں";};
-</script><script type="module" src="admin-category-images.js?v=3"></script>
-<script type="module" src="admin-ads.js?v=4"></script>
+</script><script type="module" src="admin-category-images.js?v=4"></script>
+<script type="module" src="admin-ads.js?v=5"></script>
 <script type="module" src="admin-display.js?v=9"></script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(err=>console.error("PWA setup:",err)));}</script>
 
 <script>
@@ -1286,7 +1286,7 @@ document.querySelectorAll("#dashboard > details.admin-panel:not(.private-summary
 import {getApp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 import {getAuth,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 import {getFirestore,doc,getDoc,setDoc,deleteDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
-import {processImage} from "./image-tools.js?v=1";
+import {processImage} from "./image-tools.js?v=2";
 const ADMIN_EMAIL="anktk250@gmail.com",auth=getAuth(getApp()),db=getFirestore(getApp());
 const $=id=>document.getElementById(id),card=$("moBrandBannerAdminCard"),panel=$("moBrandBannerPanel"),fileInput=$("moBrandBannerFile"),preview=$("moBrandBannerPreviewImg"),message=$("moBrandBannerMessage"),save=$("moBrandBannerSave"),remove=$("moBrandBannerDelete"),settingsRef=doc(db,"siteSettings","brandBanner");
 const DEFAULT_BANNER="wide_vibrant_commercial_banner_on_a_blue_dynamic_b(1)-1.png";
