@@ -8,6 +8,7 @@ const img=a=>a.imageData||a.imageUrl||("mo-ad-image:"+a.id);
 async function fetchAdImage(id){if(!imageCache.has(id)){imageCache.set(id,getDoc(doc(db,"advertisementImages",id)).then(s=>s.exists()?String(s.data().imageData||""):"").catch(e=>{console.warn("Advertisement image could not load:",id,e);return "";}));}return imageCache.get(id);}
 function bindAdImages(root=document){const nodes=root.querySelectorAll('img[src^="mo-ad-image:"]');if(!nodes.length)return;const load=async el=>{const id=el.getAttribute("src").slice("mo-ad-image:".length);const data=await fetchAdImage(id);if(data){el.src=data;}else{el.style.display="none";}};if(!("IntersectionObserver" in window)){nodes.forEach(load);return;}const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){observer.unobserve(entry.target);load(entry.target);}});},{rootMargin:"180px"});nodes.forEach(el=>observer.observe(el));}
 function target(a){
+ if(a.targetType==="none")return;
  const id=String(a.targetId||"").trim();
  if(a.targetType==="category"&&id){
   const x=[...document.querySelectorAll(".navinner a[data-cat]")].find(n=>String(n.dataset.cat||"").trim().toLowerCase()===id.toLowerCase());
