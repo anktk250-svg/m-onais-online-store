@@ -2161,7 +2161,7 @@ body{padding-bottom:100px!important}
 </div>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
-import { getFirestore, collection, getDocs, getDocsFromServer } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+import { getFirestore, collection, getDocsFromServer } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
 
 /* Rotate the store welcome messages and marketplace-style promo line. */
@@ -2307,6 +2307,9 @@ function renderCategories(){
  });
 }
 
+categories.forEach(category=>{category.image="";});
+categoryImagesReady=true;
+renderCategories();
 loadCategoryImages();
 
 function renderProducts(){
