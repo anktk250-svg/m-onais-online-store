@@ -2203,13 +2203,22 @@ const WHATSAPP_NUMBER = "923000000000";
 /* Eight main store categories. Images use the files already uploaded to the website.
    If an image file is missing, the matching icon appears automatically. */
 const categories = [
- {name:"Motorcycle Spare Parts",icon:"🏍️",desc:"Bike parts",image:"category-motorcycle.jpg",tag:"AUTO"},
- {name:"Bicycle Spare Parts",icon:"🚲",desc:"Cycle parts",image:"category-bicycle.jpg",tag:"CYCLE"},
- {name:"Electrical Items",icon:"⚡",desc:"Electrical goods",image:"category-electrical.jpg",tag:"ELECTRICAL"},
- {name:"Tools & Accessories",icon:"🛠️",desc:"Tools",image:"category-tools.jpg",tag:"TOOLS"},
- {name:"Kitchen Products",icon:"🍳",desc:"Kitchen items",image:"category-kitchen.jpg",tag:"KITCHEN"},
- {name:"General Products",icon:"🛍️",desc:"Daily essentials",image:"category-general.jpg",tag:"EVERYDAY"},
+ {id:"motorcycle",name:"Motorcycle Spare Parts",icon:"🏍️",desc:"Bike parts",defaultImage:"category-motorcycle.jpg",image:"category-motorcycle.jpg",tag:"AUTO"},
+ {id:"bicycle",name:"Bicycle Spare Parts",icon:"🚲",desc:"Cycle parts",defaultImage:"category-bicycle.jpg",image:"category-bicycle.jpg",tag:"CYCLE"},
+ {id:"electrical",name:"Electrical Items",icon:"⚡",desc:"Electrical goods",defaultImage:"category-electrical.jpg",image:"category-electrical.jpg",tag:"ELECTRICAL"},
+ {id:"tools",name:"Tools & Accessories",icon:"🛠️",desc:"Tools",defaultImage:"category-tools.jpg",image:"category-tools.jpg",tag:"TOOLS"},
+ {id:"kitchen",name:"Kitchen Products",icon:"🍳",desc:"Kitchen items",defaultImage:"category-kitchen.jpg",image:"category-kitchen.jpg",tag:"KITCHEN"},
+ {id:"general",name:"General Products",icon:"🛍️",desc:"Daily essentials",defaultImage:"category-general.jpg",image:"category-general.jpg",tag:"EVERYDAY"},
 ];
+
+async function loadCategoryImages(){
+ try{
+  const snapshot=await getDocs(collection(db,"categoryImages"));
+  const uploaded={};snapshot.docs.forEach(d=>uploaded[d.id]=d.data().imageData||"");
+  categories.forEach(c=>{c.image=uploaded[c.id]||c.defaultImage;});
+  renderCategories();
+ }catch(error){console.warn("Category image settings unavailable; using built-in images.",error);}
+}
 
 /* Replace sample product names/icons with your real products.
    Set price to a number only when the actual selling price is known. */
