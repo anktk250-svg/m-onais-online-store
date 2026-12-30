@@ -1,13 +1,24 @@
 let backgroundRemovalModulePromise;
 
-async function removeImageBackground(file){
+async function getBackgroundRemovalModule(){
  if(!backgroundRemovalModulePromise){
-  backgroundRemovalModulePromise=import("https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.7.0/+esm");
+  backgroundRemovalModulePromise=import("https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.7.0/+esm").catch(error=>{
+   backgroundRemovalModulePromise=null;
+   throw new Error("بیک گراؤنڈ ریموو ماڈیول ڈاؤن لوڈ نہیں ہو سکا۔ انٹرنیٹ بحال ہونے پر دوبارہ کوشش کریں۔");
+  });
  }
- const module=await backgroundRemovalModulePromise;
+ return backgroundRemovalModulePromise;
+}
+
+async function removeImageBackground(file){
+ const module=await getBackgroundRemovalModule();
  const remove=module.removeBackground||module.default;
  if(typeof remove!=="function")throw new Error("بیک گراؤنڈ ریموو سروس دستیاب نہیں۔");
- return remove(file,{model:"small",output:{format:"image/png",quality:0.9}});
+ try{
+  return await remove(file,{model:"small",output:{format:"image/png",quality:0.9}});
+ }catch(error){
+  throw new Error("AI بیک گراؤنڈ ریموو مکمل نہیں کر سکا۔ دوبارہ کوشش کریں؛ اصل تصویر محفوظ ہے۔");
+ }
 }
 
 export async function processImage(file,options={}){
