@@ -1149,10 +1149,10 @@ body{zoom:1!important}
 <label>کیٹیگری</label><select id="category" required><option value="">Select Category</option><option>Motorcycle Spare Parts</option><option>Bicycle Spare Parts</option><option>Electrical Items</option><option>Tools & Accessories</option><option>Kitchen Products</option><option>Home & Living</option><option>General Products</option><option>More Products</option></select>
 <div class="grid"><div><label>خریداری قیمت فی عدد (نجی)</label><input id="purchasePrice" type="number" min="0" step="0.01" required></div><div><label>فروخت کی قیمت فی عدد (عوامی)</label><input id="price" type="number" min="0" step="0.01" required></div></div>
 <label id="quantityLabel">ابتدائی مقدار</label><input id="quantity" type="number" min="0" step="1" required>
-<label>پروڈکٹ آئیکن</label><input id="icon" value="📦" placeholder="مثلاً 🔧"><label>سامان کی تصویر موبائل سے اپلوڈ کریں</label><input id="imageFile" type="file" accept="image/*"><label style="display:flex;align-items:center;gap:8px"><input id="removeProductBg" type="checkbox" style="width:auto"> صرف اس تصویر کا بیک گراؤنڈ ہٹائیں</label><small>یہ اختیار بند رہے تو اصل بیک گراؤنڈ برقرار رہے گا۔ آن کرنے پر AI بیک گراؤنڈ ہٹائے گا؛ پہلی بار ماڈل ڈاؤن لوڈ ہونے میں وقت لگ سکتا ہے۔</small><div id="imagePreview" style="display:none;margin:10px 0;padding:12px;border:1px dashed #cbd5e1;border-radius:12px;background:repeating-conic-gradient(#f1f5f9 0% 25%,#fff 0% 50%) 50%/18px 18px;text-align:center"><img id="imagePreviewImg" alt="Image preview" style="max-width:180px;max-height:180px;object-fit:contain"></div><label>تصویر کا لنک (اختیاری متبادل)</label><input id="imageUrl" type="url" placeholder="اگر تصویر اپلوڈ نہ کریں تو لنک درج کریں"><label>تفصیل</label><textarea id="description" placeholder="Product Description"></textarea><label for="adColor">اس پروڈکٹ کے اشتہار کا رنگ منتخب کریں</label><select id="adColor"><option value="navy">M.Onais نیوی بلیو</option><option value="red">سرخ اور نارنجی</option><option value="gold">گولڈن</option><option value="green">سبز</option><option value="purple">جامنی</option><option value="teal">فیروزی</option><option value="black">کالا اور سلور</option><option value="white">سفید اور ہلکا</option></select><small>یہ صرف اشتہار کے پیچھے والے ڈیزائن کا رنگ ہے؛ پروڈکٹ کی تصویر شفاف ہی رہے گی۔ ہر پروڈکٹ کا رنگ الگ منتخب کریں۔</small>
+<label>پروڈکٹ آئیکن</label><input id="icon" value="📦" placeholder="مثلاً 🔧"><label>سامان کی تصویر موبائل سے اپلوڈ کریں</label><input id="imageFile" type="file" accept="image/*"><label style="display:flex;align-items:center;gap:8px"><input id="removeProductBg" type="checkbox" style="width:auto"> صرف اس تصویر کا بیک گراؤنڈ ہٹائیں</label><small>یہ اختیار بند رہے تو اصل بیک گراؤنڈ برقرار رہے گا۔ آن کرنے پر AI بیک گراؤنڈ ہٹائے گا۔</small><label>تصویر کا سائز / ریزولوشن</label><input id="productImageMax" type="range" min="320" max="2000" step="80" value="1200"><small>سلائیڈر سے تصویر کی زیادہ سے زیادہ لمبائی منتخب کریں۔</small><div id="imagePreview" style="display:none;margin:10px 0;padding:12px;border:1px dashed #cbd5e1;border-radius:12px;background:repeating-conic-gradient(#f1f5f9 0% 25%,#fff 0% 50%) 50%/18px 18px;text-align:center"><img id="imagePreviewImg" alt="Image preview" style="max-width:180px;max-height:180px;object-fit:contain"></div><label>تصویر کا لنک (اختیاری متبادل)</label><input id="imageUrl" type="url" placeholder="اگر تصویر اپلوڈ نہ کریں تو لنک درج کریں"><label>تفصیل</label><textarea id="description" placeholder="Product Description"></textarea><label for="adColor">اس پروڈکٹ کے اشتہار کا رنگ منتخب کریں</label><select id="adColor"><option value="navy">M.Onais نیوی بلیو</option><option value="red">سرخ اور نارنجی</option><option value="gold">گولڈن</option><option value="green">سبز</option><option value="purple">جامنی</option><option value="teal">فیروزی</option><option value="black">کالا اور سلور</option><option value="white">سفید اور ہلکا</option></select><small>یہ صرف اشتہار کے پیچھے والے ڈیزائن کا رنگ ہے؛ پروڈکٹ کی تصویر شفاف ہی رہے گی۔ ہر پروڈکٹ کا رنگ الگ منتخب کریں۔</small>
 <button class="gold" type="submit" id="saveButton">سامان محفوظ کریں</button> <button type="button" onclick="resetForm()">صاف کریں</button></form><p id="message" role="status"></p></details>
 <details class="card admin-panel inventory-panel"><summary>📦 تمام سامان اور نجی اسٹاک</summary><div id="productList">Loading...</div></details>
-<details class="card admin-panel sales-panel"><summary>🧾 حالیہ فروخت کا نجی ریکارڈ</summary><div id="salesList">Loading...</div></details><section class="card" id="moAdsAdminCard" hidden><h3>اشتہارات کا مکمل انتظام</h3><p class="muted">ویب سائٹ کے مطابق تین قسمیں: عام اشتہار، آفر اشتہار (اس میں پرانے Daily Choice اشتہارات بھی شامل ہیں)، اور سیل بینر۔ تصویر اپ لوڈ کریں، کلک کا لنک منتخب کریں اور اشتہار فعال یا بند کریں۔</p><details class="admin-fold ad-form-fold"><summary>＋ نیا اشتہار شامل کریں</summary><form id="moAdForm" novalidate><h4 id="moAdFormTitle">نیا اشتہار شامل کریں</h4><label>اشتہار کا نام</label><input id="moAdTitle" required maxlength="90" placeholder="آفر کا نام یہاں درج کریں"><label>مختصر تفصیل</label><input id="moAdSubtitle" maxlength="140" placeholder="آفر کی مختصر تفصیل"><label>اشتہار کہاں دکھانا ہے؟</label><select id="moAdPlacement"><option value="wide-banner">عام اشتہار — اوپر بڑا بینر</option><option value="top-offer">آفر اشتہار — آفر باکس اور Daily Choice</option><option value="flash-sale">سیل بینر — بڑا Sale بینر</option></select><label>کلک کرنے پر کہاں کھلے؟</label><select id="moAdTargetType"><option value="none">صرف تصویر — کوئی لنک نہیں</option><option value="product">پروڈکٹ</option><option value="category">کیٹیگری</option><option value="url">ویب لنک</option></select><label>پروڈکٹ ID یا کیٹیگری کا مکمل نام</label><input id="moAdTargetId" placeholder="مثلاً Motorcycle Spare Parts یا Product ID"><label>ویب لنک (اختیاری)</label><input id="moAdTargetUrl" type="url" placeholder="https://..."><label>ترتیب (چھوٹا نمبر پہلے)</label><input id="moAdSort" type="number" value="0" step="1"><label>اشتہار کی تصویر موبائل سے اپ لوڈ کریں</label><input id="moAdImage" type="file" accept="image/*"><div id="moAdImagePreview" style="display:none;margin:10px 0;padding:10px;border:1px dashed #cbd5e1;border-radius:10px;text-align:center"><img id="moAdImagePreviewImg" alt="Advertisement preview" style="max-width:100%;max-height:180px;object-fit:contain"></div><div id="moAdOverlayEditor" style="display:none;border:1px solid #d6b65b;border-radius:12px;padding:12px;margin:10px 0;background:#f8fafc">
+<details class="card admin-panel sales-panel"><summary>🧾 حالیہ فروخت کا نجی ریکارڈ</summary><div id="salesList">Loading...</div></details><section class="card" id="moAdsAdminCard" hidden><h3>اشتہارات کا مکمل انتظام</h3><p class="muted">ویب سائٹ کے مطابق تین قسمیں: عام اشتہار، آفر اشتہار (اس میں پرانے Daily Choice اشتہارات بھی شامل ہیں)، اور سیل بینر۔ تصویر اپ لوڈ کریں، کلک کا لنک منتخب کریں اور اشتہار فعال یا بند کریں۔</p><details class="admin-fold ad-form-fold"><summary>＋ نیا اشتہار شامل کریں</summary><form id="moAdForm" novalidate><h4 id="moAdFormTitle">نیا اشتہار شامل کریں</h4><label>اشتہار کا نام</label><input id="moAdTitle" required maxlength="90" placeholder="آفر کا نام یہاں درج کریں"><label>مختصر تفصیل</label><input id="moAdSubtitle" maxlength="140" placeholder="آفر کی مختصر تفصیل"><label>اشتہار کہاں دکھانا ہے؟</label><select id="moAdPlacement"><option value="wide-banner">عام اشتہار — اوپر بڑا بینر</option><option value="top-offer">آفر اشتہار — آفر باکس اور Daily Choice</option><option value="flash-sale">سیل بینر — بڑا Sale بینر</option></select><label>کلک کرنے پر کہاں کھلے؟</label><select id="moAdTargetType"><option value="none">صرف تصویر — کوئی لنک نہیں</option><option value="product">پروڈکٹ</option><option value="category">کیٹیگری</option><option value="url">ویب لنک</option></select><label>پروڈکٹ ID یا کیٹیگری کا مکمل نام</label><input id="moAdTargetId" placeholder="مثلاً Motorcycle Spare Parts یا Product ID"><label>ویب لنک (اختیاری)</label><input id="moAdTargetUrl" type="url" placeholder="https://..."><label>ترتیب (چھوٹا نمبر پہلے)</label><input id="moAdSort" type="number" value="0" step="1"><label>اشتہار کی تصویر موبائل سے اپ لوڈ کریں</label><input id="moAdImage" type="file" accept="image/*"><label style="display:flex;align-items:center;gap:8px"><input id="moAdRemoveBg" type="checkbox" style="width:auto"> اس اشتہار کا بیک گراؤنڈ ریموو کریں</label><label>اشتہار کی تصویر کا سائز</label><input id="moAdImageMax" type="range" min="320" max="1800" step="80" value="1100"><div id="moAdImagePreview" style="display:none;margin:10px 0;padding:10px;border:1px dashed #cbd5e1;border-radius:10px;text-align:center"><img id="moAdImagePreviewImg" alt="Advertisement preview" style="max-width:100%;max-height:180px;object-fit:contain"></div><div id="moAdOverlayEditor" style="display:none;border:1px solid #d6b65b;border-radius:12px;padding:12px;margin:10px 0;background:#f8fafc">
 <strong>تصویر پر اپنی تحریر (اختیاری)</strong>
 <label>بڑے الفاظ / سرخی — اردو یا English</label><input id="moAdOverlayText" maxlength="90" placeholder="مثلاً خاص آفر یا Special Offer">
 <label>چھوٹی تفصیل (اختیاری)</label><input id="moAdOverlaySubtext" maxlength="140" placeholder="مثلاً آج ہی خریدیں">
@@ -1172,62 +1172,28 @@ body{zoom:1!important}
 <div><label>تحریر کا انداز</label><select id="moLedEffect"><option value="3d">3D ابھرا ہوا</option><option value="glow">چمکتی تحریر</option><option value="marquee">چلتی ہوئی تحریر</option><option value="static">سادہ / ساکن</option></select></div>
 <div><label>ڈسپلے موڈ</label><select id="moLedMode"><option value="text">صرف تحریر</option><option value="ads">تصویری اشتہار</option><option value="both">تحریر اور اشتہار باری باری</option></select></div></div>
 <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:8px">
-<div><label>بائیں سائیڈ تصویر</label><input id="moLedImageLeft" type="file" accept="image/*"><label style="display:flex;align-items:center;gap:5px;font-size:12px"><input id="moLedRemoveBgLeft" type="checkbox" style="width:auto"> بیک گراؤنڈ ریموو</label></div>
-<div><label>درمیان کی تصویر</label><input id="moLedImageCenter" type="file" accept="image/*"><label style="display:flex;align-items:center;gap:5px;font-size:12px"><input id="moLedRemoveBgCenter" type="checkbox" style="width:auto"> بیک گراؤنڈ ریموو</label></div>
-<div><label>دائیں سائیڈ تصویر</label><input id="moLedImageRight" type="file" accept="image/*"><label style="display:flex;align-items:center;gap:5px;font-size:12px"><input id="moLedRemoveBgRight" type="checkbox" style="width:auto"> بیک گراؤنڈ ریموو</label></div>
+<div><label>بائیں سائیڈ تصویر</label><input id="moLedImageLeft" type="file" accept="image/*"><label style="display:flex;align-items:center;gap:5px;font-size:12px"><input id="moLedRemoveBgLeft" type="checkbox" style="width:auto"> بیک گراؤنڈ ریموو</label><label>تصویر کا سائز <input id="moLedMaxLeft" type="range" min="240" max="1200" step="80" value="800"></label></div>
+<div><label>درمیان کی تصویر</label><input id="moLedImageCenter" type="file" accept="image/*"><label style="display:flex;align-items:center;gap:5px;font-size:12px"><input id="moLedRemoveBgCenter" type="checkbox" style="width:auto"> بیک گراؤنڈ ریموو</label><label>تصویر کا سائز <input id="moLedMaxCenter" type="range" min="240" max="1200" step="80" value="800"></label></div>
+<div><label>دائیں سائیڈ تصویر</label><input id="moLedImageRight" type="file" accept="image/*"><label style="display:flex;align-items:center;gap:5px;font-size:12px"><input id="moLedRemoveBgRight" type="checkbox" style="width:auto"> بیک گراؤنڈ ریموو</label><label>تصویر کا سائز <input id="moLedMaxRight" type="range" min="240" max="1200" step="80" value="800"></label></div>
 </div><small>تینوں جگہوں پر الگ تصویر اپلوڈ کریں۔ ہر تصویر کا بیک گراؤنڈ الگ سے ہٹایا جا سکتا ہے۔ پہلی بار AI ماڈل ڈاؤن لوڈ ہوگا۔ نئی تصویر منتخب نہ کرنے پر پہلے سے محفوظ تصویر برقرار رہے گی۔</small>
 <style>@keyframes moLedRainbowFlow{0%{background-position:0% 50%}100%{background-position:100% 50%}}#moLedPreviewText.mo-led-rainbow-flow{background-size:300% 100%!important;animation:moLedRainbowFlow 4s linear infinite!important}</style><div id="moLedPreview" style="margin:10px 0;padding:8px;border-radius:9px;background:#07152f;color:#ffe77a;text-align:center;min-height:52px;display:grid;place-items:center"><strong id="moLedPreviewText">M.Onais — اسکرین کا نمونہ</strong><small id="moLedPreviewSubtext" style="display:block;color:#e8faff">نیچے والی عبارت کا نمونہ</small></div>
 <label style="display:flex;align-items:center;gap:8px"><input id="moLedActive" type="checkbox" checked style="width:auto"> اسکرین فعال رکھیں</label>
 <div style="display:flex;gap:7px;flex-wrap:wrap"><button type="button" class="gold" id="moLedSave">اسکرین محفوظ کریں</button><button type="button" id="moLedClear">عبارت صاف کریں</button></div><p id="moLedMessage" role="status"></p></div></details></section>
-<details class="card admin-panel brand-banner-panel" id="moBrandBannerPanel" hidden><summary>🌐 ویب سائٹ کا مرکزی بینر</summary><section class="card" id="moBrandBannerAdminCard" hidden><h3>🌐 ویب سائٹ کا مرکزی بینر</h3><p class="muted">موبائل سے نئی تصویر منتخب کریں۔ محفوظ ہونے کے بعد ویب سائٹ پر مرکزی بینر خود تبدیل ہو جائے گا۔</p><label>نئے بینر کی تصویر</label><input id="moBrandBannerFile" type="file" accept="image/*"><div id="moBrandBannerPreview" style="margin:10px 0;text-align:center"><img id="moBrandBannerPreviewImg" alt="بینر کا پیش منظر" style="display:block;max-width:100%;max-height:190px;object-fit:contain;margin:auto"></div><button class="gold" type="button" id="moBrandBannerSave">نیا بینر اپلوڈ اور محفوظ کریں</button> <button class="danger" type="button" id="moBrandBannerDelete">موجودہ بینر حذف کریں</button><p id="moBrandBannerMessage" role="status"></p></section></details>
+<details class="card admin-panel brand-banner-panel" id="moBrandBannerPanel" hidden><summary>🌐 ویب سائٹ کا مرکزی بینر</summary><section class="card" id="moBrandBannerAdminCard" hidden><h3>🌐 ویب سائٹ کا مرکزی بینر</h3><p class="muted">موبائل سے نئی تصویر منتخب کریں۔ محفوظ ہونے کے بعد ویب سائٹ پر مرکزی بینر خود تبدیل ہو جائے گا۔</p><label>نئے بینر کی تصویر</label><input id="moBrandBannerFile" type="file" accept="image/*"><label style="display:flex;align-items:center;gap:8px"><input id="moBrandBannerRemoveBg" type="checkbox" style="width:auto"> صرف منتخب کرنے پر بیک گراؤنڈ ریموو کریں</label><label>مرکزی بینر تصویر کا سائز</label><input id="moBrandBannerMax" type="range" min="480" max="2000" step="80" value="1400"><div id="moBrandBannerPreview" style="margin:10px 0;text-align:center"><img id="moBrandBannerPreviewImg" alt="بینر کا پیش منظر" style="display:block;max-width:100%;max-height:190px;object-fit:contain;margin:auto"></div><button class="gold" type="button" id="moBrandBannerSave">نیا بینر اپلوڈ اور محفوظ کریں</button> <button class="danger" type="button" id="moBrandBannerDelete">موجودہ بینر حذف کریں</button><p id="moBrandBannerMessage" role="status"></p></section></details>
 <button onclick="logout()" class="danger">Logout</button></div></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 import {getFirestore,collection,getDocs,updateDoc,deleteDoc,doc,serverTimestamp,runTransaction,query,orderBy,limit,deleteField} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+import {processImage} from "./image-tools.js?v=1";
 const firebaseConfig={apiKey:"AIzaSyBBKzsdOcR9PIod20CWfhoga1J7-26eCqo",authDomain:"m-onais-store.firebaseapp.com",projectId:"m-onais-store",storageBucket:"m-onais-store.firebasestorage.app",messagingSenderId:"836592239993",appId:"1:836592239993:web:eb760627bd319500d75ba8",measurementId:"G-4FG680H3YZ"};
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),ADMIN_EMAIL="anktk250@gmail.com";
 let editingId=null,productsCache=[],inventoryMap={};const $=id=>document.getElementById(id);
 const money=n=>"Rs. "+Number(n||0).toLocaleString("en-PK",{maximumFractionDigits:2});
 function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-async function compressImage(file,removeBackground=false){
-  let source=file;
-  if(removeBackground){
-   $("message").textContent="AI بیک گراؤنڈ ہٹا رہا ہے؛ پہلی بار ماڈل ڈاؤن لوڈ ہونے میں وقت لگ سکتا ہے...";
-   const bgModule=await import("https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.7.0/+esm");
-   const removeFn=bgModule.removeBackground||bgModule.default;
-   if(typeof removeFn!=="function")throw new Error("بیک گراؤنڈ ہٹانے والا ماڈیول دستیاب نہیں۔");
-   source=await removeFn(file,{model:"small",output:{format:"image/png",quality:0.9}});
-  }
-  const bitmap=await createImageBitmap(source);
-  try{
-   let scale=Math.min(1,(removeBackground?900:1200)/Math.max(bitmap.width,bitmap.height));
-   let data="";
-   if(removeBackground){
-    for(let attempt=0;attempt<9;attempt++){
-     const canvas=document.createElement("canvas");
-     canvas.width=Math.max(1,Math.round(bitmap.width*scale));
-     canvas.height=Math.max(1,Math.round(bitmap.height*scale));
-     canvas.getContext("2d").drawImage(bitmap,0,0,canvas.width,canvas.height);
-     data=canvas.toDataURL("image/png");
-     if(data.length<=650000)break;
-     scale*=0.82;
-    }
-   }else{
-    const canvas=document.createElement("canvas");
-    canvas.width=Math.max(1,Math.round(bitmap.width*scale));
-    canvas.height=Math.max(1,Math.round(bitmap.height*scale));
-    const ctx=canvas.getContext("2d");
-    ctx.clearRect(0,0,canvas.width,canvas.height);
-    ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);
-    let quality=.82;
-    data=canvas.toDataURL("image/webp",quality);
-    if(!data.startsWith("data:image/webp"))data=canvas.toDataURL("image/png");
-    else while(data.length>650000&&quality>.38){quality-=.07;data=canvas.toDataURL("image/webp",quality);}
-   }
-   if(data.length>700000)throw new Error("تصویر ابھی بھی بڑی ہے؛ براہِ کرم چھوٹی تصویر منتخب کریں۔");
-   return data;
-  }finally{bitmap.close();}
+async function compressImage(file,removeBackground=false,maxDimension=1200){
+ $("message").textContent=removeBackground?"AI بیک گراؤنڈ ہٹا رہا ہے...":"تصویر کا سائز تیار کیا جا رہا ہے...";
+ return processImage(file,{removeBackground,maxDimension,maxBytes:650000,quality:.82});
 }
 window.login=async()=>{try{$("loginMessage").textContent="Signing in...";await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);$("loginMessage").textContent="";}catch(e){$("loginMessage").textContent=e.message;}};
 window.logout=()=>signOut(auth);
@@ -1248,7 +1214,7 @@ $("productForm").addEventListener("submit",async e=>{
   let pid=editingId;
   if(!pid)pid=doc(collection(db,"products")).id;
   let imageUrl=$("imageUrl").value.trim();
-  if(file){imageUrl=await compressImage(file,$("removeProductBg").checked);}
+  if(file){imageUrl=await compressImage(file,$("removeProductBg").checked,Number($("productImageMax").value||1200));}
   const publicData={name:$("productName").value.trim(),category:$("category").value,price:sell,icon:$("icon").value.trim()||"📦",imageUrl,description:$("description").value.trim(),adColor:$("adColor").value||"navy",updatedAt:serverTimestamp()};
   const oldInv=editingId?inv(productsCache.find(p=>p.id===editingId)):null;
   const sold=oldInv?Number(oldInv.soldQuantity||0):0;
@@ -1275,9 +1241,9 @@ function editProduct(p){const v=inv(p);editingId=p.id;$("imageFile").value="";$(
 async function recordSale(id,raw){const qty=Number(raw);if(!Number.isInteger(qty)||qty<1){alert("فروخت کی درست مقدار درج کریں۔");return;}try{await runTransaction(db,async tx=>{const pr=doc(db,"products",id),ir=doc(db,"inventory",id),ps=await tx.get(pr),is=await tx.get(ir);if(!ps.exists()||!is.exists())throw new Error("اس پروڈکٹ کا نجی اسٹاک پہلے درج کریں۔");const p=ps.data(),v=is.data(),rem=Number(v.remainingQuantity||0);if(qty>rem)throw new Error("اتنا اسٹاک موجود نہیں۔ باقی مقدار: "+rem);const price=Number(p.price||0),saleRef=doc(collection(db,"sales"));tx.update(ir,{soldQuantity:Number(v.soldQuantity||0)+qty,remainingQuantity:rem-qty,updatedAt:serverTimestamp()});tx.set(saleRef,{productId:id,productName:p.name||"",quantity:qty,unitPrice:price,total:qty*price,createdAt:serverTimestamp()});});await refreshAll();}catch(e){alert("فروخت درج نہیں ہوئی: "+e.message);}}
 async function removeProduct(id){if(!confirm("پروڈکٹ اور اس کا نجی اسٹاک حذف کریں؟ فروخت کا پرانا ریکارڈ برقرار رہے گا۔"))return;try{await deleteDoc(doc(db,"products",id));await deleteDoc(doc(db,"inventory",id));await refreshAll();}catch(e){alert("حذف نہیں ہوا: "+e.message);}}
 window.resetForm=()=>{editingId=null;$("productForm").reset();$("imageFile").value="";$("icon").value="📦";$("formTitle").textContent="نیا سامان شامل کریں";$("quantityLabel").textContent="ابتدائی مقدار";$("saveButton").textContent="سامان محفوظ کریں";};
-</script><script type="module" src="admin-category-images.js"></script>
-<script type="module" src="admin-ads.js?v=2"></script>
-<script type="module" src="admin-display.js?v=7"></script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(err=>console.error("PWA setup:",err)));}</script>
+</script><script type="module" src="admin-category-images.js?v=2"></script>
+<script type="module" src="admin-ads.js?v=3"></script>
+<script type="module" src="admin-display.js?v=8"></script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(err=>console.error("PWA setup:",err)));}</script>
 
 <script>
 /* Four dashboard tiles work as one exclusive accordion. */
@@ -1320,6 +1286,7 @@ document.querySelectorAll("#dashboard > details.admin-panel:not(.private-summary
 import {getApp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 import {getAuth,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 import {getFirestore,doc,getDoc,setDoc,deleteDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+import {processImage} from "./image-tools.js?v=1";
 const ADMIN_EMAIL="anktk250@gmail.com",auth=getAuth(getApp()),db=getFirestore(getApp());
 const $=id=>document.getElementById(id),card=$("moBrandBannerAdminCard"),panel=$("moBrandBannerPanel"),fileInput=$("moBrandBannerFile"),preview=$("moBrandBannerPreviewImg"),message=$("moBrandBannerMessage"),save=$("moBrandBannerSave"),remove=$("moBrandBannerDelete"),settingsRef=doc(db,"siteSettings","brandBanner");
 const DEFAULT_BANNER="wide_vibrant_commercial_banner_on_a_blue_dynamic_b(1)-1.png";
@@ -1340,14 +1307,7 @@ fileInput?.addEventListener("change",()=>{
  const u=URL.createObjectURL(selectedFile);preview.onload=()=>URL.revokeObjectURL(u);preview.src=u;
 });
 async function makeSmallBanner(file){
- const bitmap=await createImageBitmap(file),maxSide=1400,scale=Math.min(1,maxSide/Math.max(bitmap.width,bitmap.height));
- const canvas=document.createElement("canvas");canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));
- const ctx=canvas.getContext("2d");if(!ctx)throw new Error("تصویر تیار نہیں ہو سکی۔");
- ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();
- let quality=.82,dataUrl="";
- for(let i=0;i<8;i++){dataUrl=canvas.toDataURL("image/webp",quality);if(dataUrl.length<=650*1024)break;quality-=.06;}
- if(dataUrl.length>650*1024)throw new Error("تصویر بہت بڑی ہے؛ چھوٹی تصویر منتخب کریں۔");
- return dataUrl;
+ return processImage(file,{removeBackground:!!$("moBrandBannerRemoveBg")?.checked,maxDimension:Number($("moBrandBannerMax")?.value||1400),maxBytes:650*1024,quality:.82});
 }
 save?.addEventListener("click",async()=>{
  const user=auth.currentUser;
