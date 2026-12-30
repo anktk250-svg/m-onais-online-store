@@ -3,14 +3,14 @@ import {processImage} from "./image-tools.js?v=3";
 import {getAuth,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 import {getFirestore,collection,getDocsFromServer,addDoc,doc,updateDoc,deleteDoc,serverTimestamp,setDoc,getDocFromServer,deleteField} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 const app=getApp(),auth=getAuth(app),db=getFirestore(app),$=id=>document.getElementById(id),ADMIN="anktk250@gmail.com";
-let ads=[],editing=null;
+let ads=[],editing=null,imageSelectionVersion=0;
 const places={"top-offer":"آفر اشتہار","daily-choice":"آفر اشتہار (پرانا Daily Choice)","wide-banner":"عام اشتہار — اوپر بڑا بینر","flash-sale":"سیل بینر"};
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let processedAdImageData="",processingImage=false;
 async function compress(file,removeBackground=false,maxDimension=1100){
  return processImage(file,{removeBackground,maxDimension,maxBytes:225000,quality:.8});
 }
-function reset(){processedAdImageData="";processingImage=false;editing=null;$("moAdForm").reset();$("moAdImagePreview").style.display="none";$("moAdOverlayText").value="";$("moAdOverlaySubtext").value="";$("moAdOverlayColor").value="#ffffff";$("moAdOverlayFont").value="urdu";$("moAdOverlaySize").value="medium";$("moAdSave").textContent="اشتہار محفوظ کریں";$("moAdFormTitle").textContent="نیا اشتہار شامل کریں";setWideAdMode();}
+function reset(){imageSelectionVersion++;processedAdImageData="";processingImage=false;editing=null;$("moAdForm").reset();$("moAdImagePreview").style.display="none";$("moAdOverlayText").value="";$("moAdOverlaySubtext").value="";$("moAdOverlayColor").value="#ffffff";$("moAdOverlayFont").value="urdu";$("moAdOverlaySize").value="medium";$("moAdSave").textContent="اشتہار محفوظ کریں";$("moAdFormTitle").textContent="نیا اشتہار شامل کریں";setWideAdMode();}
 async function adImage(a){if(a.imageData||a.imageUrl)return a.imageData||a.imageUrl;try{const s=await getDocFromServer(doc(db,"advertisementImages",a.id));return s.exists()?String(s.data().imageData||""):"";}catch(e){console.warn("Advertisement image unavailable:",a.id,e);return "";}}
 function list(){const groups=[["moAdListOffer",["top-offer","daily-choice"],"ابھی کوئی آفر شامل نہیں کی گئی۔"],["moAdListWide",["wide-banner"],"ابھی کوئی بڑا اشتہار شامل نہیں کیا گیا۔"],["moAdListSale",["flash-sale"],"ابھی کوئی سیل بینر شامل نہیں کیا گیا۔"]];for(const [id,placements,empty] of groups){const h=$(id);if(!h)continue;const items=ads.filter(a=>placements.includes(a.placement));h.innerHTML=items.length?items.map(a=>'<article class="mo-admin-ad">'+('<img data-ad-thumb="'+esc(a.id)+'" src="'+esc(a.imageData||a.imageUrl||"")+'" alt="">')+'<div class="mo-admin-ad-copy"><b>'+esc(a.title)+'</b><small>'+esc(places[a.placement]||a.placement)+' · '+(a.active?"فعال":"بند")+'</small><small>ترتیب: '+Number(a.sortOrder||0)+'</small></div><div class="mo-admin-ad-actions"><button type="button" data-edit="'+esc(a.id)+'">ترمیم</button><button type="button" data-toggle="'+esc(a.id)+'">'+(a.active?"بند کریں":"فعال کریں")+'</button><button type="button" data-delete="'+esc(a.id)+'">مکمل حذف کریں</button></div></article>').join(""):'<p class="muted">'+empty+'</p>';h.querySelectorAll("[data-ad-thumb]").forEach(async im=>{const ad=items.find(x=>x.id===im.dataset.adThumb);if(ad&&!ad.imageData&&!ad.imageUrl){const data=await adImage(ad);if(data)im.src=data;else im.replaceWith(Object.assign(document.createElement("span"),{textContent:"🎁"}));}});h.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>edit(b.dataset.edit));h.querySelectorAll("[data-toggle]").forEach(b=>b.onclick=()=>toggle(b.dataset.toggle));h.querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>remove(b.dataset.delete));}}
 async function load(){try{const s=await getDocsFromServer(collection(db,"advertisements"));ads=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>Number(a.sortOrder||0)-Number(b.sortOrder||0));let migrated=0;for(const ad of ads){if(ad.imageData){await setDoc(doc(db,"advertisementImages",ad.id),{imageData:ad.imageData,updatedAt:serverTimestamp()});await updateDoc(doc(db,"advertisements",ad.id),{imageData:deleteField()});delete ad.imageData;migrated++;}}list();$("moAdMessage").textContent=migrated?"اشتہارات لوڈ ہوگئے؛ "+migrated+" پرانی تصاویر الگ محفوظ کر دی گئیں۔":"اشتہارات لوڈ ہوگئے۔";}catch(e){const msg="اشتہارات لوڈ نہیں ہوئے: "+(e.code||"")+" "+e.message+"۔ ایڈمن لاگ اِن اور Firestore Rules چیک کریں۔";for(const id of ["moAdListOffer","moAdListWide","moAdListSale"]){const h=$(id);if(h)h.textContent=msg;}$("moAdMessage").textContent=msg;}}
@@ -43,20 +43,26 @@ function setWideAdMode(){
 $("moAdPlacement").addEventListener("change",()=>{setWideAdMode();const f=$("moAdImage").files[0];if(f)handleAdImageSelection(f);});
 $("moAdTargetType").addEventListener("change",setTargetMode);
 async function handleAdImageSelection(file){
+ const version=++imageSelectionVersion,saveButton=$("moAdSave");
  processedAdImageData="";
- if(!file){$("moAdImagePreview").style.display="none";return;}
- if(!file.type.startsWith("image/")){$("moAdMessage").textContent="صرف تصویر منتخب کریں۔";$("moAdImage").value="";return;}
- const saveButton=$("moAdSave");processingImage=true;saveButton.disabled=true;
+ if(!file){processingImage=false;saveButton.disabled=false;$("moAdImagePreview").style.display="none";return;}
+ if(!file.type.startsWith("image/")){processingImage=false;saveButton.disabled=false;$("moAdMessage").textContent="صرف تصویر منتخب کریں۔";$("moAdImage").value="";return;}
+ processingImage=true;saveButton.disabled=true;
  $("moAdMessage").textContent="تصویر تیار ہو رہی ہے...";
  try{
-  processedAdImageData=await compress(file,$("moAdRemoveBg").checked,Number($("moAdImageMax").value||1100));
-  $("moAdImagePreviewImg").src=processedAdImageData;
+  const result=await compress(file,$("moAdRemoveBg").checked,Number($("moAdImageMax").value||1100));
+  if(version!==imageSelectionVersion)return;
+  processedAdImageData=result;
+  $("moAdImagePreviewImg").src=result;
   $("moAdImagePreview").style.display="block";
   $("moAdMessage").textContent="✓ تصویر تیار ہے؛ اصل تناسب اور شفاف بیک گراؤنڈ برقرار رکھا گیا ہے۔ اب اشتہار محفوظ کیا جا سکتا ہے۔";
  }catch(err){
+  if(version!==imageSelectionVersion)return;
   $("moAdImagePreview").style.display="none";
   $("moAdMessage").textContent="تصویر تیار نہیں ہو سکی: "+(err.message||"نامعلوم خرابی");
- }finally{processingImage=false;saveButton.disabled=false;}
+ }finally{
+  if(version===imageSelectionVersion){processingImage=false;saveButton.disabled=false;}
+ }
 }
 $("moAdImage").addEventListener("change",()=>handleAdImageSelection($("moAdImage").files[0]));
 $("moAdRemoveBg").addEventListener("change",()=>{const file=$("moAdImage").files[0];if(file)handleAdImageSelection(file);});
