@@ -1193,7 +1193,7 @@ const money=n=>"Rs. "+Number(n||0).toLocaleString("en-PK",{maximumFractionDigits
 function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 async function compressImage(file,removeBackground=false,maxDimension=1200){
  $("message").textContent=removeBackground?"AI بیک گراؤنڈ ہٹا رہا ہے...":"تصویر کا سائز تیار کیا جا رہا ہے...";
- return processImage(file,{removeBackground,maxDimension,maxBytes:650000,quality:.82});
+ return processImage(file,{removeBackground,maxDimension,maxBytes:220000,quality:.82});
 }
 window.login=async()=>{try{$("loginMessage").textContent="Signing in...";await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);$("loginMessage").textContent="";}catch(e){$("loginMessage").textContent=e.message;}};
 window.logout=()=>signOut(auth);
