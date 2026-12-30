@@ -45,7 +45,7 @@ function showTopOffer(){
  }
  offerIndex=((offerIndex%top.length)+top.length)%top.length;
  const a=top[offerIndex];
- rail.innerHTML='<button class="mo-offer-card mo-offer-image-only" type="button" data-ad-id="'+esc(a.id)+'"><img src="'+esc(img(a))+'" alt="'+esc(a.title||"Special offer")+'" loading="eager" decoding="async" fetchpriority="high" decoding="async"></button>';
+ rail.innerHTML='<button class="mo-offer-card mo-offer-image-only" type="button" data-ad-id="'+esc(a.id)+'"><img src="'+esc(img(a))+'" alt="'+esc(a.title||"Special offer")+'" loading="eager" decoding="async" fetchpriority="high"></button>';
  bindAdImages(rail);
  const button=rail.querySelector("[data-ad-id]");
  if(button)button.onclick=()=>target(a);
@@ -67,7 +67,6 @@ function showFlash(){
  flashBox.querySelector("button").onclick=()=>target(a);
 }
 function render(){
- const top=ads.filter(a=>["top-offer","daily-choice"].includes(a.placement));
  showTopOffer();
  const hero=ads.filter(a=>a.placement==="wide-banner"&&!!img(a));
  const track=$("adCarouselTrack"),dots=$("adDots");
