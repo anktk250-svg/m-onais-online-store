@@ -2766,6 +2766,79 @@ if(banner){onSnapshot(doc(db,"siteSettings","brandBanner"),snapshot=>{
 
 
 
+
+<style id="mo-view-all-responsive-product-grid">
+/* View All / All Products: compact responsive product cards. */
+#products:not([hidden]) #productGrid.products{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:8px!important;
+  overflow:visible!important;
+  padding:6px 8px 14px!important;
+  scroll-snap-type:none!important;
+}
+#products:not([hidden]) #productGrid>.product{
+  display:flex!important;
+  flex-direction:column!important;
+  flex:initial!important;
+  width:auto!important;
+  min-width:0!important;
+  max-width:none!important;
+  scroll-snap-align:none!important;
+}
+#products:not([hidden]) #productGrid .product-art{
+  height:clamp(88px,24vw,138px)!important;
+  min-height:0!important;
+}
+#products:not([hidden]) #productGrid .product-info{
+  padding:6px!important;
+  min-width:0!important;
+}
+#products:not([hidden]) #productGrid .product-info h3{
+  min-height:2.6em!important;
+  font-size:clamp(10px,2.6vw,13px)!important;
+  line-height:1.3!important;
+  overflow-wrap:anywhere!important;
+}
+#products:not([hidden]) #productGrid .product-description{
+  font-size:clamp(8px,1.9vw,10px)!important;
+}
+#products:not([hidden]) #productGrid .price{
+  font-size:clamp(11px,2.5vw,14px)!important;
+  margin:5px 0!important;
+}
+#products:not([hidden]) #productGrid .product-actions{
+  grid-template-columns:1fr!important;
+  gap:4px!important;
+}
+#products:not([hidden]) #productGrid .btn{
+  min-height:32px!important;
+  padding:6px 4px!important;
+  font-size:clamp(9px,2vw,11px)!important;
+}
+@media(min-width:600px){
+  #products:not([hidden]) #productGrid.products{
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;
+    gap:12px!important;
+    padding:10px 14px 18px!important;
+  }
+  #products:not([hidden]) #productGrid .product-art{height:clamp(130px,18vw,190px)!important}
+}
+@media(min-width:900px){
+  #products:not([hidden]) #productGrid.products{
+    grid-template-columns:repeat(5,minmax(0,1fr))!important;
+    gap:14px!important;
+    padding:12px 18px 20px!important;
+  }
+  #products:not([hidden]) #productGrid .product-art{height:180px!important}
+}
+@media(min-width:1200px){
+  #products:not([hidden]) #productGrid.products{
+    grid-template-columns:repeat(6,minmax(0,1fr))!important;
+  }
+}
+</style>
+
 </body>
 </html>
 
