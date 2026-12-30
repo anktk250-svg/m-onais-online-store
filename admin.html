@@ -1185,7 +1185,7 @@ body{zoom:1!important}
 import {initializeApp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 import {getFirestore,collection,getDocs,updateDoc,deleteDoc,doc,serverTimestamp,runTransaction,query,orderBy,limit,deleteField} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
-import {processImage} from "./image-tools.js?v=1";
+import {processImage} from "./image-tools.js?v=2";
 const firebaseConfig={apiKey:"AIzaSyBBKzsdOcR9PIod20CWfhoga1J7-26eCqo",authDomain:"m-onais-store.firebaseapp.com",projectId:"m-onais-store",storageBucket:"m-onais-store.firebasestorage.app",messagingSenderId:"836592239993",appId:"1:836592239993:web:eb760627bd319500d75ba8",measurementId:"G-4FG680H3YZ"};
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),ADMIN_EMAIL="anktk250@gmail.com";
 let editingId=null,productsCache=[],inventoryMap={};const $=id=>document.getElementById(id);
@@ -1241,9 +1241,9 @@ function editProduct(p){const v=inv(p);editingId=p.id;$("imageFile").value="";$(
 async function recordSale(id,raw){const qty=Number(raw);if(!Number.isInteger(qty)||qty<1){alert("فروخت کی درست مقدار درج کریں۔");return;}try{await runTransaction(db,async tx=>{const pr=doc(db,"products",id),ir=doc(db,"inventory",id),ps=await tx.get(pr),is=await tx.get(ir);if(!ps.exists()||!is.exists())throw new Error("اس پروڈکٹ کا نجی اسٹاک پہلے درج کریں۔");const p=ps.data(),v=is.data(),rem=Number(v.remainingQuantity||0);if(qty>rem)throw new Error("اتنا اسٹاک موجود نہیں۔ باقی مقدار: "+rem);const price=Number(p.price||0),saleRef=doc(collection(db,"sales"));tx.update(ir,{soldQuantity:Number(v.soldQuantity||0)+qty,remainingQuantity:rem-qty,updatedAt:serverTimestamp()});tx.set(saleRef,{productId:id,productName:p.name||"",quantity:qty,unitPrice:price,total:qty*price,createdAt:serverTimestamp()});});await refreshAll();}catch(e){alert("فروخت درج نہیں ہوئی: "+e.message);}}
 async function removeProduct(id){if(!confirm("پروڈکٹ اور اس کا نجی اسٹاک حذف کریں؟ فروخت کا پرانا ریکارڈ برقرار رہے گا۔"))return;try{await deleteDoc(doc(db,"products",id));await deleteDoc(doc(db,"inventory",id));await refreshAll();}catch(e){alert("حذف نہیں ہوا: "+e.message);}}
 window.resetForm=()=>{editingId=null;$("productForm").reset();$("imageFile").value="";$("icon").value="📦";$("formTitle").textContent="نیا سامان شامل کریں";$("quantityLabel").textContent="ابتدائی مقدار";$("saveButton").textContent="سامان محفوظ کریں";};
-</script><script type="module" src="admin-category-images.js?v=2"></script>
-<script type="module" src="admin-ads.js?v=3"></script>
-<script type="module" src="admin-display.js?v=8"></script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(err=>console.error("PWA setup:",err)));}</script>
+</script><script type="module" src="admin-category-images.js?v=3"></script>
+<script type="module" src="admin-ads.js?v=4"></script>
+<script type="module" src="admin-display.js?v=9"></script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(err=>console.error("PWA setup:",err)));}</script>
 
 <script>
 /* Four dashboard tiles work as one exclusive accordion. */
