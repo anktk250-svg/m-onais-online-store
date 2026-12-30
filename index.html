@@ -2304,6 +2304,8 @@ function renderCategories(){
  });
 }
 
+loadCategoryImages();
+
 function renderProducts(){
  const q=document.getElementById("searchInput").value.trim().toLowerCase();
  const shown=products.filter(p=>
