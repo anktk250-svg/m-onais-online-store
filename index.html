@@ -3018,6 +3018,71 @@ if(banner){onSnapshot(doc(db,"siteSettings","brandBanner"),snapshot=>{
 /* Flowing rainbow colors on upper LED headline only */
 @keyframes moLedRainbowFlow{0%{background-position:0% 50%}100%{background-position:100% 50%}}
 .mo-market-ribbon #moLedDisplay #moLedHeadline.mo-led-rainbow-flow{-webkit-background-size:200% 100%!important;background-size:200% 100%!important;animation:moLedRainbowFlow 4s linear infinite!important;-webkit-animation:moLedRainbowFlow 4s linear infinite!important}
+
+/* Canonical general-ad frame: source image dimensions never control the frame. */
+#adCarousel{
+ position:relative!important;
+ display:block!important;
+ width:100%!important;
+ height:clamp(200px,56vw,420px)!important;
+ min-height:0!important;
+ max-height:420px!important;
+ aspect-ratio:auto!important;
+ margin:0!important;
+ padding:0!important;
+ overflow:hidden!important;
+}
+#adCarouselTrack{
+ position:absolute!important;
+ inset:0!important;
+ display:block!important;
+ width:100%!important;
+ height:100%!important;
+ min-height:0!important;
+ max-height:100%!important;
+ margin:0!important;
+ padding:0!important;
+}
+#adCarousel .ad-slide,
+#adCarousel .ad-slide.is-active{
+ position:absolute!important;
+ inset:0!important;
+ display:none!important;
+ width:100%!important;
+ height:100%!important;
+ min-height:0!important;
+ max-height:100%!important;
+ margin:0!important;
+ padding:0!important;
+}
+#adCarousel .ad-slide.is-active{display:block!important}
+#adCarousel .ad-slide-image{
+ position:relative!important;
+ display:flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ width:100%!important;
+ height:100%!important;
+ min-height:0!important;
+ max-height:100%!important;
+ margin:0!important;
+ padding:0!important;
+ overflow:hidden!important;
+ background:#fff!important;
+}
+#adCarousel .ad-slide-image img{
+ display:block!important;
+ width:100%!important;
+ height:100%!important;
+ min-width:0!important;
+ min-height:0!important;
+ max-width:100%!important;
+ max-height:100%!important;
+ margin:0!important;
+ padding:4px!important;
+ object-fit:contain!important;
+ object-position:center!important;
+}
 </style>
 </body>
 </html>
