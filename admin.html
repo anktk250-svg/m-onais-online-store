@@ -1098,6 +1098,46 @@ body{zoom:1!important}
  margin:12px 0 10px!important;
 }
 
+
+/* 2026-12-30 targeted overlap correction: category-image manager and private
+   summary must remain in normal document flow, including while expanded. */
+@media(max-width:700px){
+ #dashboard{
+  display:flex!important;flex-direction:column!important;
+  align-items:stretch!important;justify-content:flex-start!important;
+  height:auto!important;min-height:0!important;max-height:none!important;
+  overflow:visible!important;gap:10px!important;
+ }
+ #dashboard>#categoryImageAdminCard,
+ #dashboard>details.private-summary,
+ #dashboard>details.product-entry,
+ #dashboard>details.inventory-panel,
+ #dashboard>details.sales-panel,
+ #dashboard>#moAdsAdminCard,
+ #dashboard>details.brand-banner-panel{
+  position:static!important;inset:auto!important;float:none!important;
+  transform:none!important;grid-area:auto!important;
+  display:block!important;flex:0 0 auto!important;
+  width:100%!important;height:auto!important;
+  min-height:0!important;max-height:none!important;
+  overflow:visible!important;contain:none!important;
+  margin:0 0 10px!important;
+ }
+ #dashboard>#categoryImageAdminCard[open],
+ #dashboard>details.private-summary[open],
+ #dashboard>details.product-entry[open],
+ #dashboard>details.inventory-panel[open],
+ #dashboard>details.sales-panel[open]{
+  position:static!important;height:auto!important;
+  min-height:0!important;max-height:none!important;
+  overflow:visible!important;
+ }
+ #dashboard>#categoryImageAdminCard>summary,
+ #dashboard>details.private-summary>summary{
+  position:static!important;top:auto!important;bottom:auto!important;
+ }
+}
+
 </style></head><body>
 <header><h2>M.Onais Admin Panel</h2><p>Online Autos & Mega Mart · Private Shop Management</p></header>
 <div class="container"><div class="card" id="loginBox"><h3>Admin Login</h3><input id="email" type="email" placeholder="Admin Email" autocomplete="username"><input id="password" type="password" placeholder="Password" autocomplete="current-password"><button onclick="login()">Login</button><p id="loginMessage"></p></div>
