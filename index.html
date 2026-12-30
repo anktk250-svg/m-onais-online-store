@@ -2501,7 +2501,7 @@ function rotateSearchHint(){
 }
 setInterval(rotateSearchHint,2200);
 
-document.getElementById("viewAllButton").addEventListener("click",toggleViewAllProducts);
+document.getElementById("viewAllButton").addEventListener("click",()=>{window.location.href="./all-products.html";});
 document.getElementById("moCollectAll")?.addEventListener("click",toggleViewAllProducts);
 
 document.querySelectorAll(".navinner a[data-cat]").forEach(link=>{
