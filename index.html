@@ -3061,22 +3061,34 @@ if(banner){onSnapshot(doc(db,"siteSettings","brandBanner"),snapshot=>{
 }
 
 
-/* Correct target from the user's red-marked screenshot:
-   remove the blank space ABOVE the five bottom navigation buttons only. */
+/* Correct the mobile bottom navigation height so product prices remain visible.
+   Override the older 90px center/button sizing and the oversized page reserve. */
 @media(max-width:700px){
+  body{padding-bottom:66px!important}
   .mo-bottom-nav{
     min-height:0!important;
-    height:auto!important;
-    padding-top:0!important;
-    padding-bottom:calc(2px + env(safe-area-inset-bottom))!important;
+    height:60px!important;
+    padding:2px 4px calc(2px + env(safe-area-inset-bottom))!important;
     align-items:center!important;
+    overflow:visible!important;
   }
   .mo-bottom-nav > button{
+    position:relative!important;
     top:0!important;
-    min-height:90px!important;
-    height:90px!important;
-    padding-top:0!important;
-    padding-bottom:0!important;
+    min-height:56px!important;
+    height:56px!important;
+    padding:0!important;
+  }
+  .mo-bottom-nav > button:nth-child(3){
+    min-height:56px!important;
+    height:56px!important;
+  }
+  .mo-bottom-nav > button:nth-child(3) .brand-center{
+    flex:0 0 50px!important;
+    width:50px!important;height:50px!important;
+    min-width:50px!important;min-height:50px!important;
+    max-width:50px!important;max-height:50px!important;
+    border-radius:15px!important;font-size:22px!important;
   }
 }
 </style>
