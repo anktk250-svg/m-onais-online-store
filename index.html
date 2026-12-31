@@ -3069,7 +3069,7 @@ if(banner){onSnapshot(doc(db,"siteSettings","brandBanner"),snapshot=>{
     bottom:7px!important;
     min-height:0!important;
     height:60px!important;
-    padding:1px 4px calc(4px + env(safe-area-inset-bottom))!important;
+    padding:1px 4px calc(5px + env(safe-area-inset-bottom))!important;
     background:#f36b0b!important;
     align-items:center!important;
     overflow:visible!important;
@@ -3084,13 +3084,14 @@ if(banner){onSnapshot(doc(db,"siteSettings","brandBanner"),snapshot=>{
   .mo-bottom-nav > button:nth-child(3){
     min-height:56px!important;
     height:56px!important;
+    top:-1px!important;
   }
   .mo-bottom-nav > button:nth-child(3) .brand-center{
     flex:0 0 50px!important;
     width:50px!important;height:50px!important;
     min-width:50px!important;min-height:50px!important;
     max-width:50px!important;max-height:50px!important;
-    border-radius:15px!important;font-size:22px!important;
+    border-radius:15px!important;font-size:24px!important;
   }
 }
 </style>
