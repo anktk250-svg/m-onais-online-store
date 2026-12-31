@@ -3059,6 +3059,26 @@ if(banner){onSnapshot(doc(db,"siteSettings","brandBanner"),snapshot=>{
   height:58px!important;
   padding:0!important;
 }
+
+
+/* Correct target from the user's red-marked screenshot:
+   remove the blank space ABOVE the five bottom navigation buttons only. */
+@media(max-width:700px){
+  .mo-bottom-nav{
+    min-height:0!important;
+    height:auto!important;
+    padding-top:0!important;
+    padding-bottom:calc(2px + env(safe-area-inset-bottom))!important;
+    align-items:center!important;
+  }
+  .mo-bottom-nav > button{
+    top:0!important;
+    min-height:90px!important;
+    height:90px!important;
+    padding-top:0!important;
+    padding-bottom:0!important;
+  }
+}
 </style>
 </body>
 </html>
