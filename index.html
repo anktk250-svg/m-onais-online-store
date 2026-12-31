@@ -3046,6 +3046,19 @@ if(banner){onSnapshot(doc(db,"siteSettings","brandBanner"),snapshot=>{
   padding-bottom:3px!important;
   margin-bottom:4px!important;
 }
+
+
+/* User-requested: reduce only the bottom five-button navigation strip height. */
+.mo-bottom-nav{
+  min-height:0!important;
+  height:auto!important;
+  padding:2px 4px calc(2px + env(safe-area-inset-bottom))!important;
+}
+.mo-bottom-nav button{
+  min-height:58px!important;
+  height:58px!important;
+  padding:0!important;
+}
 </style>
 </body>
 </html>
