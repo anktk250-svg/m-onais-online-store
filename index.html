@@ -3064,11 +3064,11 @@ if(banner){onSnapshot(doc(db,"siteSettings","brandBanner"),snapshot=>{
 /* Correct the mobile bottom navigation height so product prices remain visible.
    Override the older 90px center/button sizing and the oversized page reserve. */
 @media(max-width:700px){
-  body{padding-bottom:66px!important}
+  body{padding-bottom:70px!important}
   .mo-bottom-nav{
     bottom:0!important;
     min-height:0!important;
-    height:62px!important;
+    height:66px!important;
     padding:1px 4px calc(5px + env(safe-area-inset-bottom))!important;
     background:#f36b0b!important;
     align-items:center!important;
@@ -3077,13 +3077,13 @@ if(banner){onSnapshot(doc(db,"siteSettings","brandBanner"),snapshot=>{
   .mo-bottom-nav > button{
     position:relative!important;
     top:0!important;
-    min-height:56px!important;
-    height:56px!important;
+    min-height:60px!important;
+    height:60px!important;
     padding:0!important;
   }
   .mo-bottom-nav > button:nth-child(3){
-    min-height:56px!important;
-    height:56px!important;
+    min-height:60px!important;
+    height:60px!important;
     top:-1px!important;
   }
   .mo-bottom-nav > button:nth-child(3) .brand-center{
