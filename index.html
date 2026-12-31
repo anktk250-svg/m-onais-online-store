@@ -3094,6 +3094,48 @@ if(banner){onSnapshot(doc(db,"siteSettings","brandBanner"),snapshot=>{
     border-radius:15px!important;font-size:24px!important;
   }
 }
+
+/* 2026-12-31: match the two supplied reference screenshots.
+   Scoped only to the general ad, its overlaid search field, and bottom nav strip. */
+@media(max-width:700px){
+  /* General advertisement: keep a consistent, full-width frame and complete image. */
+  #adCarousel{
+    height:clamp(194px,54vw,420px)!important;
+    min-height:0!important;
+    max-height:420px!important;
+  }
+
+  /* Search overlay: reduce its overall height while keeping its current placement and width. */
+  .search{
+    top:calc(env(safe-area-inset-top, 0px) + 10px)!important;
+    left:7.5%!important;
+    width:85%!important;
+    padding:2px!important;
+  }
+  .search input,
+  .search-submit,
+  .camera-search-icon{
+    height:30px!important;
+    min-height:30px!important;
+    line-height:30px!important;
+  }
+  .search input{font-size:13px!important;padding:0 9px!important}
+  .search-submit{font-size:13px!important;padding:0 11px!important}
+
+  /* Raise the bottom strip's upper edge by 2px; keep the five buttons' size and alignment. */
+  body{padding-bottom:72px!important}
+  .mo-bottom-nav{
+    height:68px!important;
+    min-height:68px!important;
+    padding:1px 4px calc(5px + env(safe-area-inset-bottom))!important;
+  }
+  .mo-bottom-nav > button{
+    height:60px!important;
+    min-height:60px!important;
+    top:0!important;
+  }
+  .mo-bottom-nav > button:nth-child(3){top:-1px!important}
+}
 </style>
 </body>
 </html>
