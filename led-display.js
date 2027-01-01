@@ -30,9 +30,10 @@ if(screen){
   headline.style.setProperty("color",c1,"important");
   headline.style.setProperty("-webkit-text-fill-color",c1,"important");
   if(mode==="double"||mode==="rainbow"){
-   const gradient=mode==="double"?`linear-gradient(90deg,${c1},${c2})`:"linear-gradient(90deg,#ff0000,#ff8000,#ffff00,#008000,#0000ff,#800080,#ff69b4,#d4af37,#ff0000)";
-   headline.classList.add("mo-led-two-colors");if(mode==="rainbow")headline.classList.add("mo-led-rainbow-flow");
-   headline.style.setProperty("background-image",gradient,"important");headline.style.setProperty("background-size",mode==="rainbow"?"300% 100%":"100% 100%","important");
+   const gradient=mode==="double"?`linear-gradient(90deg,${c1},${c2})`:"linear-gradient(90deg,#ff1744 0%,#ff9100 14%,#ffea00 28%,#00e676 42%,#00b0ff 57%,#304ffe 71%,#8e24aa 85%,#ff1744 100%)";
+   headline.classList.add("mo-led-two-colors");
+   headline.style.setProperty("background-image",gradient,"important");headline.style.setProperty("background-size","100% 100%","important");
+   headline.style.setProperty("background-repeat","no-repeat","important");headline.style.setProperty("background-position","center","important");
    headline.style.setProperty("background-clip","text","important");headline.style.setProperty("-webkit-background-clip","text","important");
    headline.style.setProperty("color","transparent","important");headline.style.setProperty("-webkit-text-fill-color","transparent","important");
   }
