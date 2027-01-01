@@ -33,9 +33,12 @@ function preview(){
  const urduFonts={nastaliq:'"Noto Nastaliq Urdu","Noto Naskh Arabic",serif',naskh:'"Noto Naskh Arabic",Tahoma,serif'};
  const englishFonts={arial:"Arial,sans-serif",georgia:"Georgia,serif",verdana:"Verdana,sans-serif",serif:"serif"};
  const legacyFonts={urdu:urduFonts.nastaliq,naskh:urduFonts.naskh,english:englishFonts.arial,serif:englishFonts.georgia};
- t.style.fontFamily=isUrdu?(urduFonts[value("moLedUrduFont","nastaliq")]||legacyFonts[value("moLedFont","urdu")]||urduFonts.nastaliq):(englishFonts[value("moLedEnglishFont","arial")]||legacyFonts[value("moLedFont","english")]||englishFonts.arial);
- t.style.direction=isUrdu?"rtl":"ltr";t.style.textAlign=isUrdu?"right":"left";
- st.style.direction=/[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/.test(st.textContent||"")?"rtl":"ltr";
+ const applyPreviewLanguage=el=>{
+  const urdu=/[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/.test(el.textContent||"");
+  el.style.fontFamily=urdu?(urduFonts[value("moLedUrduFont","nastaliq")]||legacyFonts[value("moLedFont","urdu")]||urduFonts.nastaliq):(englishFonts[value("moLedEnglishFont","arial")]||legacyFonts[value("moLedFont","english")]||englishFonts.arial);
+  el.style.direction=urdu?"rtl":"ltr";el.style.textAlign=urdu?"right":"left";
+ };
+ applyPreviewLanguage(t);applyPreviewLanguage(st);
  const sizes={small:"10px",medium:"13px",large:"16px"};
  t.style.fontSize=sizes[value("moLedSize","medium")]||sizes.medium;
  st.style.fontSize=sizes[value("moLedSubtextSize","medium")]||sizes.medium;
@@ -48,7 +51,7 @@ function preview(){
 }
 function bindPalette(selectId,colorId){const s=$(selectId),c=$(colorId);s?.addEventListener("change",()=>{if(s.value&&c)c.value=s.value;preview();});}
 [["moLedTextPreset","moLedTextColor"],["moLedTextPreset2","moLedTextColor2"],["moLedSubtextPreset","moLedSubtextColor"],["moLedBgPreset","moLedBgColor"]].forEach(x=>bindPalette(...x));
-["moLedText","moLedSubtext","moLedSubtextColor","moLedTextColor","moLedTextColor2","moLedTextColorMode","moLedBgColor","moLedFont","moLedSize","moLedSubtextSize","moLedEffect"].forEach(id=>{const el=$(id);el?.addEventListener("input",preview);el?.addEventListener("change",preview);});
+["moLedText","moLedSubtext","moLedSubtextColor","moLedTextColor","moLedTextColor2","moLedTextColorMode","moLedBgColor","moLedFont","moLedUrduFont","moLedEnglishFont","moLedUrduDirection","moLedEnglishDirection","moLedSize","moLedSubtextSize","moLedEffect"].forEach(id=>{const el=$(id);el?.addEventListener("input",preview);el?.addEventListener("change",preview);});
 
 function loadForm(d){
  setValue("moLedText",d.text||"");setValue("moLedSubtext",d.subtext||"");
