@@ -34,7 +34,7 @@ if(screen){
    const gradient=mode==="double"?`linear-gradient(90deg,${c1},${c2})`:rainbow;
    line.classList.add("mo-led-two-colors");
    line.style.setProperty("background-image",gradient,"important");line.style.setProperty("background-size",mode==="rainbow"?"200% 100%":"100% 100%","important");
-   line.style.setProperty("background-repeat","no-repeat","important");line.style.setProperty("background-position","0% 50%","important");
+   line.style.setProperty("background-repeat","no-repeat","important");line.style.setProperty("background-position","0% 50%");
    line.style.setProperty("background-clip","text","important");line.style.setProperty("-webkit-background-clip","text","important");
    line.style.setProperty("color","transparent","important");line.style.setProperty("-webkit-text-fill-color","transparent","important");
    if(mode==="rainbow"&&typeof line.animate==="function"){
