@@ -4,6 +4,9 @@ const db=getFirestore(getApp()),screen=document.getElementById("moLedDisplay");
 if(screen){
  const headline=document.getElementById("moLedHeadline"),subline=document.getElementById("moLedSubline"),ads=document.getElementById("moLedAds");
  let timer=null,dataNow={},motionAnimations=[];
+ const rainbowStyle=document.createElement("style");
+ rainbowStyle.textContent="@keyframes moLedRainbowFlow{from{background-position:0% 50%}to{background-position:100% 50%}}#moLedDisplay .mo-led-rainbow-flow{background-size:300% 100%!important;background-repeat:repeat!important;background-position:0% 50%!important;background-clip:text!important;-webkit-background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;animation:moLedRainbowFlow 4.8s linear infinite!important}";
+ document.head.appendChild(rainbowStyle);
  const inlineImageStyle=document.createElement("style");
  inlineImageStyle.textContent=`#moLedDisplay .mo-led-copy{width:100%;padding:0 27px;box-sizing:border-box;align-items:flex-start!important}#moLedDisplay .mo-led-inline-image{position:absolute!important;top:50%!important;display:block!important;object-fit:contain!important;margin:0!important;padding:0!important;border:0!important;border-radius:3px!important;background:transparent!important;box-shadow:none!important;z-index:5!important;transform:translate(-50%,-50%)!important;pointer-events:none!important}#moLedDisplay .mo-led-inline-image.left{left:12px!important}#moLedDisplay .mo-led-inline-image.center{left:50%!important}#moLedDisplay .mo-led-inline-image.right{left:calc(100% - 12px)!important}`;
  document.head.appendChild(inlineImageStyle);
@@ -27,19 +30,23 @@ if(screen){
   line.style.setProperty("background-image","none","important");
   line.style.setProperty("background-clip","border-box","important");
   line.style.setProperty("-webkit-background-clip","border-box","important");
+  line.style.setProperty("background-size","auto","important");
+  line.style.setProperty("animation","none","important");
   line.style.setProperty("color",c1,"important");
   line.style.setProperty("-webkit-text-fill-color",c1,"important");
   if(mode==="double"||mode==="rainbow"){
    const rainbow="linear-gradient(90deg,#ff1744 0%,#ff9100 7.14%,#ffea00 14.28%,#00e676 21.42%,#00b0ff 28.56%,#304ffe 35.7%,#8e24aa 42.84%,#ff1744 50%,#ff9100 57.14%,#ffea00 64.28%,#00e676 71.42%,#00b0ff 78.56%,#304ffe 85.7%,#8e24aa 92.84%,#ff1744 100%)";
    const gradient=mode==="double"?`linear-gradient(90deg,${c1},${c2})`:rainbow;
-   line.classList.add("mo-led-two-colors");
-   line.style.setProperty("background-image",gradient,"important");line.style.setProperty("background-size",mode==="rainbow"?"200% 100%":"100% 100%","important");
-   line.style.setProperty("background-repeat","no-repeat","important");line.style.setProperty("background-position","0% 50%");
-   line.style.setProperty("background-clip","text","important");line.style.setProperty("-webkit-background-clip","text","important");
-   line.style.setProperty("color","transparent","important");line.style.setProperty("-webkit-text-fill-color","transparent","important");
-   if(mode==="rainbow"&&typeof line.animate==="function"){
-    motionAnimations.push(line.animate([{backgroundPosition:"0% 50%"},{backgroundPosition:"100% 50%"}],{duration:4800,iterations:Infinity,easing:"linear"}));
-   }
+   line.style.setProperty("background-image",gradient,"important");
+   line.style.setProperty("background-size",mode==="rainbow"?"300% 100%":"100% 100%","important");
+   line.style.setProperty("background-repeat","no-repeat","important");
+   line.style.setProperty("background-position","0% 50%","important");
+   line.style.setProperty("background-clip","text","important");
+   line.style.setProperty("-webkit-background-clip","text","important");
+   line.style.setProperty("color","transparent","important");
+   line.style.setProperty("-webkit-text-fill-color","transparent","important");
+   if(mode==="rainbow")line.classList.add("mo-led-rainbow-flow");
+   else line.classList.add("mo-led-two-colors");
   }
  }
  function render(data){
