@@ -112,10 +112,10 @@ async function loadActiveAds(){
   render();
   clearInterval(offerTimer);clearInterval(wideTimer);clearInterval(flashTimer);
   const top=topOfferImages();
-  if(top.length>1)offerTimer=setInterval(()=>{offerIndex=(offerIndex+1)%top.length;showTopOffer();},4000);
-  if(ads.filter(a=>a.placement==="wide-banner"&&!!img(a)).length>1)wideTimer=setInterval(()=>showWide(wideIndex+1),4500);
+  if(top.length>1)offerTimer=setInterval(()=>{if(document.hidden)return;offerIndex=(offerIndex+1)%top.length;showTopOffer();},4000);
+  if(ads.filter(a=>a.placement==="wide-banner"&&!!img(a)).length>1)wideTimer=setInterval(()=>{if(!document.hidden)showWide(wideIndex+1);},4500);
   const flashAds=ads.filter(a=>a.placement==="flash-sale"&&!!img(a));
-  if(flashAds.length>1)flashTimer=setInterval(()=>{flashIndex=(flashIndex+1)%flashAds.length;showFlash();},5000);
+  if(flashAds.length>1)flashTimer=setInterval(()=>{if(document.hidden)return;flashIndex=(flashIndex+1)%flashAds.length;showFlash();},5000);
  }catch(e){
   console.error("M.Onais advertisement loading failed:",e);
   const flashBox=document.querySelector('[data-ad-slot="flash-sale"]');
