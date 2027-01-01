@@ -73,7 +73,7 @@ if(screen){
   headline.style.removeProperty("text-shadow");
   headline.style.removeProperty("-webkit-text-stroke-width");
   if(headlineMode==="rainbow"){
-   headline.style.setProperty("text-shadow","0 0 2px rgba(255,255,255,.18)","important");
+   headline.style.setProperty("text-shadow","none","important");
    headline.style.setProperty("-webkit-text-stroke-width","0px","important");
   }
   const isUrduLine=line=>/[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/.test(line.textContent||"");
