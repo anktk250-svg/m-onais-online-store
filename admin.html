@@ -1216,15 +1216,15 @@ body{zoom:1!important}
 import {initializeApp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 import {getFirestore,collection,getDocsFromServer,updateDoc,deleteDoc,doc,serverTimestamp,runTransaction,query,orderBy,limit,deleteField} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
-import {processImage} from "./image-tools.js?v=3";
+import {processResponsiveImages} from "./image-tools.js?v=4";
 const firebaseConfig={apiKey:"AIzaSyBBKzsdOcR9PIod20CWfhoga1J7-26eCqo",authDomain:"m-onais-store.firebaseapp.com",projectId:"m-onais-store",storageBucket:"m-onais-store.firebasestorage.app",messagingSenderId:"836592239993",appId:"1:836592239993:web:eb760627bd319500d75ba8",measurementId:"G-4FG680H3YZ"};
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),ADMIN_EMAIL="anktk250@gmail.com";
 let editingId=null,productsCache=[],inventoryMap={};const $=id=>document.getElementById(id);
 const money=n=>"Rs. "+Number(n||0).toLocaleString("en-PK",{maximumFractionDigits:2});
 function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 async function compressImage(file,removeBackground=false,maxDimension=1200){
- $("message").textContent=removeBackground?"AI بیک گراؤنڈ ہٹا رہا ہے...":"تصویر کا سائز تیار کیا جا رہا ہے...";
- return processImage(file,{removeBackground,maxDimension,maxBytes:220000,quality:.82});
+ $("message").textContent=removeBackground?"AI بیک گراؤنڈ ہٹا رہا ہے...":"موبائل، ٹیبلٹ اور کمپیوٹر کے لیے تصاویر تیار ہو رہی ہیں...";
+ return processResponsiveImages(file,{removeBackground,slot:"product",maxDimension,quality:.82});
 }
 window.login=async()=>{try{$("loginMessage").textContent="Signing in...";await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);$("loginMessage").textContent="";}catch(e){$("loginMessage").textContent=e.message;}};
 window.logout=()=>signOut(auth);
@@ -1244,20 +1244,26 @@ $("productForm").addEventListener("submit",async e=>{
  try{
   let pid=editingId;
   if(!pid)pid=doc(collection(db,"products")).id;
-  let imageUrl=$("imageUrl").value.trim();
-  if(file){imageUrl=await compressImage(file,$("removeProductBg").checked,Number($("productImageMax").value||1200));}
+  let imageUrl=$("imageUrl").value.trim(),responsiveVariants=null;
+  if(file){responsiveVariants=await compressImage(file,$("removeProductBg").checked,Number($("productImageMax").value||1200));imageUrl=responsiveVariants.mobile;}
+  const oldProduct=editingId?productsCache.find(p=>p.id===editingId):null;
+  const imageChangedWithoutUpload=!file&&!!editingId&&imageUrl!==String(oldProduct?.imageUrl||"");
   const publicData={name:$("productName").value.trim(),category:$("category").value,price:sell,icon:$("icon").value.trim()||"📦",imageUrl,description:$("description").value.trim(),adColor:$("adColor").value||"navy",updatedAt:serverTimestamp()};
   const oldInv=editingId?inv(productsCache.find(p=>p.id===editingId)):null;
   const sold=oldInv?Number(oldInv.soldQuantity||0):0;
   const privateData={purchasePrice:purchase,quantity:qty+sold,soldQuantity:sold,remainingQuantity:qty,updatedAt:serverTimestamp()};
   if(editingId){
    await runTransaction(db,async tx=>{tx.update(doc(db,"products",pid),publicData);tx.set(doc(db,"inventory",pid),privateData,{merge:true});});
-   $("message").textContent="پروڈکٹ، تصویر اور نجی اسٹاک اپ ڈیٹ ہوگئے۔";
   }else{
    const productRef=doc(db,"products",pid);
    await runTransaction(db,async tx=>{tx.set(productRef,{...publicData,createdAt:serverTimestamp()});tx.set(doc(db,"inventory",pid),{...privateData,createdAt:serverTimestamp()});});
-   $("message").textContent="پروڈکٹ، تصویر اور نجی اسٹاک محفوظ ہوگئے۔";
   }
+  if(responsiveVariants){
+   await Promise.all(["tablet","desktop"].map(name=>setDoc(doc(db,"productImages",pid,"variants",name),{imageUrl:responsiveVariants[name],updatedAt:serverTimestamp()})));
+  }else if(imageChangedWithoutUpload){
+   await Promise.all(["tablet","desktop"].map(name=>deleteDoc(doc(db,"productImages",pid,"variants",name))));
+  }
+  $("message").textContent="پروڈکٹ، تینوں سائز کی تصاویر اور نجی اسٹاک محفوظ ہوگئے۔";
   resetForm();await refreshAll();
  }catch(err){$("message").textContent="محفوظ نہیں ہو سکا: "+err.message;}
  finally{$("saveButton").disabled=false;}
@@ -1270,7 +1276,7 @@ $("imageFile").addEventListener("change",()=>{
 });
 function editProduct(p){const v=inv(p);editingId=p.id;$("imageFile").value="";$("productName").value=p.name||"";$("category").value=p.category||"";$("purchasePrice").value=v.purchasePrice??"";$("price").value=p.price??"";$("quantity").value=Number(v.remainingQuantity||0);$("quantityLabel").textContent="باقی موجود مقدار";$("icon").value=p.icon||"📦";$("imageUrl").value=p.imageUrl||"";$("description").value=p.description||"";$("adColor").value=p.adColor||"navy";const preview=$("imagePreview"),previewImg=$("imagePreviewImg");if(p.imageUrl){previewImg.src=p.imageUrl;preview.style.display="block";}else{previewImg.removeAttribute("src");preview.style.display="none";}$("formTitle").textContent="سامان میں ترمیم";$("saveButton").textContent="تبدیلی محفوظ کریں";window.scrollTo({top:0,behavior:"smooth"});}
 async function recordSale(id,raw){const qty=Number(raw);if(!Number.isInteger(qty)||qty<1){alert("فروخت کی درست مقدار درج کریں۔");return;}try{await runTransaction(db,async tx=>{const pr=doc(db,"products",id),ir=doc(db,"inventory",id),ps=await tx.get(pr),is=await tx.get(ir);if(!ps.exists()||!is.exists())throw new Error("اس پروڈکٹ کا نجی اسٹاک پہلے درج کریں۔");const p=ps.data(),v=is.data(),rem=Number(v.remainingQuantity||0);if(qty>rem)throw new Error("اتنا اسٹاک موجود نہیں۔ باقی مقدار: "+rem);const price=Number(p.price||0),saleRef=doc(collection(db,"sales"));tx.update(ir,{soldQuantity:Number(v.soldQuantity||0)+qty,remainingQuantity:rem-qty,updatedAt:serverTimestamp()});tx.set(saleRef,{productId:id,productName:p.name||"",quantity:qty,unitPrice:price,total:qty*price,createdAt:serverTimestamp()});});await refreshAll();}catch(e){alert("فروخت درج نہیں ہوئی: "+e.message);}}
-async function removeProduct(id){if(!confirm("پروڈکٹ اور اس کا نجی اسٹاک حذف کریں؟ فروخت کا پرانا ریکارڈ برقرار رہے گا۔"))return;try{await deleteDoc(doc(db,"products",id));await deleteDoc(doc(db,"inventory",id));await refreshAll();}catch(e){alert("حذف نہیں ہوا: "+e.message);}}
+async function removeProduct(id){if(!confirm("پروڈکٹ اور اس کا نجی اسٹاک حذف کریں؟ فروخت کا پرانا ریکارڈ برقرار رہے گا۔"))return;try{await deleteDoc(doc(db,"products",id));await deleteDoc(doc(db,"inventory",id));await Promise.all(["tablet","desktop"].map(name=>deleteDoc(doc(db,"productImages",id,"variants",name))));await refreshAll();}catch(e){alert("حذف نہیں ہوا: "+e.message);}}
 window.resetForm=()=>{editingId=null;$("productForm").reset();$("imageFile").value="";$("imagePreviewImg").removeAttribute("src");$("imagePreview").style.display="none";$("icon").value="📦";$("formTitle").textContent="نیا سامان شامل کریں";$("quantityLabel").textContent="ابتدائی مقدار";$("saveButton").textContent="سامان محفوظ کریں";};
 </script><script type="module" src="admin-category-images.js?v=4"></script>
 <script type="module" src="admin-ads.js?v=6"></script>
