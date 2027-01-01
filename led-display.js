@@ -5,7 +5,7 @@ if(screen){
  const headline=document.getElementById("moLedHeadline"),subline=document.getElementById("moLedSubline"),ads=document.getElementById("moLedAds");
  let timer=null,dataNow={},motionAnimations=[];
  const rainbowStyle=document.createElement("style");
- rainbowStyle.textContent="@keyframes moLedRainbowFlow{from{background-position:0% 50%}to{background-position:100% 50%}}#moLedDisplay .mo-led-rainbow-flow{background-size:300% 100%!important;background-repeat:repeat!important;background-position:0% 50%;background-clip:text!important;-webkit-background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;animation:moLedRainbowFlow 4.8s linear infinite!important}";
+ rainbowStyle.textContent="#moLedDisplay .mo-led-rainbow-flow{background-size:300% 100%!important;background-repeat:no-repeat!important;background-position:0% 50%;background-clip:text!important;-webkit-background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important}";
  document.head.appendChild(rainbowStyle);
  const inlineImageStyle=document.createElement("style");
  inlineImageStyle.textContent=`#moLedDisplay .mo-led-copy{width:100%;padding:0 27px;box-sizing:border-box;align-items:flex-start!important}#moLedDisplay .mo-led-inline-image{position:absolute!important;top:50%!important;display:block!important;object-fit:contain!important;margin:0!important;padding:0!important;border:0!important;border-radius:3px!important;background:transparent!important;box-shadow:none!important;z-index:5!important;transform:translate(-50%,-50%)!important;pointer-events:none!important}#moLedDisplay .mo-led-inline-image.left{left:12px!important}#moLedDisplay .mo-led-inline-image.center{left:50%!important}#moLedDisplay .mo-led-inline-image.right{left:calc(100% - 12px)!important}`;
@@ -45,8 +45,13 @@ if(screen){
    line.style.setProperty("-webkit-background-clip","text","important");
    line.style.setProperty("color","transparent","important");
    line.style.setProperty("-webkit-text-fill-color","transparent","important");
-   if(mode==="rainbow")line.classList.add("mo-led-rainbow-flow");
-   else line.classList.add("mo-led-two-colors");
+   if(mode==="rainbow"){
+    line.classList.add("mo-led-rainbow-flow");
+    if(typeof line.animate==="function"){
+     const rainbowAnimation=line.animate([{backgroundPosition:"0% 50%"},{backgroundPosition:"100% 50%"}],{duration:4800,iterations:Infinity,easing:"linear"});
+     motionAnimations.push(rainbowAnimation);
+    }
+   }else line.classList.add("mo-led-two-colors");
   }
  }
  function render(data){
@@ -59,8 +64,8 @@ if(screen){
   screen.style.setProperty("background",ledBackground,"important");
   ads.style.setProperty("background-color",ledBackground,"important");
   headline.style.setProperty("--mo-led-text-color",dataNow.textColor||"#ffe77a");headline.style.setProperty("--mo-led-text-color-2",dataNow.textColor2||"#22d3ee");
-  applyTextColors(headline,dataNow.textColor||"#ffe77a",dataNow.textColor2||"#22d3ee",dataNow.textColorMode||"single");
-  applyTextColors(subline,dataNow.subtextColor||"#e8faff",dataNow.textColor2||"#22d3ee",dataNow.subtextColorMode||"single");
+  applyTextColors(headline,dataNow.textColor||"#ffe77a",dataNow.textColor2||"#22d3ee","rainbow");
+  applyTextColors(subline,dataNow.subtextColor||"#e8faff",dataNow.textColor2||"#22d3ee","rainbow");
   const isUrduLine=line=>/[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/.test(line.textContent||"");
   const urduFonts={nastaliq:'"Noto Nastaliq Urdu","Noto Naskh Arabic",serif',naskh:'"Noto Naskh Arabic",Tahoma,serif'};
   const englishFonts={arial:"Arial,sans-serif",georgia:"Georgia,serif",verdana:"Verdana,sans-serif",serif:"serif"};
