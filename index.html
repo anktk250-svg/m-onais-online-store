@@ -2290,7 +2290,7 @@ async function loadStoreProducts(){
  try{
   const snapshot=await getDocsFromServer(collection(db,"products"));
   products=snapshot.docs.map(d=>({id:d.id,...d.data()}));
-  try{localStorage.setItem(cacheKey,JSON.stringify(products.map(p=>({...p,imageUrl:/^https?:\\/\\//i.test(String(p.imageUrl||""))?p.imageUrl:""}))));}
+  try{localStorage.setItem(cacheKey,JSON.stringify(products.map(p=>({...p,imageUrl:(String(p.imageUrl||"").startsWith("https://")||String(p.imageUrl||"").startsWith("http://"))?p.imageUrl:""}))));}
   catch(cacheWriteError){console.warn("Product cache could not be updated:",cacheWriteError);}
   renderCategories();
   renderProducts();
