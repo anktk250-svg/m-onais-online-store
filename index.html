@@ -2197,6 +2197,7 @@ const promoMessages = [
 ];
 let headerSlide=0, promoSlide=0;
 function rotateHeaderMessages(){
+ if(document.hidden)return;
  const top=document.getElementById("topbarMessage");
  const promo=document.getElementById("promoMessage");
  if(top){top.style.opacity="0";setTimeout(()=>{headerSlide=(headerSlide+1)%headerMessages.length;top.textContent=headerMessages[headerSlide];top.style.opacity="1";},220);}
@@ -2485,7 +2486,7 @@ const searchHints=["Search products...","Try: motorcycle spare parts","Try: kitc
 let searchHintIndex=0;
 const searchBox=document.getElementById("searchInput");
 function rotateSearchHint(){
- if(!searchBox || document.activeElement===searchBox || searchBox.value.trim())return;
+ if(document.hidden || !searchBox || document.activeElement===searchBox || searchBox.value.trim())return;
  const available=products.map(p=>p.name).filter(Boolean);
  const hints=available.length?available.slice(0,8).map(name=>"Search "+name):searchHints;
  searchHintIndex=(searchHintIndex+1)%hints.length;
