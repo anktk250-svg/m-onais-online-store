@@ -38,7 +38,7 @@ if(screen){
   }
  }
  function render(data){
-  stop();dataNow=data||{};clearInline();screen.classList.remove("has-image","is-marquee","is-glow","is-3d");
+  stop();dataNow=data||{};clearInline();screen.classList.remove("has-image","is-glow","is-3d");
   if(dataNow.active===false){headline.textContent="M.Onais";subline.textContent="ONLINE AUTOS & MEGA MART";return;}
   headline.textContent=String(dataNow.text||"M.Onais").slice(0,70);subline.textContent=String(dataNow.subtext||"ONLINE AUTOS & MEGA MART").slice(0,100);
   const ledBackground=/^#[0-9a-f]{6}$/i.test(String(dataNow.bgColor||""))?String(dataNow.bgColor):"#07152f";
@@ -52,15 +52,14 @@ if(screen){
   const isUrduLine=line=>/[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/.test(line.textContent||"");
   const urduFonts={nastaliq:'"Noto Nastaliq Urdu","Noto Naskh Arabic",serif',naskh:'"Noto Naskh Arabic",Tahoma,serif'};
   const englishFonts={arial:"Arial,sans-serif",georgia:"Georgia,serif",verdana:"Verdana,sans-serif",serif:"serif"};
-  const legacyFonts={urdu:urduFonts.nastaliq,naskh:urduFonts.naskh,english:englishFonts.arial,serif:englishFonts.georgia};
   const applyLanguageStyle=line=>{
-   const urdu=isUrduLine(line),font=urdu?(urduFonts[dataNow.urduFont]||legacyFonts[dataNow.font]||urduFonts.nastaliq):(englishFonts[dataNow.englishFont]||legacyFonts[dataNow.font]||englishFonts.arial);
+   const urdu=isUrduLine(line),font=urdu?(urduFonts[dataNow.urduFont]||urduFonts.nastaliq):(englishFonts[dataNow.englishFont]||englishFonts.arial);
    line.style.setProperty("font-family",font,"important");line.style.setProperty("direction",urdu?"rtl":"ltr","important");line.style.setProperty("text-align",urdu?"right":"left","important");
   };
   applyLanguageStyle(headline);applyLanguageStyle(subline);
   const sizes={small:"10px",medium:"13px",large:"16px"};
   headline.style.setProperty("font-size",sizes[dataNow.size]||sizes.medium,"important");subline.style.setProperty("font-size",sizes[dataNow.subtextSize]||sizes.medium,"important");
-  if(dataNow.effect==="marquee")screen.classList.add("is-marquee");if(dataNow.effect==="glow")screen.classList.add("is-glow");if(dataNow.effect==="3d")screen.classList.add("is-3d");
+  if(dataNow.effect==="glow")screen.classList.add("is-glow");if(dataNow.effect==="3d")screen.classList.add("is-3d");
   [headline,subline].forEach(line=>{
    line.classList.remove("mo-led-english-left","mo-led-urdu-right");
    line.style.setProperty("display","inline-block","important");
@@ -68,20 +67,21 @@ if(screen){
    line.style.setProperty("max-width","none","important");
    line.style.setProperty("overflow","visible","important");
   });
-  requestAnimationFrame(()=>{
-   [headline,subline].forEach(line=>{
-    const direction=(isUrduLine(line)?dataNow.urduDirection:dataNow.englishDirection)|| (isUrduLine(line)?"ltr":"rtl");
-    const from=direction==="ltr"?"-100%":"100%",to=direction==="ltr"?"100%":"-100%";
-    const travel=Math.max(1,line.scrollWidth+screen.clientWidth);
-    const duration=Math.max(4000,Math.min(60000,(travel/45)*1000));
-    line.style.setProperty("--mo-led-duration",(duration/1000).toFixed(2)+"s");
-    if(typeof line.animate==="function"){
-     const animation=line.animate([{translate:from+" 0"},{translate:to+" 0"}],{duration,iterations:Infinity,easing:"linear"});
-     motionAnimations.push(animation);
-    }
-   });
-  });
   const mode=dataNow.mode||"text",images=imageList();
+  if(mode!=="ads"&&dataNow.effect!=="static"){
+   requestAnimationFrame(()=>{
+    [headline,subline].forEach(line=>{
+     const direction=(isUrduLine(line)?dataNow.urduDirection:dataNow.englishDirection)||(isUrduLine(line)?"ltr":"rtl");
+     const travel=Math.ceil(screen.clientWidth+line.getBoundingClientRect().width);
+     const from=direction==="ltr"?-travel:travel,to=-from;
+     const duration=Math.max(4000,Math.min(60000,(travel/45)*1000));
+     if(typeof line.animate==="function"){
+      const animation=line.animate([{translate:`${from}px 0px`},{translate:`${to}px 0px`}],{duration,iterations:Infinity,easing:"linear"});
+      motionAnimations.push(animation);
+     }
+    });
+   });
+  }
   if(mode==="ads"&&images.length){let i=0;showAd(images[i]);timer=setInterval(()=>{i=(i+1)%images.length;showAd(images[i]);},4500);}
   else if(mode==="both"){showText();showInlineImages();}
   else{showText();}
