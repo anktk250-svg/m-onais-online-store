@@ -2232,12 +2232,15 @@ const categories = [
 
 let categoryImagesReady=false;
 async function loadCategoryImages(){
+ /* Render built-in category images immediately; Firebase custom images replace them when ready. */
+ categoryImagesReady=true;
+ renderCategories();
  try{
   const snapshot=await getDocsFromServer(collection(db,"categoryImages"));
   const uploaded={};snapshot.docs.forEach(d=>uploaded[d.id]=d.data().imageData||"");
   categories.forEach(c=>{c.image=uploaded[c.id]||c.defaultImage;});
- }catch(error){console.warn("Category image settings unavailable; using built-in images.",error);}
- finally{categoryImagesReady=true;renderCategories();}
+  renderCategories();
+ }catch(error){console.warn("Category image settings unavailable; keeping built-in images.",error);}
 }
 
 /* Replace sample product names/icons with your real products.
