@@ -66,6 +66,9 @@ if(screen){
   headline.style.setProperty("--mo-led-text-color",dataNow.textColor||"#ffe77a");headline.style.setProperty("--mo-led-text-color-2",dataNow.textColor2||"#22d3ee");
   applyTextColors(headline,dataNow.textColor||"#ffe77a",dataNow.textColor2||"#22d3ee","rainbow");
   applyTextColors(subline,dataNow.subtextColor||"#e8faff",dataNow.textColor2||"#22d3ee","rainbow");
+  // The headline had a heavy fixed-color outline that visually covered the rainbow fill.
+  headline.style.setProperty("text-shadow","0 0 2px rgba(255,255,255,.18)","important");
+  headline.style.setProperty("-webkit-text-stroke-width","0px","important");
   const isUrduLine=line=>/[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/.test(line.textContent||"");
   const urduFonts={nastaliq:'"Noto Nastaliq Urdu","Noto Naskh Arabic",serif',naskh:'"Noto Naskh Arabic",Tahoma,serif'};
   const englishFonts={arial:"Arial,sans-serif",georgia:"Georgia,serif",verdana:"Verdana,sans-serif",serif:"serif"};
