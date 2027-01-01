@@ -126,7 +126,7 @@ try{
  const cached=localStorage.getItem("mOnaisPublicProductsCache");
  if(cached){const parsed=JSON.parse(cached);if(Array.isArray(parsed)){products=parsed;render();}}
 }catch(e){console.warn("Product cache unavailable",e);}
-try{const snap=await getDocsFromServer(collection(db,"products"));products=snap.docs.map(d=>({id:d.id,...d.data()}));try{localStorage.setItem("mOnaisPublicProductsCache",JSON.stringify(products.map(p=>({...p,imageUrl:/^https?:\\/\\//i.test(String(p.imageUrl||""))?p.imageUrl:""}))));}catch(e){}render();}
+try{const snap=await getDocsFromServer(collection(db,"products"));products=snap.docs.map(d=>({id:d.id,...d.data()}));try{localStorage.setItem("mOnaisPublicProductsCache",JSON.stringify(products.map(p=>({...p,imageUrl:(String(p.imageUrl||"").startsWith("https://")||String(p.imageUrl||"").startsWith("http://"))?p.imageUrl:""}))));}catch(e){}render();}
 catch(e){console.error(e);if(!products.length)$("catalog").innerHTML='<div class="empty">Products could not be loaded. Please check your internet connection and try again.</div>';}
 </script>
 </body>
