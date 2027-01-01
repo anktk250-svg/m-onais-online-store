@@ -1,0 +1,32 @@
+name: M.Onais live Lighthouse baseline
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - ".github/workflows/lighthouse-baseline.yml"
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check Chrome
+        run: google-chrome --version
+      - name: Measure live mobile performance
+        run: npx --yes lighthouse@12.8.2 "https://anktk250-svg.github.io/m-onais-online-store/" --only-categories=performance --form-factor=mobile --throttling-method=simulate --output=json --output-path=./lighthouse-mobile.json --chrome-flags="--headless --no-sandbox"
+      - name: Measure live desktop performance
+        run: npx --yes lighthouse@12.8.2 "https://anktk250-svg.github.io/m-onais-online-store/" --only-categories=performance --preset=desktop --output=json --output-path=./lighthouse-desktop.json --chrome-flags="--headless --no-sandbox"
+      - name: Print key metrics
+        run: |
+          node -e "for (const f of ['lighthouse-mobile.json','lighthouse-desktop.json']) { const r=require('./'+f); const a=r.audits; console.log(f, JSON.stringify({performance:r.categories.performance.score, FCP:a['first-contentful-paint']?.displayValue, LCP:a['largest-contentful-paint']?.displayValue, TBT:a['total-blocking-time']?.displayValue, CLS:a['cumulative-layout-shift']?.displayValue, SpeedIndex:a['speed-index']?.displayValue})); }"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mo-nais-lighthouse-baseline
+          path: lighthouse-*.json
+          if-no-files-found: warn
