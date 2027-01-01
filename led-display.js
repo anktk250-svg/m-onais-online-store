@@ -30,12 +30,16 @@ if(screen){
   line.style.setProperty("color",c1,"important");
   line.style.setProperty("-webkit-text-fill-color",c1,"important");
   if(mode==="double"||mode==="rainbow"){
-   const gradient=mode==="double"?`linear-gradient(90deg,${c1},${c2})`:"linear-gradient(90deg,#ff1744 0%,#ff9100 14%,#ffea00 28%,#00e676 42%,#00b0ff 57%,#304ffe 71%,#8e24aa 85%,#ff1744 100%)";
+   const rainbow="linear-gradient(90deg,#ff1744 0%,#ff9100 7.14%,#ffea00 14.28%,#00e676 21.42%,#00b0ff 28.56%,#304ffe 35.7%,#8e24aa 42.84%,#ff1744 50%,#ff9100 57.14%,#ffea00 64.28%,#00e676 71.42%,#00b0ff 78.56%,#304ffe 85.7%,#8e24aa 92.84%,#ff1744 100%)";
+   const gradient=mode==="double"?`linear-gradient(90deg,${c1},${c2})`:rainbow;
    line.classList.add("mo-led-two-colors");
-   line.style.setProperty("background-image",gradient,"important");line.style.setProperty("background-size","100% 100%","important");
-   line.style.setProperty("background-repeat","no-repeat","important");line.style.setProperty("background-position","center","important");
+   line.style.setProperty("background-image",gradient,"important");line.style.setProperty("background-size",mode==="rainbow"?"200% 100%":"100% 100%","important");
+   line.style.setProperty("background-repeat","no-repeat","important");line.style.setProperty("background-position","0% 50%","important");
    line.style.setProperty("background-clip","text","important");line.style.setProperty("-webkit-background-clip","text","important");
    line.style.setProperty("color","transparent","important");line.style.setProperty("-webkit-text-fill-color","transparent","important");
+   if(mode==="rainbow"&&typeof line.animate==="function"){
+    motionAnimations.push(line.animate([{backgroundPosition:"0% 50%"},{backgroundPosition:"100% 50%"}],{duration:4800,iterations:Infinity,easing:"linear"}));
+   }
   }
  }
  function render(data){

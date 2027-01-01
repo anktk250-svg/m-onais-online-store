@@ -7,6 +7,7 @@ const ADMIN_EMAIL="anktk250@gmail.com";
 const auth=getAuth(getApp()),db=getFirestore(getApp()),$=id=>document.getElementById(id);
 const ref=doc(db,"siteSettings","ledDisplay"),msg=$("moLedMessage"),save=$("moLedSave");
 let allowed=false;
+const previewRainbowAnimations=new Map();
 const status=t=>{if(msg)msg.textContent=t;};
 const value=(id,fallback="")=>$(id)?.value??fallback;
 const checked=id=>!!$(id)?.checked;
@@ -14,13 +15,19 @@ const setValue=(id,v)=>{const el=$(id);if(el&&v!==undefined&&v!==null)el.value=S
 
 function applyTextColor(el,mode,c1,c2){
  if(!el)return;
+ const previous=previewRainbowAnimations.get(el);if(previous){previous.cancel();previewRainbowAnimations.delete(el);}
  el.classList.remove("mo-led-rainbow-flow");
- el.style.backgroundImage="none";el.style.backgroundSize="auto";el.style.backgroundClip="border-box";el.style.webkitBackgroundClip="border-box";
+ el.style.display="inline-block";el.style.backgroundImage="none";el.style.backgroundSize="auto";el.style.backgroundClip="border-box";el.style.webkitBackgroundClip="border-box";
  el.style.color=c1;el.style.webkitTextFillColor=c1;
  if(mode==="double"||mode==="rainbow"){
-  el.style.backgroundImage=mode==="double"?`linear-gradient(90deg,${c1},${c2})`:"linear-gradient(90deg,#ff1744 0%,#ff9100 14%,#ffea00 28%,#00e676 42%,#00b0ff 57%,#304ffe 71%,#8e24aa 85%,#ff1744 100%)";
-  el.style.backgroundSize="100% 100%";el.style.backgroundRepeat="no-repeat";el.style.backgroundPosition="center";
+  const rainbow="linear-gradient(90deg,#ff1744 0%,#ff9100 7.14%,#ffea00 14.28%,#00e676 21.42%,#00b0ff 28.56%,#304ffe 35.7%,#8e24aa 42.84%,#ff1744 50%,#ff9100 57.14%,#ffea00 64.28%,#00e676 71.42%,#00b0ff 78.56%,#304ffe 85.7%,#8e24aa 92.84%,#ff1744 100%)";
+  el.style.backgroundImage=mode==="double"?`linear-gradient(90deg,${c1},${c2})`:rainbow;
+  el.style.backgroundSize=mode==="rainbow"?"200% 100%":"100% 100%";el.style.backgroundRepeat="no-repeat";el.style.backgroundPosition="0% 50%";
   el.style.backgroundClip="text";el.style.webkitBackgroundClip="text";el.style.color="transparent";el.style.webkitTextFillColor="transparent";
+  if(mode==="rainbow"&&typeof el.animate==="function"){
+   const animation=el.animate([{backgroundPosition:"0% 50%"},{backgroundPosition:"100% 50%"}],{duration:4800,iterations:Infinity,easing:"linear"});
+   previewRainbowAnimations.set(el,animation);
+  }
  }
 }
 function preview(){
