@@ -8,7 +8,7 @@ const auth=getAuth(getApp()),db=getFirestore(getApp()),$=id=>document.getElement
 const ref=doc(db,"siteSettings","ledDisplay"),msg=$("moLedMessage"),save=$("moLedSave");
 let allowed=false,previewAnimations=[];
 const previewRainbowStyle=document.createElement("style");
-previewRainbowStyle.textContent="@keyframes moAdminLedRainbowFlow{from{background-position:0% 50%}to{background-position:100% 50%}}#moLedPreviewText.mo-led-rainbow-flow,#moLedPreviewSubtext.mo-led-rainbow-flow{background-size:300% 100%!important;background-repeat:repeat!important;background-position:0% 50%;background-clip:text!important;-webkit-background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;animation:moAdminLedRainbowFlow 4.8s linear infinite!important}";
+previewRainbowStyle.textContent="@keyframes moAdminLedRainbowFlow{from{background-position:0% 50%}to{background-position:100% 50%}}#moLedPreviewText.mo-led-rainbow-flow,#moLedPreviewSubtext.mo-led-rainbow-flow{background-size:300% 100%!important;background-repeat:repeat!important;background-position:0% 50%;background-clip:text!important;-webkit-background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important}";
 document.head.appendChild(previewRainbowStyle);
 const previewEffectStyle=document.createElement("style");
 previewEffectStyle.textContent="@keyframes moAdminPreviewGlow{from{filter:brightness(.9);text-shadow:0 0 3px #fff,0 0 7px currentColor}to{filter:brightness(1.25);text-shadow:0 0 5px #fff,0 0 12px currentColor}}@keyframes moAdminPreviewMarquee{from{transform:translateX(-55px)}to{transform:translateX(55px)}}#moLedPreview.is-glow strong,#moLedPreview.is-glow small{animation:moAdminPreviewGlow 1.8s ease-in-out infinite alternate}#moLedPreview.is-3d strong{text-shadow:0 1px 0 #fff,0 2px 0 #b7791f,0 3px 0 #854d0e,0 5px 7px #000,0 0 9px #facc15}#moLedPreview.is-marquee strong,#moLedPreview.is-marquee small{animation:moAdminPreviewMarquee 4s linear infinite}#moLedPreview.is-disabled strong,#moLedPreview.is-disabled small{opacity:.25}";
@@ -21,7 +21,7 @@ const setValue=(id,v)=>{const el=$(id);if(el&&v!==undefined&&v!==null)el.value=S
 function applyTextColor(el,mode,c1,c2){
  if(!el)return;
  el.classList.remove("mo-led-rainbow-flow","mo-led-two-colors");
- el.style.display="inline-block";el.style.backgroundImage="none";el.style.backgroundSize="auto";el.style.backgroundClip="border-box";el.style.webkitBackgroundClip="border-box";el.style.animation="none";
+ el.style.display="inline-block";el.style.backgroundImage="none";el.style.backgroundSize="auto";el.style.backgroundClip="border-box";el.style.webkitBackgroundClip="border-box";el.style.removeProperty("animation");
  el.style.color=c1;el.style.webkitTextFillColor=c1;
  if(mode==="double"||mode==="rainbow"){
   const rainbow="linear-gradient(90deg,#ff1744 0%,#ff9100 7.14%,#ffea00 14.28%,#00e676 21.42%,#00b0ff 28.56%,#304ffe 35.7%,#8e24aa 42.84%,#ff1744 50%,#ff9100 57.14%,#ffea00 64.28%,#00e676 71.42%,#00b0ff 78.56%,#304ffe 85.7%,#8e24aa 92.84%,#ff1744 100%)";
@@ -59,7 +59,7 @@ function preview(){
  p.classList.toggle("is-disabled",!checked("moLedActive"));
  p.dataset.mode=value("moLedMode","text");
  if(value("moLedEffect")==="marquee"){
-  [t,st].forEach(el=>{const isUrdu=/[\\u0600-\\u06FF\\u0750-\\u077F\\u08A0-\\u08FF]/.test(el.textContent||"");const dir=value(isUrdu?"moLedUrduDirection":"moLedEnglishDirection",isUrdu?"ltr":"rtl");const distance=Math.max(80,p.clientWidth+el.getBoundingClientRect().width);const from=dir==="ltr"?-distance:distance;previewAnimations.push(el.animate([{translate:`${from}px 0px`},{translate:`${-from}px 0px`}],{duration:Math.max(2500,Math.min(12000,distance*35)),iterations:Infinity,easing:"linear"}));});
+  [t,st].forEach(el=>{const isUrdu=/[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/.test(el.textContent||"");const dir=value(isUrdu?"moLedUrduDirection":"moLedEnglishDirection",isUrdu?"ltr":"rtl");const distance=Math.max(80,p.clientWidth+el.getBoundingClientRect().width);const from=dir==="ltr"?-distance:distance;previewAnimations.push(el.animate([{translate:`${from}px 0px`},{translate:`${-from}px 0px`}],{duration:Math.max(2500,Math.min(12000,distance*35)),iterations:Infinity,easing:"linear"}));});
  }
 }
 function bindPalette(selectId,colorId){const s=$(selectId),c=$(colorId);s?.addEventListener("change",()=>{if(s.value&&c)c.value=s.value;preview();});}
