@@ -3231,6 +3231,46 @@ if(banner){onSnapshot(doc(db,"siteSettings","brandBanner"),snapshot=>{
   }
 }
 
+
+/* 2027-01-01: restore continuous central LED text motion and visibly enlarge its ad images. */
+@media(max-width:700px){
+  /* Make each image visibly fill and enlarge within the same center LED window. */
+  .mo-market-ribbon #moLedDisplay .mo-led-ads{
+    display:flex!important;
+    overflow:hidden!important;
+    align-items:center!important;
+    justify-content:center!important;
+  }
+  .mo-market-ribbon #moLedDisplay .mo-led-ads img{
+    display:block!important;
+    width:100%!important;
+    height:100%!important;
+    max-width:none!important;
+    max-height:none!important;
+    object-fit:cover!important;
+    transform:scale(1.35)!important;
+    transform-origin:center center!important;
+  }
+
+  /* Restore continuous motion even when the admin text has no direction class. */
+  .mo-market-ribbon #moLedDisplay #moLedHeadline:not(.mo-led-english-left):not(.mo-led-urdu-right){
+    display:inline-block!important;
+    width:max-content!important;
+    max-width:none!important;
+    white-space:nowrap!important;
+    animation:moLedEnglishFromRight 18s linear infinite!important;
+    will-change:translate;
+  }
+  .mo-market-ribbon #moLedDisplay #moLedSubline:not(.mo-led-english-left):not(.mo-led-urdu-right){
+    display:inline-block!important;
+    width:max-content!important;
+    max-width:none!important;
+    white-space:nowrap!important;
+    animation:moLedUrduFromLeft 18s linear infinite!important;
+    will-change:translate;
+  }
+}
+
 </style>
 </body>
 </html>
