@@ -2288,8 +2288,9 @@ async function loadStoreProducts(){
  }catch(cacheError){console.warn("Product cache unavailable:",cacheError);}
  if(!showedCachedProducts)grid.innerHTML='<div class="empty">Loading products...</div>';
  try{
-  const snapshot=await getDocsFromServer(collection(db,"products"));
-  products=snapshot.docs.map(d=>({id:d.id,...d.data()}));
+  const [snapshot,imageSnapshot]=await Promise.all([getDocsFromServer(collection(db,"products")),getDocsFromServer(collection(db,"productImages"))]);
+  const productImages={};imageSnapshot.docs.forEach(d=>productImages[d.id]=d.data());
+  products=snapshot.docs.map(d=>({id:d.id,...d.data(),imageUrl:productImages[d.id]?.imageUrl||d.data().imageUrl||""}));
   try{localStorage.setItem(cacheKey,JSON.stringify(products.map(p=>({...p,imageUrl:(String(p.imageUrl||"").startsWith("https://")||String(p.imageUrl||"").startsWith("http://"))?p.imageUrl:""}))));}
   catch(cacheWriteError){console.warn("Product cache could not be updated:",cacheWriteError);}
   renderCategories();
