@@ -6,10 +6,13 @@ import {getFirestore,doc,getDoc,setDoc,serverTimestamp} from "https://www.gstati
 const ADMIN_EMAIL="anktk250@gmail.com";
 const auth=getAuth(getApp()),db=getFirestore(getApp()),$=id=>document.getElementById(id);
 const ref=doc(db,"siteSettings","ledDisplay"),msg=$("moLedMessage"),save=$("moLedSave");
-let allowed=false;
+let allowed=false,previewAnimations=[];
 const previewRainbowStyle=document.createElement("style");
 previewRainbowStyle.textContent="@keyframes moAdminLedRainbowFlow{from{background-position:0% 50%}to{background-position:100% 50%}}#moLedPreviewText.mo-led-rainbow-flow,#moLedPreviewSubtext.mo-led-rainbow-flow{background-size:300% 100%!important;background-repeat:repeat!important;background-position:0% 50%;background-clip:text!important;-webkit-background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;animation:moAdminLedRainbowFlow 4.8s linear infinite!important}";
 document.head.appendChild(previewRainbowStyle);
+const previewEffectStyle=document.createElement("style");
+previewEffectStyle.textContent="@keyframes moAdminPreviewGlow{from{filter:brightness(.9);text-shadow:0 0 3px #fff,0 0 7px currentColor}to{filter:brightness(1.25);text-shadow:0 0 5px #fff,0 0 12px currentColor}}@keyframes moAdminPreviewMarquee{from{transform:translateX(-55px)}to{transform:translateX(55px)}}#moLedPreview.is-glow strong,#moLedPreview.is-glow small{animation:moAdminPreviewGlow 1.8s ease-in-out infinite alternate}#moLedPreview.is-3d strong{text-shadow:0 1px 0 #fff,0 2px 0 #b7791f,0 3px 0 #854d0e,0 5px 7px #000,0 0 9px #facc15}#moLedPreview.is-marquee strong,#moLedPreview.is-marquee small{animation:moAdminPreviewMarquee 4s linear infinite}#moLedPreview.is-disabled strong,#moLedPreview.is-disabled small{opacity:.25}";
+document.head.appendChild(previewEffectStyle);
 const status=t=>{if(msg)msg.textContent=t;};
 const value=(id,fallback="")=>$(id)?.value??fallback;
 const checked=id=>!!$(id)?.checked;
@@ -25,11 +28,14 @@ function applyTextColor(el,mode,c1,c2){
   el.style.backgroundImage=mode==="double"?`linear-gradient(90deg,${c1},${c2})`:rainbow;
   el.style.backgroundSize=mode==="rainbow"?"300% 100%":"100% 100%";el.style.backgroundRepeat="no-repeat";el.style.backgroundPosition="0% 50%";
   el.style.backgroundClip="text";el.style.webkitBackgroundClip="text";el.style.color="transparent";el.style.webkitTextFillColor="transparent";
-  if(mode==="rainbow")el.classList.add("mo-led-rainbow-flow");
-  else el.classList.add("mo-led-two-colors");
+  if(mode==="rainbow"){
+   el.classList.add("mo-led-rainbow-flow");
+   if(typeof el.animate==="function")previewAnimations.push(el.animate([{backgroundPosition:"0% 50%"},{backgroundPosition:"100% 50%"}],{duration:4800,iterations:Infinity,easing:"linear"}));
+  }else el.classList.add("mo-led-two-colors");
  }
 }
 function preview(){
+ previewAnimations.forEach(a=>{try{a.cancel();}catch(e){}});previewAnimations=[];
  const p=$("moLedPreview"),t=$("moLedPreviewText"),st=$("moLedPreviewSubtext");if(!p||!t)return;
  t.textContent=value("moLedText")||"M.Onais — اسکرین کا نمونہ";
  st.textContent=value("moLedSubtext")||"نیچے والی عبارت کا نمونہ";
@@ -50,16 +56,21 @@ function preview(){
  p.classList.toggle("is-marquee",value("moLedEffect")==="marquee");
  p.classList.toggle("is-glow",value("moLedEffect")==="glow");
  p.classList.toggle("is-3d",value("moLedEffect")==="3d");
+ p.classList.toggle("is-disabled",!checked("moLedActive"));
+ p.dataset.mode=value("moLedMode","text");
+ if(value("moLedEffect")==="marquee"){
+  [t,st].forEach(el=>{const isUrdu=/[\\u0600-\\u06FF\\u0750-\\u077F\\u08A0-\\u08FF]/.test(el.textContent||"");const dir=value(isUrdu?"moLedUrduDirection":"moLedEnglishDirection",isUrdu?"ltr":"rtl");const distance=Math.max(80,p.clientWidth+el.getBoundingClientRect().width);const from=dir==="ltr"?-distance:distance;previewAnimations.push(el.animate([{translate:`${from}px 0px`},{translate:`${-from}px 0px`}],{duration:Math.max(2500,Math.min(12000,distance*35)),iterations:Infinity,easing:"linear"}));});
+ }
 }
 function bindPalette(selectId,colorId){const s=$(selectId),c=$(colorId);s?.addEventListener("change",()=>{if(s.value&&c)c.value=s.value;preview();});}
 [["moLedTextPreset","moLedTextColor"],["moLedTextPreset2","moLedTextColor2"],["moLedSubtextPreset","moLedSubtextColor"],["moLedBgPreset","moLedBgColor"]].forEach(x=>bindPalette(...x));
-["moLedText","moLedSubtext","moLedSubtextColor","moLedTextColor","moLedTextColor2","moLedTextColorMode","moLedSubtextColorMode","moLedBgColor","moLedUrduFont","moLedEnglishFont","moLedUrduDirection","moLedEnglishDirection","moLedSize","moLedSubtextSize","moLedEffect"].forEach(id=>{const el=$(id);el?.addEventListener("input",preview);el?.addEventListener("change",preview);});
+["moLedText","moLedSubtext","moLedSubtextColor","moLedTextColor","moLedTextColor2","moLedTextColorMode","moLedSubtextColorMode","moLedBgColor","moLedUrduFont","moLedEnglishFont","moLedUrduDirection","moLedEnglishDirection","moLedSize","moLedSubtextSize","moLedEffect","moLedMode","moLedActive"].forEach(id=>{const el=$(id);el?.addEventListener("input",preview);el?.addEventListener("change",preview);});
 
 function loadForm(d){
  setValue("moLedText",d.text||"");setValue("moLedSubtext",d.subtext||"");
  setValue("moLedSubtextColor",d.subtextColor||"#e8faff");setValue("moLedTextColor",d.textColor||"#ffe77a");
- setValue("moLedTextColor2",d.textColor2||"#22d3ee");setValue("moLedTextColorMode",d.textColorMode||"single");
- setValue("moLedSubtextColorMode",d.subtextColorMode||"single");
+ setValue("moLedTextColor2",d.textColor2||"#22d3ee");setValue("moLedTextColorMode",Number(d.colorModeVersion)>=2?(d.textColorMode||"rainbow"):"rainbow");
+ setValue("moLedSubtextColorMode",Number(d.colorModeVersion)>=2?(d.subtextColorMode||"rainbow"):"rainbow");
  setValue("moLedBgColor",d.bgColor||"#07152f");
  setValue("moLedUrduFont",d.urduFont||"nastaliq");
  setValue("moLedEnglishFont",d.englishFont||"arial");
@@ -102,8 +113,8 @@ save?.addEventListener("click",async()=>{
   const payload={
    text:value("moLedText").trim(),subtext:value("moLedSubtext").trim(),
    subtextColor:value("moLedSubtextColor","#e8faff"),textColor:value("moLedTextColor","#ffe77a"),
-   textColor2:value("moLedTextColor2","#22d3ee"),textColorMode:value("moLedTextColorMode","single"),
-   subtextColorMode:value("moLedSubtextColorMode","single"),
+   textColor2:value("moLedTextColor2","#22d3ee"),textColorMode:value("moLedTextColorMode","rainbow"),
+   subtextColorMode:value("moLedSubtextColorMode","rainbow"),colorModeVersion:2,
    bgColor:value("moLedBgColor","#07152f"),
    urduFont:value("moLedUrduFont","nastaliq"),englishFont:value("moLedEnglishFont","arial"),
    urduDirection:value("moLedUrduDirection","ltr"),englishDirection:value("moLedEnglishDirection","rtl"),
@@ -113,7 +124,7 @@ save?.addEventListener("click",async()=>{
    displayLeft:Number(value("moLedDisplayLeft",23)),displayCenter:Number(value("moLedDisplayCenter",29)),displayRight:Number(value("moLedDisplayRight",23)),
    ...images,images:[],active:checked("moLedActive"),updatedAt:serverTimestamp(),updatedBy:auth.currentUser.email
   };
-  await setDoc(ref,payload);
+  await setDoc(ref,payload,{merge:true});
   ["Left","Center","Right"].forEach(s=>{const f=$("moLedImage"+s);if(f)f.value="";const d=$("moLedDelete"+s);if(d)d.checked=false;});
   status("LED کی تحریر، رنگ، فونٹ، حرکت اور تینوں تصویروں کی سیٹنگ محفوظ ہوگئی۔");
  }catch(e){status("LED محفوظ نہیں ہوا: "+(e?.message||"Firebase یا انٹرنیٹ چیک کریں۔"));}
