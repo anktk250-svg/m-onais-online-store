@@ -2548,7 +2548,29 @@ if(banner){onSnapshot(doc(db,"siteSettings","brandBanner"),snapshot=>{
    if(enlarged<=15){el.style.setProperty("font-size",(enlarged*1.10)+"px","important");el.dataset.moSmallTextBoosted="yes";}
   });
  };
- const start=()=>{scaleText(document.body);new MutationObserver(records=>records.forEach(r=>r.addedNodes.forEach(n=>{if(n.nodeType===1)scaleText(n);}))).observe(document.body,{childList:true,subtree:true});};
+ const start=()=>{
+  scaleText(document.body);
+  const pending=new Set();
+  let scheduled=false;
+  const flush=()=>{
+   scheduled=false;
+   const roots=[];
+   pending.forEach(node=>{
+    if(!roots.some(root=>root===node||root.contains(node)))roots.push(node);
+   });
+   pending.clear();
+   roots.forEach(scaleText);
+  };
+  new MutationObserver(records=>{
+   records.forEach(record=>record.addedNodes.forEach(node=>{
+    if(node.nodeType===1)pending.add(node);
+   }));
+   if(pending.size&&!scheduled){
+    scheduled=true;
+    requestAnimationFrame(flush);
+   }
+  }).observe(document.body,{childList:true,subtree:true});
+ };
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});else start();
 })();
 </script>
