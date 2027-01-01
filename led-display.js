@@ -3,11 +3,11 @@ import {getFirestore,doc,onSnapshot} from "https://www.gstatic.com/firebasejs/11
 const db=getFirestore(getApp()),screen=document.getElementById("moLedDisplay");
 if(screen){
  const headline=document.getElementById("moLedHeadline"),subline=document.getElementById("moLedSubline"),ads=document.getElementById("moLedAds");
- let timer=null,dataNow={};
+ let timer=null,dataNow={},motionAnimations=[];
  const inlineImageStyle=document.createElement("style");
  inlineImageStyle.textContent=`#moLedDisplay .mo-led-copy{width:100%;padding:0 27px;box-sizing:border-box;align-items:flex-start!important}#moLedDisplay .mo-led-inline-image{position:absolute!important;top:50%!important;display:block!important;object-fit:contain!important;margin:0!important;padding:0!important;border:0!important;border-radius:3px!important;background:transparent!important;box-shadow:none!important;z-index:5!important;transform:translate(-50%,-50%)!important;pointer-events:none!important}#moLedDisplay .mo-led-inline-image.left{left:12px!important}#moLedDisplay .mo-led-inline-image.center{left:50%!important}#moLedDisplay .mo-led-inline-image.right{left:calc(100% - 12px)!important}`;
  document.head.appendChild(inlineImageStyle);
- const stop=()=>{if(timer){clearInterval(timer);timer=null;}};
+ const stop=()=>{if(timer){clearInterval(timer);timer=null;}motionAnimations.forEach(animation=>{try{animation.cancel();}catch(e){}});motionAnimations=[];};
  const imageList=()=>["imageLeft","imageCenter","imageRight"].map(k=>dataNow[k]).filter(x=>typeof x==="string"&&x.startsWith("data:image/"));
  function clearInline(){screen.querySelectorAll(".mo-led-inline-image").forEach(img=>img.remove());}
  function showText(){screen.classList.remove("has-image");}
@@ -41,7 +41,11 @@ if(screen){
   stop();dataNow=data||{};clearInline();screen.classList.remove("has-image","is-marquee","is-glow","is-3d");
   if(dataNow.active===false){headline.textContent="M.Onais";subline.textContent="ONLINE AUTOS & MEGA MART";return;}
   headline.textContent=String(dataNow.text||"M.Onais").slice(0,70);subline.textContent=String(dataNow.subtext||"ONLINE AUTOS & MEGA MART").slice(0,100);
-  screen.style.setProperty("background",dataNow.bgColor||"#07152f","important");
+  const ledBackground=/^#[0-9a-f]{6}$/i.test(String(dataNow.bgColor||""))?String(dataNow.bgColor):"#07152f";
+  screen.style.setProperty("background-image","none","important");
+  screen.style.setProperty("background-color",ledBackground,"important");
+  screen.style.setProperty("background",ledBackground,"important");
+  ads.style.setProperty("background-color",ledBackground,"important");
   headline.style.setProperty("--mo-led-text-color",dataNow.textColor||"#ffe77a");headline.style.setProperty("--mo-led-text-color-2",dataNow.textColor2||"#22d3ee");
   applyTextColors(dataNow.textColor||"#ffe77a",dataNow.textColor2||"#22d3ee",dataNow.textColorMode||"single");
   subline.style.setProperty("color",dataNow.subtextColor||"#e8faff","important");
@@ -57,14 +61,26 @@ if(screen){
   const sizes={small:"10px",medium:"13px",large:"16px"};
   headline.style.setProperty("font-size",sizes[dataNow.size]||sizes.medium,"important");subline.style.setProperty("font-size",sizes[dataNow.subtextSize]||sizes.medium,"important");
   if(dataNow.effect==="marquee")screen.classList.add("is-marquee");if(dataNow.effect==="glow")screen.classList.add("is-glow");if(dataNow.effect==="3d")screen.classList.add("is-3d");
-  [headline,subline].forEach(line=>{line.classList.remove("mo-led-english-left","mo-led-urdu-right");line.style.setProperty("width","max-content","important");line.style.setProperty("max-width","none","important");});
-  requestAnimationFrame(()=>[headline,subline].forEach(line=>{
-   const urdu=isUrduLine(line),direction=urdu?(dataNow.urduDirection||"ltr"):(dataNow.englishDirection||"rtl");
+  [headline,subline].forEach(line=>{
    line.classList.remove("mo-led-english-left","mo-led-urdu-right");
-   line.classList.add(direction==="ltr"?"mo-led-urdu-right":"mo-led-english-left");
-   const width=Math.max(1,line.scrollWidth),duration=Math.min(60,Math.max(4,(width*2)/50));
-   line.style.setProperty("--mo-led-duration",duration.toFixed(2)+"s");
-  }));
+   line.style.setProperty("display","inline-block","important");
+   line.style.setProperty("width","max-content","important");
+   line.style.setProperty("max-width","none","important");
+   line.style.setProperty("overflow","visible","important");
+  });
+  requestAnimationFrame(()=>{
+   [headline,subline].forEach(line=>{
+    const direction=(isUrduLine(line)?dataNow.urduDirection:dataNow.englishDirection)|| (isUrduLine(line)?"ltr":"rtl");
+    const from=direction==="ltr"?"-100%":"100%",to=direction==="ltr"?"100%":"-100%";
+    const travel=Math.max(1,line.scrollWidth+screen.clientWidth);
+    const duration=Math.max(4000,Math.min(60000,(travel/45)*1000));
+    line.style.setProperty("--mo-led-duration",(duration/1000).toFixed(2)+"s");
+    if(typeof line.animate==="function"){
+     const animation=line.animate([{translate:from+" 0"},{translate:to+" 0"}],{duration,iterations:Infinity,easing:"linear"});
+     motionAnimations.push(animation);
+    }
+   });
+  });
   const mode=dataNow.mode||"text",images=imageList();
   if(mode==="ads"&&images.length){let i=0;showAd(images[i]);timer=setInterval(()=>{i=(i+1)%images.length;showAd(images[i]);},4500);}
   else if(mode==="both"){showText();showInlineImages();}
