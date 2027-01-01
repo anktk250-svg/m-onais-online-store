@@ -1180,6 +1180,36 @@ body{zoom:1!important}
 <div id="moLedPreview" style="margin:10px 0;padding:8px;border-radius:9px;background:#07152f;color:#ffe77a;text-align:center;min-height:52px;display:grid;place-items:center"><strong id="moLedPreviewText">M.Onais — اسکرین کا نمونہ</strong><small id="moLedPreviewSubtext" style="display:block;color:#e8faff">نیچے والی عبارت کا نمونہ</small></div>
 <label style="display:flex;align-items:center;gap:8px"><input id="moLedActive" type="checkbox" checked style="width:auto"> اسکرین فعال رکھیں</label>
 <div style="display:flex;gap:7px;flex-wrap:wrap"><button type="button" class="gold" id="moLedSave">اسکرین محفوظ کریں</button><button type="button" id="moLedClear">عبارت صاف کریں</button></div><p id="moLedMessage" role="status"></p></div></details></section>
+
+<details class="card admin-panel" id="mo3dStudioCard" hidden style="border:1px solid #d8b34c">
+<summary>🧊 3D Animation Studio — تمام اسکرینوں کے لیے</summary>
+<div style="padding:12px">
+<p class="muted">پہلے اسکرین منتخب کریں، پھر ایفیکٹ اور زبان/تحریر منتخب کریں۔ تبدیلی صرف منتخب اسکرین پر ہوگی۔ ڈیفالٹ میں تمام ایفیکٹس بند ہیں۔</p>
+<div class="grid">
+<div><label for="mo3dTarget">کس اسکرین پر دکھانا ہے؟</label><select id="mo3dTarget">
+<option value="wideBanner">اوپر بڑا اشتہار</option><option value="categories">Shop Category تصاویر</option><option value="saleBanner">Sale Banner</option><option value="brandBanner">M.Onais مرکزی بینر</option><option value="products">پروڈکٹ تصاویر</option><option value="middleLED">درمیان والی LED</option>
+</select></div>
+<div><label for="mo3dMode">کس چیز پر ایفیکٹ ہو؟</label><select id="mo3dMode"><option value="image">تصویر</option><option value="text">تحریر</option><option value="both">تصویر اور تحریر</option></select></div>
+</div>
+<label for="mo3dText">اردو، English یا عربی تحریر</label><input id="mo3dText" maxlength="100" placeholder="مثلاً خوش آمدید — Welcome — مرحباً">
+<div class="grid">
+<div><label for="mo3dStyle">اینیمیشن / انداز</label><select id="mo3dStyle"><option value="none">سادہ — کوئی ایفیکٹ نہیں</option><option value="depth">3D گہرا ابھار</option><option value="rainbow">3D Rainbow</option><option value="gold">3D گولڈ</option><option value="neon">Neon Glow</option><option value="float">Floating 3D</option><option value="rotate">3D Rotate</option><option value="flip">3D Flip</option><option value="zoom">3D Zoom</option><option value="pulse">3D Pulse</option></select></div>
+<div><label for="mo3dFont">تحریر کا فونٹ</label><select id="mo3dFont"><option value="auto">خودکار زبان کے مطابق</option><option value="nastaliq">اردو نستعلیق</option><option value="naskh">عربی / اردو سادہ</option><option value="arial">English Arial</option><option value="georgia">English Georgia</option></select></div>
+</div>
+<div class="grid">
+<div><label for="mo3dColor">بنیادی رنگ</label><input id="mo3dColor" type="color" value="#ffe77a" style="height:42px"></div>
+<div><label for="mo3dColor2">دوسرا رنگ</label><input id="mo3dColor2" type="color" value="#22d3ee" style="height:42px"></div>
+</div>
+<div class="grid">
+<div><label for="mo3dSpeed">رفتار</label><select id="mo3dSpeed"><option value="slow">آہستہ</option><option value="normal" selected>درمیانی</option><option value="fast">تیز</option></select></div>
+<div><label for="mo3dDepth">3D گہرائی</label><input id="mo3dDepth" type="range" min="1" max="12" value="5"></div>
+</div>
+<label style="display:flex;align-items:center;gap:8px"><input id="mo3dEnabled" type="checkbox" style="width:auto"> منتخب اسکرین پر 3D اینیمیشن فعال کریں</label>
+<div id="mo3dPreview" style="min-height:105px;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:12px;background:#071a35;color:#ffe77a;padding:14px;margin:12px 0;perspective:700px"><strong id="mo3dPreviewText" style="font-size:24px;text-align:center">M.Onais — 3D Preview</strong></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="gold" id="mo3dSave">3D سیٹنگ محفوظ کریں</button><button type="button" id="mo3dReset">اسکرین کا ایفیکٹ بند کریں</button></div>
+<p id="mo3dMessage" role="status"></p>
+</div></details>
+
 <details class="card admin-panel brand-banner-panel" id="moBrandBannerPanel" hidden><summary>🌐 ویب سائٹ کا مرکزی بینر</summary><section class="card" id="moBrandBannerAdminCard" hidden><h3>🌐 ویب سائٹ کا مرکزی بینر</h3><p class="muted">موبائل سے نئی تصویر منتخب کریں۔ محفوظ ہونے کے بعد ویب سائٹ پر مرکزی بینر خود تبدیل ہو جائے گا۔</p><label>نئے بینر کی تصویر</label><input id="moBrandBannerFile" type="file" accept="image/*"><label style="display:flex;align-items:center;gap:8px"><input id="moBrandBannerRemoveBg" type="checkbox" style="width:auto"> صرف منتخب کرنے پر بیک گراؤنڈ ریموو کریں</label><label>مرکزی بینر تصویر کا سائز</label><input id="moBrandBannerMax" type="range" min="480" max="2000" step="80" value="1400"><div id="moBrandBannerPreview" style="margin:10px 0;text-align:center"><img id="moBrandBannerPreviewImg" alt="بینر کا پیش منظر" style="display:block;max-width:100%;max-height:190px;object-fit:contain;margin:auto"></div><button class="gold" type="button" id="moBrandBannerSave">نیا بینر اپلوڈ اور محفوظ کریں</button> <button class="danger" type="button" id="moBrandBannerDelete">موجودہ بینر حذف کریں</button><p id="moBrandBannerMessage" role="status"></p></section></details>
 <button onclick="logout()" class="danger">Logout</button></div></div>
 <script type="module">
