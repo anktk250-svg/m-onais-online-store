@@ -29,8 +29,16 @@ function preview(){
  const p=$("moLedPreview"),t=$("moLedPreviewText"),st=$("moLedPreviewSubtext");if(!p||!t)return;
  t.textContent=value("moLedText")||"M.Onais — اسکرین کا نمونہ";
  st.textContent=value("moLedSubtext")||"نیچے والی عبارت کا نمونہ";
- const fonts={urdu:'"Noto Nastaliq Urdu","Noto Naskh Arabic",serif',naskh:'"Noto Naskh Arabic",Tahoma,serif',english:"Arial,sans-serif",serif:"Georgia,serif"};
- t.style.fontFamily=fonts[value("moLedFont","urdu")]||fonts.urdu;
+ const isUrdu=/[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/.test(t.textContent||"");
+ const urduFonts={nastaliq:'"Noto Nastaliq Urdu","Noto Naskh Arabic",serif',naskh:'"Noto Naskh Arabic",Tahoma,serif'};
+ const englishFonts={arial:"Arial,sans-serif",georgia:"Georgia,serif",verdana:"Verdana,sans-serif",serif:"serif"};
+ const legacyFonts={urdu:urduFonts.nastaliq,naskh:urduFonts.naskh,english:englishFonts.arial,serif:englishFonts.georgia};
+ const applyPreviewLanguage=el=>{
+  const urdu=/[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/.test(el.textContent||"");
+  el.style.fontFamily=urdu?(urduFonts[value("moLedUrduFont","nastaliq")]||legacyFonts[value("moLedFont","urdu")]||urduFonts.nastaliq):(englishFonts[value("moLedEnglishFont","arial")]||legacyFonts[value("moLedFont","english")]||englishFonts.arial);
+  el.style.direction=urdu?"rtl":"ltr";el.style.textAlign=urdu?"right":"left";
+ };
+ applyPreviewLanguage(t);applyPreviewLanguage(st);
  const sizes={small:"10px",medium:"13px",large:"16px"};
  t.style.fontSize=sizes[value("moLedSize","medium")]||sizes.medium;
  st.style.fontSize=sizes[value("moLedSubtextSize","medium")]||sizes.medium;
@@ -43,13 +51,16 @@ function preview(){
 }
 function bindPalette(selectId,colorId){const s=$(selectId),c=$(colorId);s?.addEventListener("change",()=>{if(s.value&&c)c.value=s.value;preview();});}
 [["moLedTextPreset","moLedTextColor"],["moLedTextPreset2","moLedTextColor2"],["moLedSubtextPreset","moLedSubtextColor"],["moLedBgPreset","moLedBgColor"]].forEach(x=>bindPalette(...x));
-["moLedText","moLedSubtext","moLedSubtextColor","moLedTextColor","moLedTextColor2","moLedTextColorMode","moLedBgColor","moLedFont","moLedSize","moLedSubtextSize","moLedEffect"].forEach(id=>{const el=$(id);el?.addEventListener("input",preview);el?.addEventListener("change",preview);});
+["moLedText","moLedSubtext","moLedSubtextColor","moLedTextColor","moLedTextColor2","moLedTextColorMode","moLedBgColor","moLedFont","moLedUrduFont","moLedEnglishFont","moLedUrduDirection","moLedEnglishDirection","moLedSize","moLedSubtextSize","moLedEffect"].forEach(id=>{const el=$(id);el?.addEventListener("input",preview);el?.addEventListener("change",preview);});
 
 function loadForm(d){
  setValue("moLedText",d.text||"");setValue("moLedSubtext",d.subtext||"");
  setValue("moLedSubtextColor",d.subtextColor||"#e8faff");setValue("moLedTextColor",d.textColor||"#ffe77a");
  setValue("moLedTextColor2",d.textColor2||"#22d3ee");setValue("moLedTextColorMode",d.textColorMode||"single");
  setValue("moLedBgColor",d.bgColor||"#07152f");setValue("moLedFont",d.font||"urdu");
+ setValue("moLedUrduFont",d.urduFont||((d.font==="naskh")?"naskh":"nastaliq"));
+ setValue("moLedEnglishFont",d.englishFont||((d.font==="serif")?"georgia":"arial"));
+ setValue("moLedUrduDirection",d.urduDirection||"ltr");setValue("moLedEnglishDirection",d.englishDirection||"rtl");
  setValue("moLedSize",d.size||"medium");setValue("moLedSubtextSize",d.subtextSize||"medium");
  setValue("moLedEffect",d.effect||"3d");setValue("moLedMode",d.mode||"text");
  $("moLedActive").checked=d.active!==false;
@@ -90,6 +101,8 @@ save?.addEventListener("click",async()=>{
    subtextColor:value("moLedSubtextColor","#e8faff"),textColor:value("moLedTextColor","#ffe77a"),
    textColor2:value("moLedTextColor2","#22d3ee"),textColorMode:value("moLedTextColorMode","single"),
    bgColor:value("moLedBgColor","#07152f"),font:value("moLedFont","urdu"),
+   urduFont:value("moLedUrduFont","nastaliq"),englishFont:value("moLedEnglishFont","arial"),
+   urduDirection:value("moLedUrduDirection","ltr"),englishDirection:value("moLedEnglishDirection","rtl"),
    size:value("moLedSize","medium"),subtextSize:value("moLedSubtextSize","medium"),
    effect:value("moLedEffect","3d"),mode:value("moLedMode","text"),
    maxLeft:Number(value("moLedMaxLeft",800)),maxCenter:Number(value("moLedMaxCenter",800)),maxRight:Number(value("moLedMaxRight",800)),
