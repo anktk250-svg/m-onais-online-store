@@ -31,7 +31,7 @@ if(screen){
   line.style.setProperty("background-clip","border-box","important");
   line.style.setProperty("-webkit-background-clip","border-box","important");
   line.style.setProperty("background-size","auto","important");
-  line.style.setProperty("animation","none","important");
+  line.style.removeProperty("animation");
   line.style.setProperty("color",c1,"important");
   line.style.setProperty("-webkit-text-fill-color",c1,"important");
   if(mode==="double"||mode==="rainbow"){
