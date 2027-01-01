@@ -56,8 +56,8 @@ function loadForm(d){
  setValue("moLedSubtextColor",d.subtextColor||"#e8faff");setValue("moLedTextColor",d.textColor||"#ffe77a");
  setValue("moLedTextColor2",d.textColor2||"#22d3ee");setValue("moLedTextColorMode",d.textColorMode||"single");
  setValue("moLedBgColor",d.bgColor||"#07152f");
- setValue("moLedUrduFont",d.urduFont||((d.font==="naskh")?"naskh":"nastaliq"));
- setValue("moLedEnglishFont",d.englishFont||((d.font==="serif")?"georgia":"arial"));
+ setValue("moLedUrduFont",d.urduFont||"nastaliq");
+ setValue("moLedEnglishFont",d.englishFont||"arial");
  setValue("moLedUrduDirection",d.urduDirection||"ltr");setValue("moLedEnglishDirection",d.englishDirection||"rtl");
  setValue("moLedSize",d.size||"medium");setValue("moLedSubtextSize",d.subtextSize||"medium");
  setValue("moLedEffect",d.effect||"3d");setValue("moLedMode",d.mode||"text");
