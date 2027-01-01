@@ -8,7 +8,7 @@ const auth=getAuth(getApp()),db=getFirestore(getApp()),$=id=>document.getElement
 const ref=doc(db,"siteSettings","ledDisplay"),msg=$("moLedMessage"),save=$("moLedSave");
 let allowed=false;
 const previewRainbowStyle=document.createElement("style");
-previewRainbowStyle.textContent="@keyframes moAdminLedRainbowFlow{from{background-position:0% 50%}to{background-position:100% 50%}}#moLedPreviewText.mo-led-rainbow-flow,#moLedPreviewSubtext.mo-led-rainbow-flow{background-size:300% 100%!important;background-repeat:repeat!important;background-position:0% 50%!important;background-clip:text!important;-webkit-background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;animation:moAdminLedRainbowFlow 4.8s linear infinite!important}";
+previewRainbowStyle.textContent="@keyframes moAdminLedRainbowFlow{from{background-position:0% 50%}to{background-position:100% 50%}}#moLedPreviewText.mo-led-rainbow-flow,#moLedPreviewSubtext.mo-led-rainbow-flow{background-size:300% 100%!important;background-repeat:repeat!important;background-position:0% 50%;background-clip:text!important;-webkit-background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;animation:moAdminLedRainbowFlow 4.8s linear infinite!important}";
 document.head.appendChild(previewRainbowStyle);
 const status=t=>{if(msg)msg.textContent=t;};
 const value=(id,fallback="")=>$(id)?.value??fallback;
