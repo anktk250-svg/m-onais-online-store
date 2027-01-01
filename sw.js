@@ -1,4 +1,4 @@
-const CACHE="m-onais-pwa-v85";
+const CACHE="m-onais-pwa-v86";
 const CORE=[
  "./","./index.html","./admin.html","./all-products.html","./app.html",
  "./manifest.webmanifest","./admin-animation-studio.js?v=1","./animation-studio.js?v=1","./icons/icon.svg","./icons/icon-192.png","./icons/icon-512.png"
@@ -55,19 +55,21 @@ self.addEventListener("fetch",event=>{
    })());
    return;
   }
-  /* Other same-origin images: serve a cached copy immediately and refresh it in the background. */
-  const cachedPromise=caches.match(request);
-  const refreshPromise=fetch(request,{cache:"no-cache"}).then(async response=>{
-   if(response.ok){
-    const cache=await caches.open(CACHE);
-    await cache.put(request,response.clone());
+  /* Other same-origin images: use cache-first to avoid re-downloading unchanged assets. */
+  event.respondWith((async()=>{
+   const cached=await caches.match(request);
+   if(cached)return cached;
+   try{
+    const response=await fetch(request);
+    if(response.ok){
+     const cache=await caches.open(CACHE);
+     await cache.put(request,response.clone());
+    }
+    return response;
+   }catch(error){
+    return Response.error();
    }
-   return response;
-  });
-  event.waitUntil(refreshPromise.then(()=>undefined).catch(()=>undefined));
-  event.respondWith(cachedPromise.then(cached=>cached||refreshPromise).catch(async()=>{
-   return await caches.match(request)||Response.error();
-  }));
+  })());
   return;
  }
 
