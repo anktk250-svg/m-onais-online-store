@@ -2258,7 +2258,7 @@ function escapeHtml(value){
  return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 }
 function productImageUrl(p){
- if(p._cachePreview)return "";
+ /* Keep safe remote image URLs in the local product cache for repeat visits. */
  if(/UNI-PEC|SDC-2500A/i.test(String(p.name||"")))return "./1797749116922.jpg";
  const supplied=String(p.imageUrl||"").trim();
  if(supplied){
@@ -2280,7 +2280,7 @@ async function loadStoreProducts(){
   const cached=localStorage.getItem(cacheKey);
   if(cached){
    const cachedProducts=JSON.parse(cached);   if(Array.isArray(cachedProducts) && cachedProducts.length>0){
-    products=cachedProducts.map(p=>({...p,imageUrl:"",_cachePreview:true}));
+    products=cachedProducts;
     renderCategories();    renderProducts();
     showedCachedProducts=true;
    }
@@ -2290,7 +2290,7 @@ async function loadStoreProducts(){
  try{
   const snapshot=await getDocsFromServer(collection(db,"products"));
   products=snapshot.docs.map(d=>({id:d.id,...d.data()}));
-  try{localStorage.setItem(cacheKey,JSON.stringify(products.map(({imageUrl,...p})=>({...p,imageUrl:""}))));}
+  try{localStorage.setItem(cacheKey,JSON.stringify(products.map(p=>({...p,imageUrl:/^https?:\\/\\//i.test(String(p.imageUrl||""))?p.imageUrl:""}))));}
   catch(cacheWriteError){console.warn("Product cache could not be updated:",cacheWriteError);}
   renderCategories();
   renderProducts();
@@ -2308,7 +2308,7 @@ function renderCategories(){
  grid.innerHTML=categories.map(c=>{
   const count=products.filter(p=>p.category===c.name).length;
   const imageMarkup=c.image
-   ? `<img src="${c.image}" alt="${c.name}" loading="eager" fetchpriority="high" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">`
+   ? `<img src="${c.image}" alt="${c.name}" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">`
    : "";
   return `<button class="category ${activeCategory===c.name?'selected':''}" data-category="${c.name}" aria-label="Open ${c.name}">
    <div class="category-photo">
