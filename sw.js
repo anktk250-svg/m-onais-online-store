@@ -1,4 +1,4 @@
-const CACHE="m-onais-pwa-v75";
+const CACHE="m-onais-pwa-v76";
 const CORE=[
  "./","./index.html","./admin.html","./all-products.html","./app.html",
  "./manifest.webmanifest","./icons/icon.svg","./icons/icon-192.png","./icons/icon-512.png"
