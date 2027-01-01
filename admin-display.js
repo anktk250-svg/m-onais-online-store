@@ -6,7 +6,7 @@ import {getFirestore,doc,getDoc,setDoc,serverTimestamp} from "https://www.gstati
 const ADMIN_EMAIL="anktk250@gmail.com";
 const auth=getAuth(getApp()),db=getFirestore(getApp()),$=id=>document.getElementById(id);
 const ref=doc(db,"siteSettings","ledDisplay"),msg=$("moLedMessage"),save=$("moLedSave");
-let allowed=false,rainbowPreviewAnimation=null;
+let allowed=false;
 const status=t=>{if(msg)msg.textContent=t;};
 const value=(id,fallback="")=>$(id)?.value??fallback;
 const checked=id=>!!$(id)?.checked;
@@ -14,15 +14,13 @@ const setValue=(id,v)=>{const el=$(id);if(el&&v!==undefined&&v!==null)el.value=S
 
 function applyTextColor(el,mode,c1,c2){
  if(!el)return;
- if(rainbowPreviewAnimation){rainbowPreviewAnimation.cancel();rainbowPreviewAnimation=null;}
  el.classList.remove("mo-led-rainbow-flow");
  el.style.backgroundImage="none";el.style.backgroundSize="auto";el.style.backgroundClip="border-box";el.style.webkitBackgroundClip="border-box";
  el.style.color=c1;el.style.webkitTextFillColor=c1;
  if(mode==="double"||mode==="rainbow"){
-  el.style.backgroundImage=mode==="double"?`linear-gradient(90deg,${c1},${c2})`:"linear-gradient(90deg,#ff0000,#ff8000,#ffff00,#008000,#0000ff,#800080,#ff69b4,#d4af37,#ff0000)";
-  el.style.backgroundSize=mode==="double"?"100% 100%":"300% 100%";
+  el.style.backgroundImage=mode==="double"?`linear-gradient(90deg,${c1},${c2})`:"linear-gradient(90deg,#ff1744 0%,#ff9100 14%,#ffea00 28%,#00e676 42%,#00b0ff 57%,#304ffe 71%,#8e24aa 85%,#ff1744 100%)";
+  el.style.backgroundSize="100% 100%";el.style.backgroundRepeat="no-repeat";el.style.backgroundPosition="center";
   el.style.backgroundClip="text";el.style.webkitBackgroundClip="text";el.style.color="transparent";el.style.webkitTextFillColor="transparent";
-  if(mode==="rainbow"&&typeof el.animate==="function")rainbowPreviewAnimation=el.animate([{backgroundPosition:"0% 50%"},{backgroundPosition:"100% 50%"}],{duration:4000,iterations:Infinity,easing:"linear"});
  }
 }
 function preview(){
