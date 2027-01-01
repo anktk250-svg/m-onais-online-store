@@ -3222,23 +3222,6 @@ if(banner){onSnapshot(doc(db,"siteSettings","brandBanner"),snapshot=>{
     transform-origin:center center!important;
   }
 
-  /* Restore continuous motion even when the admin text has no direction class. */
-  .mo-market-ribbon #moLedDisplay #moLedHeadline:not(.mo-led-english-left):not(.mo-led-urdu-right){
-    display:inline-block!important;
-    width:max-content!important;
-    max-width:none!important;
-    white-space:nowrap!important;
-    animation:moLedEnglishFromRight 18s linear infinite!important;
-    will-change:translate;
-  }
-  .mo-market-ribbon #moLedDisplay #moLedSubline:not(.mo-led-english-left):not(.mo-led-urdu-right){
-    display:inline-block!important;
-    width:max-content!important;
-    max-width:none!important;
-    white-space:nowrap!important;
-    animation:moLedUrduFromLeft 18s linear infinite!important;
-    will-change:translate;
-  }
 }
 
 </style>
