@@ -1,0 +1,28 @@
+name: Service worker cache tests
+
+on:
+  pull_request:
+    paths:
+      - "sw.js"
+      - "tests/service-worker-cache.test.cjs"
+      - ".github/workflows/service-worker-tests.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "sw.js"
+      - "tests/service-worker-cache.test.cjs"
+      - ".github/workflows/service-worker-tests.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check service worker syntax
+        run: node --check sw.js
+      - name: Run cache behavior tests
+        run: node --test tests/service-worker-cache.test.cjs
