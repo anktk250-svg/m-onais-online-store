@@ -56,7 +56,7 @@ if(screen){
  }
  function render(data){
   stop();dataNow=data||{};clearInline();screen.classList.remove("has-image","is-glow","is-3d");
-  if(dataNow.active===false){headline.textContent="M.Onais";subline.textContent="ONLINE AUTOS & MEGA MART";return;}
+  if(dataNow.active===false){headline.textContent="";subline.textContent="";ads.innerHTML="";return;}
   headline.textContent=String(dataNow.text||"M.Onais").slice(0,70);subline.textContent=String(dataNow.subtext||"ONLINE AUTOS & MEGA MART").slice(0,100);
   const ledBackground=/^#[0-9a-f]{6}$/i.test(String(dataNow.bgColor||""))?String(dataNow.bgColor):"#07152f";
   screen.style.setProperty("background-image","none","important");
@@ -64,11 +64,18 @@ if(screen){
   screen.style.setProperty("background",ledBackground,"important");
   ads.style.setProperty("background-color",ledBackground,"important");
   headline.style.setProperty("--mo-led-text-color",dataNow.textColor||"#ffe77a");headline.style.setProperty("--mo-led-text-color-2",dataNow.textColor2||"#22d3ee");
-  applyTextColors(headline,dataNow.textColor||"#ffe77a",dataNow.textColor2||"#22d3ee","rainbow");
-  applyTextColors(subline,dataNow.subtextColor||"#e8faff",dataNow.textColor2||"#22d3ee","rainbow");
-  // The headline had a heavy fixed-color outline that visually covered the rainbow fill.
-  headline.style.setProperty("text-shadow","0 0 2px rgba(255,255,255,.18)","important");
-  headline.style.setProperty("-webkit-text-stroke-width","0px","important");
+  const colorModeVersion=Number(dataNow.colorModeVersion)>=2;
+  const headlineMode=colorModeVersion?(dataNow.textColorMode||"rainbow"):"rainbow";
+  const sublineMode=colorModeVersion?(dataNow.subtextColorMode||"rainbow"):"rainbow";
+  applyTextColors(headline,dataNow.textColor||"#ffe77a",dataNow.textColor2||"#22d3ee",headlineMode);
+  applyTextColors(subline,dataNow.subtextColor||"#e8faff",dataNow.textColor2||"#22d3ee",sublineMode);
+  // Keep the full rainbow fill visible; allow the selected 3D effect to supply its own outline.
+  headline.style.removeProperty("text-shadow");
+  headline.style.removeProperty("-webkit-text-stroke-width");
+  if(headlineMode==="rainbow"){
+   headline.style.setProperty("text-shadow","0 0 2px rgba(255,255,255,.18)","important");
+   headline.style.setProperty("-webkit-text-stroke-width","0px","important");
+  }
   const isUrduLine=line=>/[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/.test(line.textContent||"");
   const urduFonts={nastaliq:'"Noto Nastaliq Urdu","Noto Naskh Arabic",serif',naskh:'"Noto Naskh Arabic",Tahoma,serif'};
   const englishFonts={arial:"Arial,sans-serif",georgia:"Georgia,serif",verdana:"Verdana,sans-serif",serif:"serif"};
@@ -88,7 +95,7 @@ if(screen){
    line.style.setProperty("overflow","visible","important");
   });
   const mode=dataNow.mode||"text",images=imageList();
-  if(mode!=="ads"&&dataNow.effect!=="static"){
+  if(mode!=="ads"&&dataNow.effect==="marquee"){
    requestAnimationFrame(()=>{
     [headline,subline].forEach(line=>{
      const direction=(isUrduLine(line)?dataNow.urduDirection:dataNow.englishDirection)||(isUrduLine(line)?"ltr":"rtl");
