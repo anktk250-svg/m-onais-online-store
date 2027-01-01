@@ -22,20 +22,20 @@ if(screen){
    img.style.width=px+"px";img.style.height=px+"px";img.src=src;copy.appendChild(img);
   }
  }
- function applyTextColors(c1,c2,mode){
-  headline.classList.remove("mo-led-two-colors","mo-led-rainbow-flow");
-  headline.style.setProperty("background-image","none","important");
-  headline.style.setProperty("background-clip","border-box","important");
-  headline.style.setProperty("-webkit-background-clip","border-box","important");
-  headline.style.setProperty("color",c1,"important");
-  headline.style.setProperty("-webkit-text-fill-color",c1,"important");
+ function applyTextColors(line,c1,c2,mode){
+  line.classList.remove("mo-led-two-colors","mo-led-rainbow-flow");
+  line.style.setProperty("background-image","none","important");
+  line.style.setProperty("background-clip","border-box","important");
+  line.style.setProperty("-webkit-background-clip","border-box","important");
+  line.style.setProperty("color",c1,"important");
+  line.style.setProperty("-webkit-text-fill-color",c1,"important");
   if(mode==="double"||mode==="rainbow"){
    const gradient=mode==="double"?`linear-gradient(90deg,${c1},${c2})`:"linear-gradient(90deg,#ff1744 0%,#ff9100 14%,#ffea00 28%,#00e676 42%,#00b0ff 57%,#304ffe 71%,#8e24aa 85%,#ff1744 100%)";
-   headline.classList.add("mo-led-two-colors");
-   headline.style.setProperty("background-image",gradient,"important");headline.style.setProperty("background-size","100% 100%","important");
-   headline.style.setProperty("background-repeat","no-repeat","important");headline.style.setProperty("background-position","center","important");
-   headline.style.setProperty("background-clip","text","important");headline.style.setProperty("-webkit-background-clip","text","important");
-   headline.style.setProperty("color","transparent","important");headline.style.setProperty("-webkit-text-fill-color","transparent","important");
+   line.classList.add("mo-led-two-colors");
+   line.style.setProperty("background-image",gradient,"important");line.style.setProperty("background-size","100% 100%","important");
+   line.style.setProperty("background-repeat","no-repeat","important");line.style.setProperty("background-position","center","important");
+   line.style.setProperty("background-clip","text","important");line.style.setProperty("-webkit-background-clip","text","important");
+   line.style.setProperty("color","transparent","important");line.style.setProperty("-webkit-text-fill-color","transparent","important");
   }
  }
  function render(data){
@@ -48,8 +48,8 @@ if(screen){
   screen.style.setProperty("background",ledBackground,"important");
   ads.style.setProperty("background-color",ledBackground,"important");
   headline.style.setProperty("--mo-led-text-color",dataNow.textColor||"#ffe77a");headline.style.setProperty("--mo-led-text-color-2",dataNow.textColor2||"#22d3ee");
-  applyTextColors(dataNow.textColor||"#ffe77a",dataNow.textColor2||"#22d3ee",dataNow.textColorMode||"single");
-  subline.style.setProperty("color",dataNow.subtextColor||"#e8faff","important");
+  applyTextColors(headline,dataNow.textColor||"#ffe77a",dataNow.textColor2||"#22d3ee",dataNow.textColorMode||"single");
+  applyTextColors(subline,dataNow.subtextColor||"#e8faff",dataNow.textColor2||"#22d3ee",dataNow.subtextColorMode||"single");
   const isUrduLine=line=>/[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/.test(line.textContent||"");
   const urduFonts={nastaliq:'"Noto Nastaliq Urdu","Noto Naskh Arabic",serif',naskh:'"Noto Naskh Arabic",Tahoma,serif'};
   const englishFonts={arial:"Arial,sans-serif",georgia:"Georgia,serif",verdana:"Verdana,sans-serif",serif:"serif"};
