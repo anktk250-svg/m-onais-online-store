@@ -45,15 +45,23 @@ if(screen){
   headline.style.setProperty("--mo-led-text-color",dataNow.textColor||"#ffe77a");headline.style.setProperty("--mo-led-text-color-2",dataNow.textColor2||"#22d3ee");
   applyTextColors(dataNow.textColor||"#ffe77a",dataNow.textColor2||"#22d3ee",dataNow.textColorMode||"single");
   subline.style.setProperty("color",dataNow.subtextColor||"#e8faff","important");
-  const fonts={urdu:'"Noto Nastaliq Urdu","Noto Naskh Arabic",serif',naskh:'"Noto Naskh Arabic",Tahoma,serif',english:"Arial,sans-serif",serif:"Georgia,serif"};
-  headline.style.setProperty("font-family",fonts[dataNow.font]||fonts.urdu,"important");
+  const isUrduLine=line=>/[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/.test(line.textContent||"");
+  const urduFonts={nastaliq:'"Noto Nastaliq Urdu","Noto Naskh Arabic",serif',naskh:'"Noto Naskh Arabic",Tahoma,serif'};
+  const englishFonts={arial:"Arial,sans-serif",georgia:"Georgia,serif",verdana:"Verdana,sans-serif",serif:"serif"};
+  const legacyFonts={urdu:urduFonts.nastaliq,naskh:urduFonts.naskh,english:englishFonts.arial,serif:englishFonts.georgia};
+  const applyLanguageStyle=line=>{
+   const urdu=isUrduLine(line),font=urdu?(urduFonts[dataNow.urduFont]||legacyFonts[dataNow.font]||urduFonts.nastaliq):(englishFonts[dataNow.englishFont]||legacyFonts[dataNow.font]||englishFonts.arial);
+   line.style.setProperty("font-family",font,"important");line.style.setProperty("direction",urdu?"rtl":"ltr","important");line.style.setProperty("text-align",urdu?"right":"left","important");
+  };
+  applyLanguageStyle(headline);applyLanguageStyle(subline);
   const sizes={small:"10px",medium:"13px",large:"16px"};
   headline.style.setProperty("font-size",sizes[dataNow.size]||sizes.medium,"important");subline.style.setProperty("font-size",sizes[dataNow.subtextSize]||sizes.medium,"important");
   if(dataNow.effect==="marquee")screen.classList.add("is-marquee");if(dataNow.effect==="glow")screen.classList.add("is-glow");if(dataNow.effect==="3d")screen.classList.add("is-3d");
   [headline,subline].forEach(line=>{line.classList.remove("mo-led-english-left","mo-led-urdu-right");line.style.setProperty("width","max-content","important");line.style.setProperty("max-width","none","important");});
   requestAnimationFrame(()=>[headline,subline].forEach(line=>{
-   const isUrdu=/[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/.test(line.textContent||"");
-   line.classList.add(isUrdu?"mo-led-urdu-right":"mo-led-english-left");
+   const urdu=isUrduLine(line),direction=urdu?(dataNow.urduDirection||"ltr"):(dataNow.englishDirection||"rtl");
+   line.classList.remove("mo-led-english-left","mo-led-urdu-right");
+   line.classList.add(direction==="ltr"?"mo-led-urdu-right":"mo-led-english-left");
    const width=Math.max(1,line.scrollWidth),duration=Math.min(60,Math.max(4,(width*2)/50));
    line.style.setProperty("--mo-led-duration",duration.toFixed(2)+"s");
   }));
