@@ -38,21 +38,22 @@ function preview(){
  const sizes={small:"10px",medium:"13px",large:"16px"};
  t.style.fontSize=sizes[value("moLedSize","medium")]||sizes.medium;
  st.style.fontSize=sizes[value("moLedSubtextSize","medium")]||sizes.medium;
- st.style.color=value("moLedSubtextColor","#e8faff");
  p.style.background=value("moLedBgColor","#07152f");
  applyTextColor(t,value("moLedTextColorMode","single"),value("moLedTextColor","#ffe77a"),value("moLedTextColor2","#22d3ee"));
+ applyTextColor(st,value("moLedSubtextColorMode","single"),value("moLedSubtextColor","#e8faff"),value("moLedTextColor2","#22d3ee"));
  p.classList.toggle("is-marquee",value("moLedEffect")==="marquee");
  p.classList.toggle("is-glow",value("moLedEffect")==="glow");
  p.classList.toggle("is-3d",value("moLedEffect")==="3d");
 }
 function bindPalette(selectId,colorId){const s=$(selectId),c=$(colorId);s?.addEventListener("change",()=>{if(s.value&&c)c.value=s.value;preview();});}
 [["moLedTextPreset","moLedTextColor"],["moLedTextPreset2","moLedTextColor2"],["moLedSubtextPreset","moLedSubtextColor"],["moLedBgPreset","moLedBgColor"]].forEach(x=>bindPalette(...x));
-["moLedText","moLedSubtext","moLedSubtextColor","moLedTextColor","moLedTextColor2","moLedTextColorMode","moLedBgColor","moLedUrduFont","moLedEnglishFont","moLedUrduDirection","moLedEnglishDirection","moLedSize","moLedSubtextSize","moLedEffect"].forEach(id=>{const el=$(id);el?.addEventListener("input",preview);el?.addEventListener("change",preview);});
+["moLedText","moLedSubtext","moLedSubtextColor","moLedTextColor","moLedTextColor2","moLedTextColorMode","moLedSubtextColorMode","moLedBgColor","moLedUrduFont","moLedEnglishFont","moLedUrduDirection","moLedEnglishDirection","moLedSize","moLedSubtextSize","moLedEffect"].forEach(id=>{const el=$(id);el?.addEventListener("input",preview);el?.addEventListener("change",preview);});
 
 function loadForm(d){
  setValue("moLedText",d.text||"");setValue("moLedSubtext",d.subtext||"");
  setValue("moLedSubtextColor",d.subtextColor||"#e8faff");setValue("moLedTextColor",d.textColor||"#ffe77a");
  setValue("moLedTextColor2",d.textColor2||"#22d3ee");setValue("moLedTextColorMode",d.textColorMode||"single");
+ setValue("moLedSubtextColorMode",d.subtextColorMode||"single");
  setValue("moLedBgColor",d.bgColor||"#07152f");
  setValue("moLedUrduFont",d.urduFont||"nastaliq");
  setValue("moLedEnglishFont",d.englishFont||"arial");
@@ -96,6 +97,7 @@ save?.addEventListener("click",async()=>{
    text:value("moLedText").trim(),subtext:value("moLedSubtext").trim(),
    subtextColor:value("moLedSubtextColor","#e8faff"),textColor:value("moLedTextColor","#ffe77a"),
    textColor2:value("moLedTextColor2","#22d3ee"),textColorMode:value("moLedTextColorMode","single"),
+   subtextColorMode:value("moLedSubtextColorMode","single"),
    bgColor:value("moLedBgColor","#07152f"),
    urduFont:value("moLedUrduFont","nastaliq"),englishFont:value("moLedEnglishFont","arial"),
    urduDirection:value("moLedUrduDirection","ltr"),englishDirection:value("moLedEnglishDirection","rtl"),
