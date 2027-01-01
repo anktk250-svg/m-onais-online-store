@@ -3188,6 +3188,49 @@ if(banner){onSnapshot(doc(db,"siteSettings","brandBanner"),snapshot=>{
   }
   .mo-bottom-nav > button:nth-child(3){top:-1px!important}
 }
+
+/* 2027-01-01: final override in the LAST stylesheet; fixes earlier rules that overrode the first attempt. */
+@media(max-width:700px){
+  /* Center LED: enlarge the visible ad artwork inside the existing fixed screen. */
+  .mo-market-ribbon .mo-rainbow-led#moLedDisplay{
+    overflow:hidden!important;
+  }
+  .mo-market-ribbon .mo-rainbow-led#moLedDisplay .mo-led-ads{
+    position:absolute!important;
+    inset:0!important;
+    overflow:hidden!important;
+  }
+  .mo-market-ribbon .mo-rainbow-led#moLedDisplay .mo-led-ads img{
+    display:block!important;
+    width:100%!important;
+    height:100%!important;
+    max-width:none!important;
+    max-height:none!important;
+    object-fit:cover!important;
+    transform:scale(1.18)!important;
+    transform-origin:center center!important;
+  }
+
+  /* Category strip: reduce the actual row and link height. */
+  .navbar .navinner{
+    min-height:44px!important;
+    height:44px!important;
+    align-items:stretch!important;
+  }
+  .navbar .navinner a{
+    min-height:44px!important;
+    height:44px!important;
+    padding:5px 9px!important;
+    line-height:1.15!important;
+    box-sizing:border-box!important;
+  }
+
+  /* Raise the entire orange fixed navigation bar, including all five buttons. */
+  .mo-bottom-nav{
+    bottom:8px!important;
+  }
+}
+
 </style>
 </body>
 </html>
