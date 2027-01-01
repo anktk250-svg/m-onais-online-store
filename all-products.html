@@ -126,7 +126,7 @@ try{
  const cached=localStorage.getItem("mOnaisPublicProductsCache");
  if(cached){const parsed=JSON.parse(cached);if(Array.isArray(parsed)){products=parsed;render();}}
 }catch(e){console.warn("Product cache unavailable",e);}
-try{const snap=await getDocsFromServer(collection(db,"products"));products=snap.docs.map(d=>({id:d.id,...d.data()}));try{localStorage.setItem("mOnaisPublicProductsCache",JSON.stringify(products.map(p=>({...p,imageUrl:(String(p.imageUrl||"").startsWith("https://")||String(p.imageUrl||"").startsWith("http://"))?p.imageUrl:""}))));}catch(e){}render();}
+try{const [snap,imageSnap]=await Promise.all([getDocsFromServer(collection(db,"products")),getDocsFromServer(collection(db,"productImages"))]);const productImages={};imageSnap.docs.forEach(d=>productImages[d.id]=d.data());products=snap.docs.map(d=>({id:d.id,...d.data(),imageUrl:productImages[d.id]?.imageUrl||d.data().imageUrl||""}));try{localStorage.setItem("mOnaisPublicProductsCache",JSON.stringify(products.map(p=>({...p,imageUrl:(String(p.imageUrl||"").startsWith("https://")||String(p.imageUrl||"").startsWith("http://"))?p.imageUrl:""}))));}catch(e){}render();}
 catch(e){console.error(e);if(!products.length)$("catalog").innerHTML='<div class="empty">Products could not be loaded. Please check your internet connection and try again.</div>';}
 </script>
 </body>
