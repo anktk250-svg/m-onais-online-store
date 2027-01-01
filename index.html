@@ -2137,6 +2137,33 @@ body{padding-bottom:100px!important}
   }
 }
 
+
+/* 2027-01-01: follow-up adjustments requested for center LED images and both navigation bars. */
+@media(max-width:700px){
+  /* 1) Enlarge the ad pictures inside the existing center LED only; keep the LED frame and buttons fixed. */
+  #moLedDisplay .mo-led-ads{
+    overflow:hidden!important;
+  }
+  #moLedDisplay .mo-led-ads img{
+    width:118%!important;
+    height:118%!important;
+    max-width:none!important;
+    max-height:none!important;
+    object-fit:cover!important;
+  }
+
+  /* 2) Make the top category strip thinner without changing its labels or icons. */
+  .navbar .navinner a{
+    padding-top:5px!important;
+    padding-bottom:5px!important;
+  }
+
+  /* 3) Lift the complete orange bottom strip and its five buttons slightly. */
+  .mo-bottom-nav{
+    bottom:4px!important;
+  }
+}
+
 </style>
 </head>
 <body>
